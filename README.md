@@ -21,7 +21,8 @@ Set in Vercel. For local work, copy `.env.example` to `.env`.
 | --- | --- |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase integration (automatic) |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | Set by hand; read at build time |
-| `LOVABLE_API_KEY` | Not available outside Lovable; see below |
+| `RESEND_API_KEY` | Resend integration in Vercel, or an API key from resend.com |
+| `EMAIL_FROM` | Optional sender, default `Mindwile <noreply@mindwile.com>`; its domain must be verified in Resend |
 
 ## Local development
 
@@ -36,12 +37,13 @@ The schema is the SQL in `supabase/migrations/` followed by
 `drizzle/migrations/` (in that order). New schema changes go in a new
 migration file.
 
-## Still tied to Lovable
+## Email and AI
 
-These features call Lovable services and do nothing without `LOVABLE_API_KEY`:
-
-- Owner notification emails for the sample and GTM engineer forms
-  (`src/lib/email-templates/send-email.ts`). Submissions are still saved.
-- "Translate to English" in the post editor (`src/lib/translate.functions.ts`).
-- `src/routes/lovable/email/*` (Lovable's auth email hook; Supabase sends its
-  own auth emails now).
+- **Owner notifications** for the sample and GTM engineer forms are sent
+  through Resend (`src/lib/email-templates/send-email.ts`). Without
+  `RESEND_API_KEY` the submission is still saved; only the email is skipped.
+- **Auth emails** (password reset, sign-up confirmation) are sent by Supabase.
+  Point Supabase at Resend under Authentication → Emails → SMTP Settings.
+- **"Translate to English"** in the post editor uses Claude through Vercel AI
+  Gateway (`src/lib/translate.functions.ts`). On Vercel it needs no key; usage
+  is billed to the Vercel team. Locally, set `AI_GATEWAY_API_KEY`.

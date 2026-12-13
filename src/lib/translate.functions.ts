@@ -23,15 +23,12 @@ export const translatePost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) => Input.parse(data))
   .handler(async ({ data }) => {
-    const key = process.env.LOVABLE_API_KEY;
-    if (!key) throw new Error("AI är inte konfigurerad.");
-
-    const { createLovableAiGatewayProvider } = await import("./ai-gateway.server");
-    const gateway = createLovableAiGatewayProvider(key);
-
     try {
+      // A plain model id goes through Vercel AI Gateway. On Vercel it
+      // authenticates with the deployment's OIDC token; locally, set
+      // AI_GATEWAY_API_KEY or run `vercel env pull`.
       const { output } = await generateText({
-        model: gateway("openai/gpt-5.5"),
+        model: "anthropic/claude-sonnet-5.5",
         output: Output.object({ schema: Result }),
         system:
           "Du är en professionell översättare för B2B-marknadsföringstext. Översätt från svenska till naturlig, idiomatisk brittisk engelska. " +
@@ -45,7 +42,7 @@ export const translatePost = createServerFn({ method: "POST" })
     } catch (e: any) {
       const status = e?.statusCode ?? e?.status;
       if (status === 429) throw new Error("För många förfrågningar, försök igen om en stund.");
-      if (status === 402) throw new Error("AI-krediterna är slut. Fyll på i Settings → Plans & credits.");
+      if (status === 402) throw new Error("AI-krediterna är slut. Fyll på under AI Gateway i Vercel.");
       throw new Error(e?.message ?? "Översättningen misslyckades.");
     }
   });
