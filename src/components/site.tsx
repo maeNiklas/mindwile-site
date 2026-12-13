@@ -467,7 +467,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-5 flex justify-between text-xs text-ink-foreground/60">
-          <span>© 2026 mindwile</span>
+          <span>© 2026 mindwile · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="hover:text-ember transition">{en ? "Hosted on Vercel" : "Hostad på Vercel"}</a></span>
           <span>{fi ? "Järjestelmävetoista kasvua" : en ? "Operating system for sales" : "Operativsystem för försäljning"}</span>
         </div>
       </div>
