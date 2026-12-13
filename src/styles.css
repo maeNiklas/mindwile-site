@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-hot: var(--hot);
+  --color-cream: var(--cream);
+  --color-signal: var(--signal);
+  --color-cream-dim: var(--cream-dim);
+  --color-cb-magenta: var(--cb-magenta);
+  --color-cb-lime: var(--cb-lime);
+  --color-cb-dark: var(--cb-dark);
+  --color-cb-orange: var(--cb-orange);
+  --color-cb-rust: var(--cb-rust);
+  --color-cb-blush: var(--cb-blush);
+  --color-cb-sky: var(--cb-sky);
+  --color-cb-lilac: var(--cb-lilac);
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Mindwile palette */
+  --cream: oklch(1 0 0);                 /* pure white */
+  --cream-dim: oklch(0.975 0.004 250);   /* cool light grey band */
+  --ink: oklch(0.22 0.045 250);          /* #002040 deep navy */
+  --ink-foreground: oklch(1 0 0);
+  --ember: oklch(0.38 0.09 255);         /* navy accent (replaces orange) */
+  --ember-soft: oklch(0.95 0.015 250);   /* pale navy tint */
+  --hot: oklch(0.55 0.21 27);            /* Mindwile logo red dot */
+
+  /* Clayback 2026 page palette */
+  --cb-magenta: #E91A6B;
+  --cb-lime: #CDE63A;
+  --cb-dark: #1F0F0D;
+  --cb-orange: #F93E1F;
+  --cb-rust: #A94A2C;
+  --cb-blush: #FAD3CB;
+  --cb-sky: #5BB4FF;
+  --cb-lilac: #DBD6FF;
+
+  --background: var(--cream);
+  --foreground: oklch(0.18 0.03 250);
+  --card: oklch(1 0 0);
+
+  --card-foreground: var(--foreground);
+  --primary: var(--ink);
+  --signal: oklch(0.6 0.23 27);
+  --primary-foreground: var(--ink-foreground);
+  --secondary: oklch(0.965 0.005 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.005 250);
+  --muted-foreground: oklch(0.45 0.02 250);
+  --accent: var(--ember);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.008 250);
+  --input: var(--border);
+  --ring: var(--ember);
+  --hero-streak:
+    radial-gradient(ellipse 40% 60% at 70% 45%, oklch(0.55 0.13 245 / 0.75), transparent 70%),
+    linear-gradient(125deg, transparent 52%, oklch(0.5 0.17 25 / 0.55) 62%, oklch(0.75 0.1 60 / 0.35) 70%, transparent 80%),
+    radial-gradient(ellipse 30% 40% at 85% 80%, oklch(0.6 0.03 250 / 0.4), transparent 70%);
+  --hero-lines: linear-gradient(125deg, transparent 58%, oklch(1 0 0 / 0.5) 58.1%, transparent 58.3%, transparent 63%, oklch(1 0 0 / 0.35) 63.1%, transparent 63.3%);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ember);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-ember);
+    display: inline-block;
+  }
+  .italic-accent {
+    font-style: italic;
+    color: var(--color-ember);
+    font-weight: 500;
+  }
+  .mono { font-family: var(--font-mono); }
+
+  /* Vertical rhythm between adjacent top-level sections.
+     Skip when either sibling is a full-bleed color bar (bg-ink / bg-ember)
+     so those bars sit flush against the next block. */
+  .min-h-screen > *:not(.bg-ink):not(.bg-ember) + *:not(.bg-ink):not(.bg-ember) {
+    margin-top: 5rem;
+  }
+  @media (min-width: 768px) {
+    .min-h-screen > *:not(.bg-ink):not(.bg-ember) + *:not(.bg-ink):not(.bg-ember) {
+      margin-top: 8rem;
+    }
+  }
+}
+
+
+@keyframes hero-sway {
+  0% { transform: translate3d(-35%, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(35%, 0, 0); opacity: 0; }
+}
+.hero-sway { animation: hero-sway 12s linear infinite; will-change: transform, opacity; }
+.sample-hero-streak { background: var(--hero-streak); }
+.sample-hero-lines { background: var(--hero-lines); }
+@media (prefers-reduced-motion: reduce) { .hero-sway { animation: none; } }
+
+@keyframes customer-logo-scroll {
+  to { transform: translateX(-50%); }
+}
+.customer-logo-track { animation: customer-logo-scroll 36s linear infinite; }
+.customer-logo-paused,
+.customer-logo-window:hover .customer-logo-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .customer-logo-track { animation: none; width: 100%; }
+  .customer-logo-group { width: 100%; flex-wrap: wrap; justify-content: center; padding-right: 0; gap: 2rem; }
+  .customer-logo-group[aria-hidden="true"], .customer-logo-control { display: none; }
+}
+
+
+@keyframes cb-spin { to { transform: rotate(360deg); } }
+@keyframes cb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.cb-spin { animation: cb-spin 140s linear infinite; }
+.cb-spin-fast { animation: cb-spin 50s linear infinite; }
+.cb-spin-reverse { animation: cb-spin 70s linear infinite reverse; }
+.cb-pulse { animation: cb-pulse 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-spin, .cb-spin-fast, .cb-spin-reverse, .cb-pulse { animation: none; }
+}

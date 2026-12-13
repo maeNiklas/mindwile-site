@@ -1,0 +1,1 @@
+DELETE FROM public.live_registrations WHERE email IN ('test.debug@example.com','test.debug2@example.com','t3@example.com','t4@example.com','t5@example.com');

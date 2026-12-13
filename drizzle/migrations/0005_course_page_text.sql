@@ -1,0 +1,2 @@
+ALTER TABLE public.clay_courses ADD COLUMN text_left text NOT NULL DEFAULT '', ADD COLUMN text_right text NOT NULL DEFAULT '';
+ALTER TABLE public.clay_courses ADD CONSTRAINT clay_courses_text_left_length CHECK (length(text_left) <= 20000), ADD CONSTRAINT clay_courses_text_right_length CHECK (length(text_right) <= 20000);
