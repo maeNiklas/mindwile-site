@@ -115,11 +115,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Zensli visitor tracking. Not loaded on admin and login pages.
+const ZENSLI_TRACKING = `if(!/^\\/(admin|auth)(\\/|$)/.test(location.pathname)){!function(){var e="_zensliInjected",n="https://zensli.com/imq.js",t=document;if(!window[e]){for(var d=t.getElementsByTagName("script"),i=0;i<d.length;i++){var r=d[i].getAttribute("src")||"";if(r===n||0===r.indexOf(n+"?")||0===r.indexOf(n+"#"))return void(window[e]=!0)}window[e]=!0;var o=t.createElement("script");o.async=!0,o.src=n,o.setAttribute("z-id","fc14fae6-27c6-4d78-9e61-45455a85306c"),o.onerror=function(){window[e]=!1,o.parentNode&&o.parentNode.removeChild(o)};var c=t.head||t.body||t.documentElement;c?c.appendChild(o):window[e]=!1}}();}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: ZENSLI_TRACKING }} />
       </head>
       <body>
         {children}
