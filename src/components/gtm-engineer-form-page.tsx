@@ -111,7 +111,7 @@ export function GtmEngineerFormPage({ kind, lang = 'sv' }: { kind: GtmEngineerKi
                 <p className="mt-3 text-muted-foreground">{t.doneBody}</p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} noValidate data-hs-do-not-collect="true" className="grid gap-6">
+              <form onSubmit={onSubmit} noValidate data-no-collect="true" className="grid gap-6">
                 <div className="grid gap-6 sm:grid-cols-2">
                   {field('firstName', base.firstName, { required: true, auto: 'given-name', max: 80 })}
                   {field('lastName', base.lastName, { required: true, auto: 'family-name', max: 80 })}

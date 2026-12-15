@@ -162,7 +162,7 @@ export function PostEditor({ post, className = "" }: { post?: Post; className?: 
   }
 
   return (
-    <form data-hs-do-not-collect="true" onSubmit={onSubmit} className={"space-y-5 " + className}>
+    <form data-no-collect="true" onSubmit={onSubmit} className={"space-y-5 " + className}>
       <Field label="Titel">
         <input required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} className={inputCls} />
       </Field>

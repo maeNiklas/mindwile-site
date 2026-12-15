@@ -13,7 +13,6 @@ export type FormSubmissionRow = {
   message: string | null;
   page_path: string | null;
   locale: string | null;
-  delivered_to_hubspot: boolean;
   error: string | null;
   created_at: string;
 };

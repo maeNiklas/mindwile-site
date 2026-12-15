@@ -55,7 +55,7 @@ function BannerAdmin() {
     <SiteHeader admin />
     <main className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="font-serif text-4xl">Banner</h1>
-      <form data-hs-do-not-collect="true" onSubmit={submit} className="mt-10 space-y-8">
+      <form data-no-collect="true" onSubmit={submit} className="mt-10 space-y-8">
         <div className="flex items-center justify-between border-y border-border py-5"><Label htmlFor="banner-enabled">Visa bannern</Label><Switch id="banner-enabled" checked={values.enabled} onCheckedChange={enabled => setValues(v => ({ ...v, enabled }))} /></div>
         <div className="space-y-3"><Label htmlFor="banner-text">Text i bannern</Label><Textarea id="banner-text" value={values.text} onChange={event => setValues(v => ({ ...v, text: event.target.value }))} rows={3} maxLength={500} /></div>
         <div className="space-y-3"><Label htmlFor="banner-link">Länka till</Label><Input id="banner-link" value={values.link} onChange={event => setValues(v => ({ ...v, link: event.target.value }))} placeholder="/clay eller https://…" /></div>

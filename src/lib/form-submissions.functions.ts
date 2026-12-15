@@ -11,7 +11,6 @@ export type FormSubmissionPayload = {
   message?: string | null;
   page_path?: string | null;
   locale?: string | null;
-  delivered_to_hubspot?: boolean;
   error?: string | null;
 };
 
@@ -33,7 +32,6 @@ export const saveFormSubmission = createServerFn({ method: "POST" })
           message: data.message?.slice(0, 5000) ?? null,
           page_path: data.page_path?.slice(0, 300) ?? null,
           locale: data.locale?.slice(0, 8) ?? null,
-          delivered_to_hubspot: data.delivered_to_hubspot ?? false,
           error: data.error?.slice(0, 500) ?? null,
         })
         .select("id")
@@ -42,23 +40,5 @@ export const saveFormSubmission = createServerFn({ method: "POST" })
       return { ok: true as const, id: row.id as string };
     } catch {
       return { ok: false as const, id: null };
-    }
-  });
-
-export const markFormSubmissionDelivered = createServerFn({ method: "POST" })
-  .inputValidator((data: { id: string; delivered: boolean; error?: string | null }) => data)
-  .handler(async ({ data }) => {
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin
-        .from("form_submissions")
-        .update({
-          delivered_to_hubspot: data.delivered,
-          error: data.error?.slice(0, 500) ?? null,
-        })
-        .eq("id", data.id);
-      return { ok: true as const };
-    } catch {
-      return { ok: false as const };
     }
   });

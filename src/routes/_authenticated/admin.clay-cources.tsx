@@ -105,7 +105,7 @@ function CoursesAdmin() {
       <div className="mt-10 grid gap-10 lg:grid-cols-[240px_1fr]">
         <nav aria-label="Välj kurs" className="flex flex-col gap-1">{courses.map(item => <Button key={item.slot} variant={selected === item.slot ? 'default' : 'ghost'} disabled={saving || uploading} className="h-auto min-h-10 justify-start whitespace-normal rounded px-3 py-3 text-left" onClick={() => { setSelected(item.slot); setFeedback(''); }}><span className="shrink-0 font-mono text-xs">{String(item.slot).padStart(2, '0')}</span><span className="break-words">{item.title || `Kurs ${item.slot}`}{item.slot === featuredSlot ? ' · Utvald' : ''}</span></Button>)}</nav>
         <div>
-          <form data-hs-do-not-collect="true" onSubmit={submit} className="space-y-6">
+          <form data-no-collect="true" onSubmit={submit} className="space-y-6">
             <h2 className="text-2xl !font-normal !tracking-normal">{selected === featuredSlot ? 'Utvald kurs' : `Kurs ${selected}`}</h2>
             <div className="space-y-2"><Label htmlFor="course-title">Rubrik</Label><Input id="course-title" value={course.title} onChange={e => update({ title: e.target.value })} maxLength={160} /></div>
             <div className="space-y-2"><Label htmlFor="course-description">Kort beskrivning</Label><Textarea id="course-description" value={course.description} onChange={e => update({ description: e.target.value })} maxLength={600} rows={4} /></div>

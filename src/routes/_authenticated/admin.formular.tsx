@@ -22,6 +22,8 @@ export const Route = createFileRoute("/_authenticated/admin/formular")({
 });
 
 const FORM_LABELS: Record<string, string> = {
+  kontakt: "Kontakt / Boka (sv)",
+  contact_en: "Contact / Book (en)",
   lunch_learn_ansokan: "Lunch & Learn (sv)",
   lunch_learn_application_en: "Lunch & Learn (en)",
   mandagsleads_intresse: "Måndagsleads – intresse",

@@ -71,7 +71,7 @@ function AuthPage() {
           Admin-området för att hantera nyheter.
         </p>
 
-        <form data-hs-do-not-collect="true" onSubmit={onSubmit} className="mt-8 space-y-3">
+        <form data-no-collect="true" onSubmit={onSubmit} className="mt-8 space-y-3">
           <input
             type="email"
             required

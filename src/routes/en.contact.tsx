@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter, Eyebrow } from "@/components/site";
-import { useEffect } from "react";
 import { MeetingCalendar } from "@/components/meeting-calendar";
+import { ContactForm } from "@/components/contact-form";
 
 export const Route = createFileRoute("/en/contact")({
   head: () => ({
@@ -18,38 +18,6 @@ export const Route = createFileRoute("/en/contact")({
 });
 
 function ContactPage() {
-
-  useEffect(() => {
-    const hsFormScript = document.createElement("script");
-    hsFormScript.src = "https://js.hsforms.net/forms/embed/7316492.js";
-    hsFormScript.defer = true;
-    document.body.appendChild(hsFormScript);
-
-    const relabel = () => {
-      document
-        .querySelectorAll<HTMLInputElement | HTMLButtonElement>(
-          '.hs-form-frame input[type="submit"], .hs-form-frame button[type="submit"]'
-        )
-        .forEach((el) => {
-          if (el instanceof HTMLInputElement) {
-            if (el.value !== "Send") el.value = "Send";
-          } else if (el.textContent !== "Send") {
-            el.textContent = "Send";
-          }
-        });
-    };
-    const observer = new MutationObserver(relabel);
-    observer.observe(document.body, { childList: true, subtree: true });
-    relabel();
-
-    return () => {
-      observer.disconnect();
-      document.body.removeChild(hsFormScript);
-    };
-  }, []);
-
-
-
 
   return (
     <div className="min-h-screen bg-background">
@@ -87,12 +55,7 @@ function ContactPage() {
             </div>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
-            <div
-              className="hs-form-frame"
-              data-region="na1"
-              data-form-id="5a102661-94d0-44cb-b4b8-2296a9606bad"
-              data-portal-id="7316492"
-            />
+            <ContactForm lang="en" />
           </div>
         </div>
       </div></section>

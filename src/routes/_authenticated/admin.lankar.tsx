@@ -65,7 +65,7 @@ function PersonalLinksAdmin() {
     <SiteHeader admin />
     <main className="mx-auto max-w-6xl px-6 py-14">
       <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="font-serif text-4xl">Personliga länkar</h1><Button variant="outline" onClick={() => { void queryClient.invalidateQueries({ queryKey: options.queryKey }); void visitsQ.refetch(); }}><RefreshCw aria-hidden />Uppdatera</Button></div>
-      <form data-hs-do-not-collect="true" onSubmit={submit} className="my-8 grid gap-5 border-y border-border py-7 sm:grid-cols-2">
+      <form data-no-collect="true" onSubmit={submit} className="my-8 grid gap-5 border-y border-border py-7 sm:grid-cols-2">
         {fields.map(([key, title, placeholder]) => <div key={key} className="space-y-2"><Label htmlFor={key}>{title}</Label><Input id={key} type={key === 'email' ? 'email' : 'text'} required={key === 'person_name'} maxLength={key === 'email' ? 254 : 150} placeholder={placeholder} value={values[key]} onChange={e => setValues(v => ({ ...v, [key]: e.target.value }))} /></div>)}
         <div className="space-y-2"><Label htmlFor="destination">Målsida</Label><select id="destination" required className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={values.destination} onChange={e => setValues(v => ({ ...v, destination: e.target.value }))}>{personalLinkPages.map(p => <option key={p.value} value={p.value}>{p.label} — {p.value}</option>)}</select></div>
         <div className="sm:col-span-2"><Button type="submit" disabled={busy}><Link2 aria-hidden />{busy ? 'Sparar…' : 'Skapa personlig länk'}</Button></div>

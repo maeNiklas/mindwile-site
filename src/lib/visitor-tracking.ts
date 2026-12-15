@@ -144,7 +144,7 @@ export function startVisitorTracking() {
       const form = e.target;
       if (!(form instanceof HTMLFormElement)) return;
       // Admin inputs (e.g. recipients of personal links) must never identify the admin's own browser.
-      if (form.closest('[data-hs-do-not-collect="true"]') || /^\/(admin|auth)(\/|$)/.test(window.location.pathname)) return;
+      if (form.closest('[data-no-collect="true"]') || /^\/(admin|auth)(\/|$)/.test(window.location.pathname)) return;
       let email: string | null = null;
       for (const el of Array.from(form.elements)) {
         if (el instanceof HTMLInputElement && (el.type === "email" || /mail/i.test(el.name))) {
