@@ -10,7 +10,7 @@ import posterShot from '@/assets/clayback/poster.webp.asset.json';
 import { DotBloom, DotRing, DotRobot, DotSpiral, DotTapestry, HalftoneNumber } from '@/components/clayback-graphics';
 
 const title = 'Niklas 2026 Clayback — Mindwile';
-const description = '328 aktiva dagar. 272 628 AI-datapunkter. Top 3 % av världens GTM Engineers på Clay Functions. Så såg Mindwiles första år som Sveriges Clay-byrå ut.';
+const description = '328 active days. 272,628 AI data points. Top 3% of GTM Engineers worldwide on Clay Functions. This was 2026 for Mindwile, Sweden\'s first Clay agency, building in Clay since 2024.';
 const url = 'https://mindwile.com/clayback-2026';
 const shareImage = 'https://mindwile.com/og-clayback-2026.png';
 
@@ -43,7 +43,7 @@ function Block({ index, className, chrome, darkGround = false, children }: { ind
     <section className={`relative flex min-h-dvh snap-start flex-col overflow-hidden font-sans ${className}`}>
       <div className={`grid grid-cols-3 items-center px-5 pt-5 text-sm font-black md:px-10 md:pt-7 md:text-base ${chrome}`}>
         <span>Clayback</span>
-        <span className="flex justify-center gap-1.5" aria-label={`Del ${index} av ${TOTAL}`} role="img">
+        <span className="flex justify-center gap-1.5" aria-label={`Part ${index} of ${TOTAL}`} role="img">
           {Array.from({ length: TOTAL }, (_, i) => (
             <span key={i} className={`h-1.5 rounded-full bg-current ${i + 1 === index ? 'w-6' : 'w-1.5 opacity-40'}`} />
           ))}
@@ -54,7 +54,7 @@ function Block({ index, className, chrome, darkGround = false, children }: { ind
       <div className={`grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 pb-5 text-[10px] font-bold uppercase tracking-[0.18em] md:px-10 md:pb-7 ${chrome}`}>
         <span className="flex items-center gap-2 normal-case tracking-normal">
           <span className={darkGround ? 'rounded-md bg-white px-1.5 py-1 leading-none' : 'leading-none'}><ClayWordmark className="!h-5" /></span>
-          <Link to="/" className="text-xs font-bold underline-offset-4 hover:underline">× Mindwile</Link>
+          <Link to="/en" className="text-xs font-bold underline-offset-4 hover:underline">× Mindwile</Link>
         </span>
         <span className="text-center">{index < TOTAL ? 'Scroll to keep growing' : 'Clayback 2026'}</span>
         <span className="hidden justify-end gap-4 sm:flex" aria-hidden="true">
@@ -72,28 +72,28 @@ function Original({ src, height, label, eager = false, className = '' }: { src: 
       href={src}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Öppna originalbilden från Clayback: ${label}`}
+      aria-label={`Open the original Clayback image: ${label}`}
       className={`group mt-8 inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${className}`}
     >
       <img
         src={src}
-        alt={`Originalbild från Clayback: ${label}`}
+        alt={`Original Clayback image: ${label}`}
         width={1920}
         height={height}
         {...(eager ? {} : { loading: 'lazy' as const })}
         className="h-auto w-40 -rotate-2 rounded-lg border-2 border-white shadow-xl transition group-hover:rotate-0 group-hover:scale-105 sm:w-52"
       />
-      <span className="text-[10px] font-black uppercase leading-tight tracking-[0.14em]">Original<br />från Clayback</span>
+      <span className="text-[10px] font-black uppercase leading-tight tracking-[0.14em]">Original<br />from Clayback</span>
     </a>
   );
 }
 
 const stats = [
-  ['Clay-användare sedan', 'Oct 2024'],
-  ['Största dagen', 'Jan 22'],
-  ['Aktiva dagar', '328'],
-  ['Rader (företag + personer)', '350 333'],
-  ['AI-datapunkter (workspace)', '272 628'],
+  ['Clay user since', 'Oct 2024'],
+  ['Biggest day', 'Jan 22'],
+  ['Active days', '328'],
+  ['Rows (companies + people)', '350,333'],
+  ['AI data points (workspace)', '272,628'],
   ['Power user', 'Functions'],
 ] as const;
 
@@ -104,10 +104,10 @@ function ClaybackPage() {
       <Block index={1} className="bg-cb-magenta text-white" chrome="text-cb-lime">
         <div className="grid w-full items-center gap-10 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:gap-8">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-cb-lime">Mindwile · Sveriges första Clay-byrå</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-cb-lime">Mindwile · Sweden's first Clay agency</p>
             <h1 className={`${heading} mt-5 text-6xl sm:text-7xl xl:text-8xl`}>Niklas 2026 Clayback</h1>
             <p className="mt-6 max-w-lg text-lg font-semibold leading-snug md:text-xl">
-              Så såg Mindwiles första år som Sveriges Clay-byrå ut. Ett år byggt på signaler, system och Clay.
+              Mindwile's 2026 in Clay: our third season of building with Clay since October 2024. A year built on signals, systems and Clay.
             </p>
             <Original src={introShot.url} height={992} label="Niklas's 2026 Clayback" eager className="text-cb-lime" />
           </div>
@@ -135,9 +135,9 @@ function ClaybackPage() {
         <div className="grid w-full items-center gap-12 lg:grid-cols-2">
           <div>
             <HalftoneNumber text="328" backdrop className="w-full max-w-md" />
-            <h2 className={`${heading} mt-8 text-5xl text-white md:text-7xl`}>Dagar i Clay</h2>
+            <h2 className={`${heading} mt-8 text-5xl text-white md:text-7xl`}>Days in Clay</h2>
             <p className="mt-6 max-w-xl text-lg font-semibold leading-snug md:text-xl">
-              328 aktiva dagar under 2026 — mer än 97 % av alla Clay-användare globalt. Varje signal, varje tabell, varje workflow byggdes manuellt. Det här är inte tur. Det är hantverk.
+              328 active days in 2026 — more than 97% of all Clay users worldwide. Every signal, every table, every workflow was built by hand. This isn't luck. It's craft.
             </p>
             <Original src={daysShot.url} height={992} label="328 Days of Clay" />
           </div>
@@ -148,7 +148,7 @@ function ClaybackPage() {
               <div className="cb-spin-fast absolute inset-0"><DotRing count={16} radius={18} size={3.3} className="h-full w-full" /></div>
             </div>
             <p className="mt-8 max-w-sm text-center text-base font-black leading-snug text-white md:text-lg">
-              Planterat i oktober 2024 — det här är Niklas tredje säsong av tillväxt i Clay.
+              Planted in October 2024 — this is Niklas's third season of growth in Clay.
             </p>
           </div>
         </div>
@@ -161,10 +161,10 @@ function ClaybackPage() {
             <DotRobot className="mx-auto w-full max-w-[26rem]" />
           </div>
           <div className="order-1 lg:order-2">
-            <HalftoneNumber text="272 628" className="w-full max-w-xl" />
-            <h2 className={`${heading} mt-8 text-3xl text-white md:text-5xl`}>AI-datapunkter som Niklas körde genom Clay under 2026</h2>
+            <HalftoneNumber text="272,628" className="w-full max-w-xl" />
+            <h2 className={`${heading} mt-8 text-3xl text-white md:text-5xl`}>AI data points Niklas ran through Clay in 2026</h2>
             <p className="mt-6 max-w-xl text-base font-semibold leading-relaxed md:text-lg">
-              Över 13 workspace. Clay Neon var den mest använda modellen. Det här är omfattningen på ett riktigt GTM-system — inte en handfull leads i veckan utan ett maskineri som genererar hypotetiserade, verifierade insikter i industriell skala.
+              Across 13 workspaces. Clay Neon was the most used model. This is the scale of a real GTM system — not a handful of leads a week, but a machine that generates hypothesis-driven, verified insights at industrial scale.
             </p>
             <Original src={datapointsShot.url} height={993} label="272,628 AI datapoints found" />
           </div>
@@ -178,10 +178,10 @@ function ClaybackPage() {
             <div className="cb-spin mx-auto aspect-square w-full max-w-[27rem]"><DotBloom className="h-full w-full" /></div>
           </div>
           <div className="order-1 lg:order-2">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-cb-lilac">Top 3 % · GTM Engineers</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-cb-lilac">Top 3% · GTM Engineers</p>
             <h2 className={`${heading} mt-4 text-5xl text-cb-lilac md:text-7xl`}>Functions power user</h2>
             <p className="mt-6 max-w-xl text-lg font-semibold leading-snug md:text-xl">
-              Niklas tillhör de översta 3 procenten GTM Engineers i världen som faktiskt bygger med Clay Functions — den avancerade primitiven som skiljer en konfigurator från en ingenjör. Det är inte en genväg. Det är ett system, en kompositionsmodell, en metod. Det är så Mindwile levererar.
+              Niklas is among the top 3 percent of GTM Engineers worldwide who actually build with Clay Functions — the advanced primitive that separates a configurator from an engineer. It's not a shortcut. It's a system, a composition model, a method. That's how Mindwile delivers.
             </p>
             <Original src={functionsShot.url} height={993} label="Functions power user" />
           </div>
@@ -192,11 +192,11 @@ function ClaybackPage() {
       <Block index={5} className="bg-cb-magenta text-white" chrome="text-cb-lime">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
-            <h2 className={`${heading} text-4xl md:text-6xl`}>Det är därför Mindwile finns</h2>
+            <h2 className={`${heading} text-4xl md:text-6xl`}>This is why Mindwile exists</h2>
             <div className="mt-6 max-w-2xl space-y-4 text-base font-semibold leading-relaxed md:text-lg">
-              <p>Mindwile byggdes för att Sveriges säljorganisationer ska få tillgång till den nya generationens GTM-infrastruktur. Clay är hjärtat. Signaler, data och automatisering ersätter spam och gissningar. Under 2026 byggde vi säljsystem åt kunder inom SaaS, konsult och fintech — alla med en gemensam nämnare: de vill ha ett system som levererar oavsett vem som jobbar den dagen.</p>
-              <p>328 dagar, 272 628 datapunkter och 350 333 företags-/personrader senare är Mindwile Sveriges mest erfarna Clay-partner. Och vi är precis i början.</p>
-              <p>Letar du efter någon som kan designa, bygga och underhålla ett Clay-drivet säljsystem — från signaler och sekvenser till rapportering — så är det precis det här vi gör varje dag.</p>
+              <p>Mindwile was built to give Swedish sales organisations access to the new generation of GTM infrastructure. Clay is the heart of it. Signals, data and automation replace spam and guesswork. In 2026 we built sales systems for clients in SaaS, consulting and fintech — all with one thing in common: they want a system that delivers no matter who is working that day.</p>
+              <p>Three seasons in Clay, and this year alone 328 days, 272,628 data points and 350,333 company and person rows: Mindwile is Sweden's most experienced Clay partner. And we keep building.</p>
+              <p>If you're looking for someone who can design, build and maintain a Clay-powered sales system — from signals and sequences to reporting — this is exactly what we do every day.</p>
             </div>
             <Original src={posterShot.url} height={991} label="Share your growth story" className="text-cb-lime" />
           </div>
@@ -220,15 +220,15 @@ function ClaybackPage() {
       {/* 6 — CTA */}
       <Block index={6} className="bg-cb-lime text-cb-dark" chrome="text-cb-dark">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className={`${heading} text-5xl md:text-7xl`}>Vill du ha ditt eget Clay-år 2027?</h2>
+          <h2 className={`${heading} text-5xl md:text-7xl`}>Want your own Clay year in 2027?</h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg font-semibold leading-snug md:text-xl">
-            Mindwile hjälper svenska B2B-bolag att designa, bygga och drifta Clay- och HubSpot-drivna säljsystem. Boka ett samtal så visar vi hur vi tänker — och hur ett riktigt GTM-maskineri ser ut byggt i Clay.
+            Mindwile helps B2B companies design, build and run Clay-powered sales systems. Book a call and we'll show you how we think — and what a real GTM machine built in Clay looks like.
           </p>
           <div className="mt-10 flex flex-col items-center gap-5">
-            <Link to="/boka" className="inline-flex items-center gap-2 rounded-full bg-cb-dark px-8 py-4 text-lg font-black text-white transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cb-dark">
-              Boka ett samtal <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <Link to="/en/contact" className="inline-flex items-center gap-2 rounded-full bg-cb-dark px-8 py-4 text-lg font-black text-white transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cb-dark">
+              Book a call <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <Link to="/clay" className="text-base font-bold underline underline-offset-4 hover:no-underline">Läs mer om Shape Clay-paketet</Link>
+            <Link to="/en/clay" className="text-base font-bold underline underline-offset-4 hover:no-underline">Read more about working with us in Clay</Link>
           </div>
         </div>
       </Block>
