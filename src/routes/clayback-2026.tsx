@@ -107,7 +107,7 @@ function ClaybackPage() {
             <p className="text-xs font-black uppercase tracking-[0.2em] text-cb-lime">Mindwile · Sweden's first Clay agency</p>
             <h1 className={`${heading} mt-5 text-6xl sm:text-7xl xl:text-8xl`}>Niklas 2026 Clayback</h1>
             <p className="mt-6 max-w-lg text-lg font-semibold leading-snug md:text-xl">
-              Mindwile's 2026 in Clay: our third season of building with Clay since October 2024. A year built on signals, systems and Clay.
+              Niklas 2026 in Clay: the third season of building with Clay since October 2024. A year built on signals, systems and Clay.
             </p>
             <Original src={introShot.url} height={992} label="Niklas's 2026 Clayback" eager className="text-cb-lime" />
           </div>
