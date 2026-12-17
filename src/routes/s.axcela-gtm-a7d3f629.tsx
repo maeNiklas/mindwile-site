@@ -6,11 +6,13 @@ import {
   Bot,
   CalendarClock,
   Database,
+  Download,
   FlaskConical,
   Globe,
   Inbox,
   LayoutDashboard,
   Mail,
+  Megaphone,
   Newspaper,
   Radar,
   Rocket,
@@ -103,6 +105,12 @@ const outflows: { icon: LucideIcon; title: string; text: string; badge?: string 
     title: "ChatGPT",
     text: "Ställ frågor och bygg agenter direkt mot datan",
     badge: "MCP",
+  },
+  {
+    icon: Megaphone,
+    title: "Annonsering & performance marketing",
+    text: "Signalerna blir till målgrupper på LinkedIn, Google och Meta — hanteras tillsammans med vår performance-partner.",
+    badge: "Via partner",
   },
 ];
 
@@ -481,10 +489,10 @@ function AxcelaGtmPage() {
 
           <div className="mt-12 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
             <div className="rounded-xl border border-ink-foreground/20 p-6 md:p-8">
-              <div className="font-serif text-5xl text-ink-foreground/60 md:text-6xl">Idag</div>
-              <div className="mt-3 text-lg text-ink-foreground/80">
-                Säljandet hänger på enskilda personer och enskilda veckor
+              <div className="font-serif text-5xl text-ink-foreground/60 md:text-6xl">
+                Version 0.9
               </div>
+              <div className="mt-3 text-lg text-ink-foreground/80">Byggd i Clay och Slack</div>
             </div>
             <div className="flex items-center justify-center text-hot">
               <ArrowRight className="hidden h-8 w-8 md:block" aria-hidden />
@@ -512,14 +520,18 @@ function AxcelaGtmPage() {
               <p className="mt-3 text-ink-foreground/85">
                 Vi bygger operativsystem för att skapa nya affärer.
               </p>
+              <p className="mt-4 max-w-md text-sm text-ink-foreground/70">
+                Sidan är en kort sammanfattning — hela presentationen finns i nedladdningen. Både
+                sidan och presentationen är personliga länkar, tänkta för er.
+              </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href="/boka"
+                href="https://mindwile.com/f/924bc908480e97f25b"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-ink-foreground px-7 py-4 text-base font-semibold text-ink transition-opacity hover:opacity-90"
               >
-                Boka uppföljningen
-                <CalendarClock className="h-4 w-4" aria-hidden />
+                Ladda ned hela presentationen
+                <Download className="h-4 w-4" aria-hidden />
               </a>
               <a
                 href="mailto:niklas@mindwile.com?subject=Axcela%20%C3%97%20Mindwile%20%E2%80%94%20Q1%202027"
