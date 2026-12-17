@@ -156,7 +156,7 @@ const deliveryWeeks: { week: string; title: string; text: string }[] = [
   {
     week: "V 5–6",
     title: "Vardagen är igång",
-    text: "Veckorutinen rullar. Ni ser dagens prioriterade signaler, läser kontexten och släpper iväg nästa steg — med Slack-notiser och Claude/ChatGPT-koppling om ni vill ställa frågor direkt mot datan.",
+    text: "Veckorutinen rullar. Ni ser dagens prioriterade signaler, läser kontexten och släpper iväg nästa steg — med Slack-notiser och Claude/ChatGPT-koppling om ni vill ställa frågor direkt mot datan. Samma signaler kan också aktivera annonsering på LinkedIn, Google och Meta — hanteras tillsammans med vår performance-partner som tillägg när ni är redo.",
   },
 ];
 
@@ -484,7 +484,9 @@ function AxcelaGtmPage() {
           <p className="mt-8 max-w-3xl text-lg leading-relaxed text-ink-foreground/85 md:text-xl">
             Ni får en upprepningsbar motor för att identifiera och skapa nya affärer — byggd i Clay
             av någon som faktiskt lever i verktyget, levererad som er egen app som ni äger och
-            vidareutvecklar. På sex veckor, inte åtta.
+            vidareutvecklar. På sex veckor, inte åtta. Annonsering och performance marketing kan
+            läggas till som tillägg, tillsammans med vår performance-partner, när ni vill flytta
+            fram samma signaler också till LinkedIn, Google och Meta.
           </p>
 
           <div className="mt-12 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
