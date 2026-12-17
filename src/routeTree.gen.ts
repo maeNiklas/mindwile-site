@@ -72,6 +72,7 @@ import { Route as LunchLearnIndexRouteImport } from './routes/lunch-learn.index'
 import { Route as LunchLearnAnsokRouteImport } from './routes/lunch-learn.ansok'
 import { Route as NyheterIndexRouteImport } from './routes/nyheter.index'
 import { Route as NyheterSlugRouteImport } from './routes/nyheter.$slug'
+import { Route as SAxcelaGtmA7d3f629RouteImport } from './routes/s.axcela-gtm-a7d3f629'
 import { Route as SLazzoGtm4b8e1d6aRouteImport } from './routes/s.lazzo-gtm-4b8e1d6a'
 import { Route as SSpinitGtm7f4c9e2bRouteImport } from './routes/s.spinit-gtm-7f4c9e2b'
 import { Route as ShapeIndexRouteImport } from './routes/shape.index'
@@ -418,6 +419,11 @@ const NyheterSlugRoute = NyheterSlugRouteImport.update({
   path: '/nyheter/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SAxcelaGtmA7d3f629Route = SAxcelaGtmA7d3f629RouteImport.update({
+  id: '/s/axcela-gtm-a7d3f629',
+  path: '/s/axcela-gtm-a7d3f629',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SLazzoGtm4b8e1d6aRoute = SLazzoGtm4b8e1d6aRouteImport.update({
   id: '/s/lazzo-gtm-4b8e1d6a',
   path: '/s/lazzo-gtm-4b8e1d6a',
@@ -628,6 +634,7 @@ export interface FileRoutesByFullPath {
   '/l/$token': typeof LTokenRoute
   '/lunch-learn/ansok': typeof LunchLearnAnsokRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
+  '/s/axcela-gtm-a7d3f629': typeof SAxcelaGtmA7d3f629Route
   '/s/lazzo-gtm-4b8e1d6a': typeof SLazzoGtm4b8e1d6aRoute
   '/s/spinit-gtm-7f4c9e2b': typeof SSpinitGtm7f4c9e2bRoute
   '/shape/medtech': typeof ShapeMedtechRoute
@@ -719,6 +726,7 @@ export interface FileRoutesByTo {
   '/l/$token': typeof LTokenRoute
   '/lunch-learn/ansok': typeof LunchLearnAnsokRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
+  '/s/axcela-gtm-a7d3f629': typeof SAxcelaGtmA7d3f629Route
   '/s/lazzo-gtm-4b8e1d6a': typeof SLazzoGtm4b8e1d6aRoute
   '/s/spinit-gtm-7f4c9e2b': typeof SSpinitGtm7f4c9e2bRoute
   '/shape/medtech': typeof ShapeMedtechRoute
@@ -813,6 +821,7 @@ export interface FileRoutesById {
   '/l/$token': typeof LTokenRoute
   '/lunch-learn/ansok': typeof LunchLearnAnsokRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
+  '/s/axcela-gtm-a7d3f629': typeof SAxcelaGtmA7d3f629Route
   '/s/lazzo-gtm-4b8e1d6a': typeof SLazzoGtm4b8e1d6aRoute
   '/s/spinit-gtm-7f4c9e2b': typeof SSpinitGtm7f4c9e2bRoute
   '/shape/medtech': typeof ShapeMedtechRoute
@@ -907,6 +916,7 @@ export interface FileRouteTypes {
     | '/l/$token'
     | '/lunch-learn/ansok'
     | '/nyheter/$slug'
+    | '/s/axcela-gtm-a7d3f629'
     | '/s/lazzo-gtm-4b8e1d6a'
     | '/s/spinit-gtm-7f4c9e2b'
     | '/shape/medtech'
@@ -998,6 +1008,7 @@ export interface FileRouteTypes {
     | '/l/$token'
     | '/lunch-learn/ansok'
     | '/nyheter/$slug'
+    | '/s/axcela-gtm-a7d3f629'
     | '/s/lazzo-gtm-4b8e1d6a'
     | '/s/spinit-gtm-7f4c9e2b'
     | '/shape/medtech'
@@ -1091,6 +1102,7 @@ export interface FileRouteTypes {
     | '/l/$token'
     | '/lunch-learn/ansok'
     | '/nyheter/$slug'
+    | '/s/axcela-gtm-a7d3f629'
     | '/s/lazzo-gtm-4b8e1d6a'
     | '/s/spinit-gtm-7f4c9e2b'
     | '/shape/medtech'
@@ -1184,6 +1196,7 @@ export interface RootRouteChildren {
   GtmEngineersKonsultRoute: typeof GtmEngineersKonsultRoute
   LTokenRoute: typeof LTokenRoute
   NyheterSlugRoute: typeof NyheterSlugRoute
+  SAxcelaGtmA7d3f629Route: typeof SAxcelaGtmA7d3f629Route
   SLazzoGtm4b8e1d6aRoute: typeof SLazzoGtm4b8e1d6aRoute
   SSpinitGtm7f4c9e2bRoute: typeof SSpinitGtm7f4c9e2bRoute
   ShapeMedtechRoute: typeof ShapeMedtechRoute
@@ -1649,6 +1662,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NyheterSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/s/axcela-gtm-a7d3f629': {
+      id: '/s/axcela-gtm-a7d3f629'
+      path: '/s/axcela-gtm-a7d3f629'
+      fullPath: '/s/axcela-gtm-a7d3f629'
+      preLoaderRoute: typeof SAxcelaGtmA7d3f629RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/s/lazzo-gtm-4b8e1d6a': {
       id: '/s/lazzo-gtm-4b8e1d6a'
       path: '/s/lazzo-gtm-4b8e1d6a'
@@ -1952,6 +1972,7 @@ const rootRouteChildren: RootRouteChildren = {
   GtmEngineersKonsultRoute: GtmEngineersKonsultRoute,
   LTokenRoute: LTokenRoute,
   NyheterSlugRoute: NyheterSlugRoute,
+  SAxcelaGtmA7d3f629Route: SAxcelaGtmA7d3f629Route,
   SLazzoGtm4b8e1d6aRoute: SLazzoGtm4b8e1d6aRoute,
   SSpinitGtm7f4c9e2bRoute: SSpinitGtm7f4c9e2bRoute,
   ShapeMedtechRoute: ShapeMedtechRoute,
