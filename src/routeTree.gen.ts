@@ -65,6 +65,7 @@ import { Route as EnSalesBrainRouteImport } from './routes/en.sales-brain'
 import { Route as EnSampleRouteImport } from './routes/en.sample'
 import { Route as EnTechnologyRouteImport } from './routes/en.technology'
 import { Route as EnWebinarOutreachRouteImport } from './routes/en.webinar-outreach'
+import { Route as FTokenRouteImport } from './routes/f.$token'
 import { Route as GtmEngineersHyraRouteImport } from './routes/gtm-engineers_.hyra'
 import { Route as GtmEngineersKonsultRouteImport } from './routes/gtm-engineers_.konsult'
 import { Route as LTokenRouteImport } from './routes/l.$token'
@@ -84,6 +85,7 @@ import { Route as AuthenticatedAdminIdRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedAdminBannerRouteImport } from './routes/_authenticated/admin.banner'
 import { Route as AuthenticatedAdminBesokareRouteImport } from './routes/_authenticated/admin.besokare'
 import { Route as AuthenticatedAdminClayCourcesRouteImport } from './routes/_authenticated/admin.clay-cources'
+import { Route as AuthenticatedAdminFilerRouteImport } from './routes/_authenticated/admin.filer'
 import { Route as AuthenticatedAdminFormularRouteImport } from './routes/_authenticated/admin.formular'
 import { Route as AuthenticatedAdminLankarRouteImport } from './routes/_authenticated/admin.lankar'
 import { Route as AuthenticatedAdminNyRouteImport } from './routes/_authenticated/admin.ny'
@@ -384,6 +386,11 @@ const EnWebinarOutreachRoute = EnWebinarOutreachRouteImport.update({
   path: '/en/webinar-outreach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FTokenRoute = FTokenRouteImport.update({
+  id: '/f/$token',
+  path: '/f/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GtmEngineersHyraRoute = GtmEngineersHyraRouteImport.update({
   id: '/gtm-engineers_/hyra',
   path: '/gtm-engineers/hyra',
@@ -482,6 +489,11 @@ const AuthenticatedAdminClayCourcesRoute =
     path: '/admin/clay-cources',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminFilerRoute = AuthenticatedAdminFilerRouteImport.update({
+  id: '/admin/filer',
+  path: '/admin/filer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminFormularRoute =
   AuthenticatedAdminFormularRouteImport.update({
     id: '/admin/formular',
@@ -629,6 +641,7 @@ export interface FileRoutesByFullPath {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/f/$token': typeof FTokenRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -648,6 +661,7 @@ export interface FileRoutesByFullPath {
   '/admin/banner': typeof AuthenticatedAdminBannerRoute
   '/admin/besokare': typeof AuthenticatedAdminBesokareRoute
   '/admin/clay-cources': typeof AuthenticatedAdminClayCourcesRoute
+  '/admin/filer': typeof AuthenticatedAdminFilerRoute
   '/admin/formular': typeof AuthenticatedAdminFormularRoute
   '/admin/lankar': typeof AuthenticatedAdminLankarRoute
   '/admin/ny': typeof AuthenticatedAdminNyRoute
@@ -721,6 +735,7 @@ export interface FileRoutesByTo {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/f/$token': typeof FTokenRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -740,6 +755,7 @@ export interface FileRoutesByTo {
   '/admin/banner': typeof AuthenticatedAdminBannerRoute
   '/admin/besokare': typeof AuthenticatedAdminBesokareRoute
   '/admin/clay-cources': typeof AuthenticatedAdminClayCourcesRoute
+  '/admin/filer': typeof AuthenticatedAdminFilerRoute
   '/admin/formular': typeof AuthenticatedAdminFormularRoute
   '/admin/lankar': typeof AuthenticatedAdminLankarRoute
   '/admin/ny': typeof AuthenticatedAdminNyRoute
@@ -816,6 +832,7 @@ export interface FileRoutesById {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/f/$token': typeof FTokenRoute
   '/gtm-engineers_/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers_/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -835,6 +852,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/banner': typeof AuthenticatedAdminBannerRoute
   '/_authenticated/admin/besokare': typeof AuthenticatedAdminBesokareRoute
   '/_authenticated/admin/clay-cources': typeof AuthenticatedAdminClayCourcesRoute
+  '/_authenticated/admin/filer': typeof AuthenticatedAdminFilerRoute
   '/_authenticated/admin/formular': typeof AuthenticatedAdminFormularRoute
   '/_authenticated/admin/lankar': typeof AuthenticatedAdminLankarRoute
   '/_authenticated/admin/ny': typeof AuthenticatedAdminNyRoute
@@ -911,6 +929,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/f/$token'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
     | '/l/$token'
@@ -930,6 +949,7 @@ export interface FileRouteTypes {
     | '/admin/banner'
     | '/admin/besokare'
     | '/admin/clay-cources'
+    | '/admin/filer'
     | '/admin/formular'
     | '/admin/lankar'
     | '/admin/ny'
@@ -1003,6 +1023,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/f/$token'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
     | '/l/$token'
@@ -1022,6 +1043,7 @@ export interface FileRouteTypes {
     | '/admin/banner'
     | '/admin/besokare'
     | '/admin/clay-cources'
+    | '/admin/filer'
     | '/admin/formular'
     | '/admin/lankar'
     | '/admin/ny'
@@ -1097,6 +1119,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/f/$token'
     | '/gtm-engineers_/hyra'
     | '/gtm-engineers_/konsult'
     | '/l/$token'
@@ -1116,6 +1139,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/banner'
     | '/_authenticated/admin/besokare'
     | '/_authenticated/admin/clay-cources'
+    | '/_authenticated/admin/filer'
     | '/_authenticated/admin/formular'
     | '/_authenticated/admin/lankar'
     | '/_authenticated/admin/ny'
@@ -1192,6 +1216,7 @@ export interface RootRouteChildren {
   EnSampleRoute: typeof EnSampleRoute
   EnTechnologyRoute: typeof EnTechnologyRoute
   EnWebinarOutreachRoute: typeof EnWebinarOutreachRoute
+  FTokenRoute: typeof FTokenRoute
   GtmEngineersHyraRoute: typeof GtmEngineersHyraRoute
   GtmEngineersKonsultRoute: typeof GtmEngineersKonsultRoute
   LTokenRoute: typeof LTokenRoute
@@ -1613,6 +1638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnWebinarOutreachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/f/$token': {
+      id: '/f/$token'
+      path: '/f/$token'
+      fullPath: '/f/$token'
+      preLoaderRoute: typeof FTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gtm-engineers_/hyra': {
       id: '/gtm-engineers_/hyra'
       path: '/gtm-engineers/hyra'
@@ -1746,6 +1778,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminClayCourcesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/filer': {
+      id: '/_authenticated/admin/filer'
+      path: '/admin/filer'
+      fullPath: '/admin/filer'
+      preLoaderRoute: typeof AuthenticatedAdminFilerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/formular': {
       id: '/_authenticated/admin/formular'
       path: '/admin/formular'
@@ -1873,6 +1912,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminBannerRoute: typeof AuthenticatedAdminBannerRoute
   AuthenticatedAdminBesokareRoute: typeof AuthenticatedAdminBesokareRoute
   AuthenticatedAdminClayCourcesRoute: typeof AuthenticatedAdminClayCourcesRoute
+  AuthenticatedAdminFilerRoute: typeof AuthenticatedAdminFilerRoute
   AuthenticatedAdminFormularRoute: typeof AuthenticatedAdminFormularRoute
   AuthenticatedAdminLankarRoute: typeof AuthenticatedAdminLankarRoute
   AuthenticatedAdminNyRoute: typeof AuthenticatedAdminNyRoute
@@ -1886,6 +1926,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminBannerRoute: AuthenticatedAdminBannerRoute,
   AuthenticatedAdminBesokareRoute: AuthenticatedAdminBesokareRoute,
   AuthenticatedAdminClayCourcesRoute: AuthenticatedAdminClayCourcesRoute,
+  AuthenticatedAdminFilerRoute: AuthenticatedAdminFilerRoute,
   AuthenticatedAdminFormularRoute: AuthenticatedAdminFormularRoute,
   AuthenticatedAdminLankarRoute: AuthenticatedAdminLankarRoute,
   AuthenticatedAdminNyRoute: AuthenticatedAdminNyRoute,
@@ -1968,6 +2009,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnSampleRoute: EnSampleRoute,
   EnTechnologyRoute: EnTechnologyRoute,
   EnWebinarOutreachRoute: EnWebinarOutreachRoute,
+  FTokenRoute: FTokenRoute,
   GtmEngineersHyraRoute: GtmEngineersHyraRoute,
   GtmEngineersKonsultRoute: GtmEngineersKonsultRoute,
   LTokenRoute: LTokenRoute,

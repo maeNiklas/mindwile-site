@@ -87,6 +87,7 @@ function AdminIndex() {
           <Button asChild variant="outline"><Link to="/admin/clay-cources">Clay-Cources</Link></Button>
           <Button asChild variant="outline"><Link to="/admin/lankar">Personliga länkar</Link></Button>
           <Button asChild variant="outline"><Link to="/admin/sidor">Personliga sidor</Link></Button>
+          <Button asChild variant="outline"><Link to="/admin/filer">Filer</Link></Button>
           <Link to="/admin/ny" className="rounded-full bg-ember text-white px-5 py-2 text-sm font-medium hover:brightness-95">+ Lägg till nytt</Link>
         </div>
       </div>

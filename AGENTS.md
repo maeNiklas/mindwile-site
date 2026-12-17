@@ -14,7 +14,7 @@
 - Keep English public pages aligned with their Swedish counterparts in section order, layout, offers and behaviour, translating copy and using corresponding English destinations; reuse shared offer data and localise shared presentation components to prevent language drift.
 - Resolve header, footer and banner destinations through the shared bidirectional site-language mapping so switching languages retains the current offer or article.
 - Use bundled English article translations only when admin-authored English fields are absent; Swedish content and stored posts stay unchanged.
-- Exclude every admin and login form with `data-hs-do-not-collect="true"`; the site no longer loads HubSpot tracking or syncs contacts to it.
+- Exclude every admin and login form from visitor tracking with `data-no-collect="true"`; the site no longer loads HubSpot or syncs contacts to it.
 - Keep Clay implementation at `/clay` separate from GTM Studio coaching at `/gtm-studio`; render implementation proof points from `src/data/clay-implementation.ts` so the two offers stay distinct.
 - Render the Clay service-options section through the shared localized `ClayServiceOptions` component on both Clay routes so their comparison layout and content stay aligned.
 - Reuse `ClayCustomerLogos` on both localized Clay pages so customer assets, scrolling and reduced-motion behavior stay aligned.
@@ -47,3 +47,4 @@
 - Use the shared meeting-booking data and client-only MeetingCalendar for public Cal.com bookings; this keeps the supplied event consistent across languages without scheduling API credentials.
 
 - Render Clayback dot and halftone graphics programmatically from `src/components/clayback-graphics.tsx` with the `cb-*` colour tokens; values are deterministic and rounded so server and browser output match.
+- Upload shared admin files straight from the browser to the private `shared-files` bucket with server-issued signed upload tokens, and serve them only through `/f/<token>` redirects to short-lived signed URLs; deleting the row and object revokes the link.

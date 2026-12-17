@@ -365,6 +365,45 @@ export type Database = {
         }
         Relationships: []
       }
+      shared_files: {
+        Row: {
+          content_type: string | null
+          created_at: string
+          created_by: string | null
+          download_count: number
+          id: string
+          last_downloaded_at: string | null
+          name: string
+          size_bytes: number
+          storage_path: string
+          token: string
+        }
+        Insert: {
+          content_type?: string | null
+          created_at?: string
+          created_by?: string | null
+          download_count?: number
+          id?: string
+          last_downloaded_at?: string | null
+          name: string
+          size_bytes?: number
+          storage_path: string
+          token?: string
+        }
+        Update: {
+          content_type?: string | null
+          created_at?: string
+          created_by?: string | null
+          download_count?: number
+          id?: string
+          last_downloaded_at?: string | null
+          name?: string
+          size_bytes?: number
+          storage_path?: string
+          token?: string
+        }
+        Relationships: []
+      }
       site_banner: {
         Row: {
           enabled: boolean
