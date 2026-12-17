@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { queryOptions, useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useQuery, useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Copy, Download, FileUp, Trash2 } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/site';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import {
   createSharedFileUpload,
   deleteSharedFile,
   finalizeSharedFile,
+  getSharedFileOpens,
   listSharedFiles,
 } from '@/lib/shared-files.functions';
 
@@ -42,6 +43,7 @@ function SharedFilesAdmin() {
   const [dragging, setDragging] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [lastToken, setLastToken] = useState<string | null>(null);
+  const [openFile, setOpenFile] = useState<string | null>(null);
 
   async function upload(list: FileList | File[]) {
     const chosen = Array.from(list);
@@ -154,7 +156,8 @@ function SharedFilesAdmin() {
                 <tr><td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">Inga filer uppladdade än.</td></tr>
               )}
               {files.map((f) => (
-                <tr key={f.id} className="border-t border-border">
+                <Fragment key={f.id}>
+                <tr className="border-t border-border">
                   <td className="px-4 py-3">
                     <div className="font-medium break-all">{f.name}</div>
                     <div className="mt-0.5 text-xs text-muted-foreground break-all">{shareUrl(f.token)}</div>
@@ -162,7 +165,10 @@ function SharedFilesAdmin() {
                   <td className="px-4 py-3 whitespace-nowrap">{size(f.size_bytes)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{date(f.created_at)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    {f.download_count} ggr{f.last_downloaded_at && <div className="text-xs text-muted-foreground">senast {date(f.last_downloaded_at)}</div>}
+                    <button type="button" className="underline-offset-4 hover:underline" aria-expanded={openFile === f.id} onClick={() => setOpenFile(openFile === f.id ? null : f.id)}>
+                      {f.download_count} ggr {openFile === f.id ? '▴' : '▾'}
+                    </button>
+                    {f.last_downloaded_at && <div className="text-xs text-muted-foreground">senast {date(f.last_downloaded_at)}</div>}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
@@ -176,12 +182,107 @@ function SharedFilesAdmin() {
                     </div>
                   </td>
                 </tr>
+                {openFile === f.id && (
+                  <tr className="border-t border-border bg-muted/30">
+                    <td colSpan={5} className="px-4 py-5"><FileOpens id={f.id} /></td>
+                  </tr>
+                )}
+                </Fragment>
               ))}
             </tbody>
           </table>
         </div>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+const kindLabel = { admin: 'Du (admin)', bot: 'Trolig robot', human: 'Besökare' } as const;
+
+function device(ua: string | null) {
+  if (!ua) return 'Okänd enhet';
+  const os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'Okänt system';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Webbläsare';
+  return `${browser} på ${os}`;
+}
+
+function FileOpens({ id }: { id: string }) {
+  const fetchOpens = useServerFn(getSharedFileOpens);
+  const q = useQuery({ queryKey: ['shared-file-opens', id], queryFn: () => fetchOpens({ data: { id } }) });
+  if (q.isLoading) return <p className="text-sm text-muted-foreground">Hämtar öppningar och slår upp nätverk…</p>;
+  if (q.error || !q.data) return <p className="text-sm text-red-700">Kunde inte hämta öppningarna.</p>;
+  const { opens, visitors } = q.data;
+  if (!opens.length) return <p className="text-sm text-muted-foreground">Ingen har öppnat länken än.</p>;
+  const byVisitor = new Map(visitors.map((v) => [v.visitor_id, v]));
+  const order = [...new Set(opens.map((o) => o.visitor_id))];
+  return (
+    <div className="space-y-4">
+      <p className="text-xs text-muted-foreground">
+        Öppningar grupperade per besökare (samma webbläsare som på resten av mindwile.com). Företag gissas från formulär, e-post eller IP-nätverk –
+        en vanlig operatör som Telia eller Tele2 säger inget om vem det är.
+      </p>
+      {order.map((visitorId) => {
+        const v = byVisitor.get(visitorId);
+        const own = opens.filter((o) => o.visitor_id === visitorId);
+        const id = v?.identity;
+        const other = (v?.activity ?? []).filter((a) => a.event_type !== 'file_open');
+        return (
+          <div key={visitorId} className={`rounded-xl border border-border bg-background p-4 ${v?.kind === 'admin' ? 'opacity-60' : ''}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div className="font-medium">
+                  {id?.person ?? id?.company ?? 'Okänd person'}
+                  {id?.person && id.company ? <span className="font-normal text-muted-foreground"> · {id.company}</span> : null}
+                  {id?.title ? <span className="font-normal text-muted-foreground"> · {id.title}</span> : null}
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  {v ? kindLabel[v.kind] : 'Besökare'} #{visitorId.slice(0, 8)}
+                  {id?.basis ? ` · identifierad via ${id.basis} (${id.confidence})` : ''}
+                  {v?.emails.length ? ` · ${v.emails.join(', ')}` : ''}
+                </div>
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {other.length ? `${other.length} andra händelser på sajten sedan ${date(v?.first_seen ?? null)}` : 'Inga andra besök på sajten'}
+              </div>
+            </div>
+
+            <table className="mt-3 w-full text-xs">
+              <thead className="text-left text-muted-foreground">
+                <tr><th className="py-1 pr-3 font-medium">Öppnad</th><th className="py-1 pr-3 font-medium">IP</th><th className="py-1 pr-3 font-medium">Nätverk / ISP</th><th className="py-1 pr-3 font-medium">Plats</th><th className="py-1 font-medium">Enhet</th></tr>
+              </thead>
+              <tbody>
+                {own.map((o) => (
+                  <tr key={o.id} className="border-t border-border/60 align-top">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{date(o.created_at)}{o.download ? ' (nedladdning)' : ''}</td>
+                    <td className="py-1.5 pr-3 font-mono">{o.ip ?? '—'}</td>
+                    <td className="py-1.5 pr-3">
+                      {o.network ? <>{o.network.org ?? o.network.isp ?? '—'}{o.network.isp && o.network.isp !== o.network.org ? <span className="text-muted-foreground"> · {o.network.isp}</span> : null}{o.network.domain ? <span className="text-muted-foreground"> · {o.network.domain}</span> : null}</> : 'Slås upp vid nästa visning'}
+                    </td>
+                    <td className="py-1.5 pr-3">{o.network ? [o.network.city, o.network.country].filter(Boolean).join(', ') || '—' : '—'}</td>
+                    <td className="py-1.5">{device(o.user_agent)}{o.referrer ? <div className="text-muted-foreground break-all">från {o.referrer}</div> : null}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {other.length > 0 && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-xs font-medium">Visa besökarens övriga aktivitet på mindwile.com</summary>
+                <ul className="mt-2 max-h-72 space-y-1 overflow-y-auto text-xs">
+                  {(v?.activity ?? []).map((a, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="w-36 shrink-0 text-muted-foreground">{date(a.created_at)}</span>
+                      <span className="w-20 shrink-0 text-muted-foreground">{a.event_type === 'pageview' ? 'Sidvisning' : a.event_type === 'click' ? 'Klick' : a.event_type === 'file_open' ? 'Fil' : a.event_type === 'identify' ? 'Formulär' : a.event_type}</span>
+                      <span className="break-all">{a.event_type === 'pageview' ? a.path : a.label ?? a.path}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
