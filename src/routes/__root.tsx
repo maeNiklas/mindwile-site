@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "business-profile-verification", content: "JJWx_MV4L2v9KJ3NnqCpnzA1D3PUbcEsX-q4t9yaZg0" },
       { title: "Mindwile - Från aktivitetskrävande försäljning till operativsystem för försäljning" },
       {
         name: "description",
