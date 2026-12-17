@@ -210,11 +210,20 @@ function AxcelaGtmPage() {
             En sammanfattning av det vi pratade om den 16 december, och spelplanen fram till vår
             uppföljning den 25 januari.
           </p>
-          <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-ink-foreground/25 px-5 py-3">
-            <CalendarClock className="h-4 w-4 text-hot" aria-hidden />
-            <span className="mono text-xs uppercase tracking-[0.16em] text-ink-foreground/80">
-              Nästa steg · 25 januari 2027 · 13.00
-            </span>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="inline-flex items-center gap-3 rounded-full border border-ink-foreground/25 px-5 py-3">
+              <CalendarClock className="h-4 w-4 text-hot" aria-hidden />
+              <span className="mono text-xs uppercase tracking-[0.16em] text-ink-foreground/80">
+                Nästa steg · 25 januari 2027 · 13.00
+              </span>
+            </div>
+            <a
+              href="https://mindwile.com/f/924bc908480e97f25b"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-foreground/40 px-5 py-3 text-sm font-medium text-ink-foreground transition-colors hover:bg-ink-foreground/10"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Ladda ned summering av mötet
+            </a>
           </div>
         </div>
       </header>
