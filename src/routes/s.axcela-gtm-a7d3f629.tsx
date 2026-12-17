@@ -55,8 +55,8 @@ const whyCards: {
 }[] = [
   {
     icon: FlaskConical,
-    title: "Biotech med tillväxtambition",
-    text: "Ett specialiserat erbjudande där rätt dialog vid rätt tillfälle är viktigare än volym i kontakter.",
+    title: "Life science-SaaS i tillväxt",
+    text: "Axcela OS är ett specialiserat erbjudande där rätt dialog med rätt läkemedelsbolag vid rätt tillfälle betyder mer än volym i kontakter.",
   },
   {
     icon: Users,
@@ -381,15 +381,15 @@ function AxcelaGtmPage() {
         </p>
       </section>
 
-      {/* Signaler för biotech */}
+      {/* Signaler från läkemedelsbolag */}
       <section className="border-y border-border bg-cream-dim">
         <div className={wrap + " py-20 md:py-28"}>
           <div className={kicker + " text-ember"}>Vad som fyller er inkorg</div>
-          <h2 className={h2}>Signaler som är relevanta för biotech.</h2>
+          <h2 className={h2}>Signaler från läkemedelsbolag på väg mot en ny studie.</h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Exempel på vad som kan föregå just den typ av dialog ni vill ha. En signal är en
-            anledning att höra av sig — inte ett bevis på köpintresse. Mänskligt omdöme är en del av
-            arbetssättet.
+            Exempel på vad som kan föregå just den typ av dialog ni vill ha — hos bolag som är på
+            väg att behöva hitta patienter. En signal är en anledning att höra av sig, inte ett
+            bevis på köpintresse. Mänskligt omdöme är en del av arbetssättet.
           </p>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {signals.map((s) => (
@@ -499,8 +499,8 @@ function AxcelaGtmPage() {
           </div>
 
           <p className="mt-16 max-w-5xl border-l-2 border-hot pl-6 font-serif text-3xl leading-[1.15] md:pl-10 md:text-5xl">
-            Ni är grymma på att utveckla rätt molekyler. Låt oss hjälpa er bygga systemet som hittar
-            era nästa kunder.
+            Ni hjälper läkemedelsbolag hitta rätt patientgrupper. Låt oss hjälpa er hitta rätt
+            läkemedelsbolag — innan de själva har börjat leta.
           </p>
 
           <div className="mt-16 flex flex-col gap-8 border-t border-ink-foreground/20 pt-10 md:flex-row md:items-end md:justify-between">
