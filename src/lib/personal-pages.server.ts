@@ -20,4 +20,10 @@ export const personalPages: PersonalPage[] = [
     recipient: "Felix Jansson",
     created: "2026-12-17",
   },
+  {
+    path: "/s/hups-gtm-b4e9c2a1",
+    company: "Hups",
+    recipient: "Carl Wadmark",
+    created: "2026-12-18",
+  },
 ];
