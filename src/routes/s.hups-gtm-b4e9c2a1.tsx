@@ -216,19 +216,26 @@ function HupsGtmPage() {
             vidare med inför vår uppföljning 13 januari.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-3 rounded-full border border-ink-foreground/25 px-5 py-3">
-              <Rocket className="h-4 w-4 text-hot" aria-hidden />
-              <span className="mono text-xs uppercase tracking-[0.16em] text-ink-foreground/80">
-                Nästa steg · 13 januari 2027 · 09.30
-              </span>
-            </div>
+            <a
+              href="https://mindwile.com/f/21fcc6de0914ce16ed"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-hot px-6 py-4 text-base font-semibold text-ink-foreground transition-opacity hover:opacity-90"
+            >
+              <Download className="h-5 w-5" aria-hidden />
+              Ladda ned hela presentationen
+            </a>
             <a
               href="mailto:niklas@mindwile.com?subject=Hups%20%C3%97%20Mindwile%20%E2%80%94%20n%C3%A4sta%20steg"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-foreground/40 px-5 py-3 text-sm font-medium text-ink-foreground transition-colors hover:bg-ink-foreground/10"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-foreground/40 px-5 py-4 text-base font-medium text-ink-foreground transition-colors hover:bg-ink-foreground/10"
             >
               <Mail className="h-4 w-4" aria-hidden />
               Hör av dig
             </a>
+          </div>
+          <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-ink-foreground/25 px-5 py-3">
+            <Rocket className="h-4 w-4 text-hot" aria-hidden />
+            <span className="mono text-xs uppercase tracking-[0.16em] text-ink-foreground/80">
+              Nästa steg · 13 januari 2027 · 09.30
+            </span>
           </div>
         </div>
       </header>
@@ -594,18 +601,18 @@ function HupsGtmPage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
+                href="https://mindwile.com/f/21fcc6de0914ce16ed"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-hot px-7 py-4 text-base font-semibold text-ink-foreground transition-opacity hover:opacity-90"
+              >
+                <Download className="h-5 w-5" aria-hidden />
+                Ladda ned hela presentationen
+              </a>
+              <a
                 href="mailto:niklas@mindwile.com?subject=Hups%20%C3%97%20Mindwile%20%E2%80%94%20n%C3%A4sta%20steg"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-ink-foreground px-7 py-4 text-base font-semibold text-ink transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-foreground/40 px-7 py-4 text-base font-medium transition-colors hover:bg-ink-foreground/10"
               >
                 <Mail className="h-4 w-4" aria-hidden />
                 niklas@mindwile.com
-              </a>
-              <a
-                href="https://mindwile.com/clayback-2026"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-foreground/40 px-7 py-4 text-base font-medium transition-colors hover:bg-ink-foreground/10"
-              >
-                <Download className="h-4 w-4" aria-hidden />
-                Clayback 2026
               </a>
             </div>
           </div>
