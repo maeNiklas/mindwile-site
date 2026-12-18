@@ -7,12 +7,14 @@ import {
   Building2,
   Database,
   Download,
+  ExternalLink,
   Factory,
   Globe,
   Inbox,
   LayoutDashboard,
   Mail,
   Megaphone,
+  MonitorPlay,
   Newspaper,
   Radar,
   Rocket,
@@ -418,6 +420,33 @@ function HupsGtmPage() {
         <p className="mx-auto mt-12 max-w-3xl text-center font-serif text-2xl leading-snug md:text-3xl">
           Ni äger koden, datan och vyn. Ingen inlåsning i någon annans plattform.
         </p>
+
+        {/* Demo av egen arbetsyta */}
+        <div className="mt-16 overflow-hidden rounded-xl border border-hot/40 bg-ink text-ink-foreground md:mt-20">
+          <div className="grid gap-8 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
+            <div>
+              <div className={kicker + " text-hot"}>Live demo</div>
+              <h3 className="mt-4 font-serif text-3xl leading-snug md:text-4xl">
+                Klicka in i en demo av Hups egen arbetsyta.
+              </h3>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-foreground/85">
+                Vi har satt upp en live-demo som visar exakt hur gränssnittet skulle se ut för dig
+                och Gustav — samma vibe-kodade app som vi tittade på under mötet, nu med Hups i
+                fokus. Klicka runt på egen hand innan vi ses 13 januari.
+              </p>
+            </div>
+            <a
+              href="https://alfa.playdesc.com/s/5ba3779c940f89c3edaa11ab96e75685485a"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 rounded-md bg-hot px-8 py-5 text-base font-semibold text-ink-foreground transition-opacity hover:opacity-90 md:text-lg"
+            >
+              <MonitorPlay className="h-5 w-5" aria-hidden />
+              Öppna live-demon
+              <ExternalLink className="h-4 w-4 opacity-80" aria-hidden />
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Signaler från målmarknaden */}
