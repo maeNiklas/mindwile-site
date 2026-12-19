@@ -459,8 +459,6 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
           <ul className="space-y-2.5 text-sm text-ink-foreground/85">
             <li>info@mindwile.com</li>
             <li>{fi ? "Tukholma, Ruotsi" : en ? "Stockholm, Sweden" : "Stockholm, Sverige"}</li>
-            <li className="pt-2">Mindwile AB</li>
-            <li>{fi ? "Y-tunnus: 559170-6956" : en ? "Reg. no: 559170-6956" : "Org nr: 559170-6956"}</li>
           </ul>
         </div>
       </div>
