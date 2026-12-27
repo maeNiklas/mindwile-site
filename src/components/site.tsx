@@ -28,7 +28,6 @@ const navSv: NavItem[] = [
   },
   { to: "/clay", label: "Clay" },
   { to: "/gtm-engineers", label: "GTM Engineers" },
-  { to: "/clayback-2026", label: "Clayback 2026" },
 ];
 
 const navEn: NavItem[] = [
@@ -51,6 +50,7 @@ const copy = {
     login: "Logga in",
     cta: "Prata med oss",
     ctaTo: "/boka",
+    book: "Boka samtal",
     home: "/",
     others: [
       { to: "/en", flag: "🇬🇧", label: "Switch to English" },
@@ -60,6 +60,7 @@ const copy = {
     login: "Log in",
     cta: "Talk to us",
     ctaTo: "/en/contact",
+    book: "Book a call",
     home: "/en",
     others: [
       { to: "/", flag: "🇸🇪", label: "Byt till svenska" },
@@ -83,7 +84,7 @@ export function Logo({
   const h = height ?? (size === "lg" ? 140 : 140);
   return (
     <Link to={copy[lang].home as any} className="inline-flex items-center" aria-label="Mindwile">
-      <img src={src} alt="mindwile" style={{ height: h, width: "auto", transition: "height 300ms ease" }} />
+      <img src={src} alt="Mindwile" style={{ height: h, width: "auto", transition: "height 300ms ease" }} />
     </Link>
   );
 }
@@ -235,6 +236,15 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                   </div>
                 );
               })}
+              <Link
+                to={t.ctaTo as any}
+                className={
+                  "inline-flex items-center rounded-full px-4 py-2 text-[14.5px] font-semibold tracking-normal transition " +
+                  (dark ? "bg-white text-ink hover:bg-white/90" : "bg-primary text-primary-foreground hover:bg-primary/90")
+                }
+              >
+                {t.book}
+              </Link>
               <div className="relative group">
                 <button
                   type="button"
@@ -356,6 +366,16 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                 )}
               </div>
             ))}
+            <Link
+              to={t.ctaTo as any}
+              onClick={() => setOpen(false)}
+              className={
+                "mt-2 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition " +
+                (dark ? "bg-white text-ink hover:bg-white/90" : "bg-primary text-primary-foreground hover:bg-primary/90")
+              }
+            >
+              {t.book}
+            </Link>
             {languageLinks.map((o) => (
               <Link
                 key={o.to}
@@ -395,7 +415,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
   const links = en
     ? [
         { to: "/en", label: "Home" },
-        { to: "/en/about", label: "About mindwile" },
+        { to: "/en/about", label: "About Mindwile" },
         { to: "/en/contact", label: copy.en.cta },
         { to: "/en/news", label: "News" },
         { to: "/en/lunch-learn", label: "Lunch & Learn" },
@@ -404,9 +424,10 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
       ]
     : [
         { to: "/", label: "Start" },
-        { to: "/om-mindwile", label: "Om mindwile" },
+        { to: "/om-mindwile", label: "Om Mindwile" },
         { to: "/boka", label: copy.sv.cta },
         { to: "/nyheter", label: "Nyheter" },
+        { to: "/clayback-2026", label: "Clayback 2026" },
         { to: "/lunch-learn", label: "Lunch & Learn" },
         { to: "/live", label: "Mindwile Live" },
         { to: "/gtm-engineers", label: "GTM Engineers" },
@@ -458,7 +479,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-5 flex justify-between text-xs text-ink-foreground/60">
-          <span>© 2026 mindwile · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="hover:text-ember transition">{en ? "Hosted on Vercel" : "Hostad på Vercel"}</a></span>
+          <span>© 2026 Mindwile · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="hover:text-ember transition">{en ? "Hosted on Vercel" : "Hostad på Vercel"}</a></span>
           <span>{fi ? "Järjestelmävetoista kasvua" : en ? "Operating system for sales" : "Operativsystem för försäljning"}</span>
         </div>
       </div>

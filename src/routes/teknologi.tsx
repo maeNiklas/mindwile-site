@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow, InfinityMark } from "@/components/site
 export const Route = createFileRoute("/teknologi")({
   head: () => ({
     meta: [
-      { title: "Teknologi — Stacken vi bygger på | mindwile" },
+      { title: "Teknologi — Stacken vi bygger på | Mindwile" },
       { name: "description", content: "Ett operativsystem för försäljning kräver inte fler verktyg, det kräver rätt verktyg som pratar med varandra. HubSpot/Salesforce, Clay och HeyReach." },
       { property: "og:title", content: "Teknologi — Stacken vi bygger på" },
       { property: "og:description", content: "CRM, GTM-system och LinkedIn-automation i ett flöde." },

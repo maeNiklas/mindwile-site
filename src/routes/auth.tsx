@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Logga in — mindwile" },
+      { title: "Logga in — Mindwile" },
       { name: 'description', content: 'Logga in till Mindwiles administration.' },
       { property: 'og:title', content: 'Logga in | Mindwile' },
       { property: 'og:description', content: 'Inloggning till Mindwiles administration.' },

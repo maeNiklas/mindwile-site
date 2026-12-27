@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow, InfinityMark } from "@/components/site
 export const Route = createFileRoute("/en/revgen7")({
   head: () => ({
     meta: [
-      { title: "Revgen7 — Seven steps from market to revenue | mindwile" },
+      { title: "Revgen7 — Seven steps from market to revenue | Mindwile" },
       { name: "description", content: "Revgen7 is our seven-step methodology: from TAM and ICP to activation, conversion and iteration. A repeatable sales engine." },
       { property: "og:title", content: "Revgen7 — The seven-step method" },
       { property: "og:description", content: "One repeatable method, the same every quarter." },

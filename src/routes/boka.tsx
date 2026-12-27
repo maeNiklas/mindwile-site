@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/contact-form";
 export const Route = createFileRoute("/boka")({
   head: () => ({
     meta: [
-      { title: "Boka ett samtal med Niklas | mindwile" },
+      { title: "Boka ett samtal med Niklas | Mindwile" },
       { name: "description", content: "Boka 30 minuter för att titta på var ni står och vad ett systemdrivet arbetssätt skulle innebära för er." },
       { property: "og:title", content: "Boka ett samtal" },
       { property: "og:description", content: "30 minuter, ingen förberedelse, bara ett bra samtal." },

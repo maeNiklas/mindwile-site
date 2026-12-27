@@ -4,13 +4,13 @@ import { SiteHeader, SiteFooter, Eyebrow, SignalWave } from "@/components/site";
 export const Route = createFileRoute("/historien")({
   head: () => ({
     meta: [
-      { title: "Historien bakom mindwile — 2007 till idag" },
+      { title: "Historien bakom Mindwile — 2007 till idag" },
       {
         name: "description",
         content:
           "Från SaaS för Marketing Automation 2007 till Sveriges första Clay Agency. Tidslinjen om grundaren Niklas och bolaget bakom mindwile.",
       },
-      { property: "og:title", content: "Historien bakom mindwile" },
+      { property: "og:title", content: "Historien bakom Mindwile" },
       {
         property: "og:description",
         content:
@@ -65,7 +65,7 @@ const milestones: { year: string; title: string; body: string }[] = [
 function HistorienPage() {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader active="Om mindwile" />
+      <SiteHeader active="Om Mindwile" />
 
       <section className="mx-auto max-w-6xl px-6 py-20 grid gap-12 md:grid-cols-[1.4fr_1fr] items-center">
         <div>
@@ -108,7 +108,7 @@ function HistorienPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 grid gap-12 md:grid-cols-[1fr_1.4fr]">
         <div>
           <Eyebrow>Om bolaget</Eyebrow>
-          <h2 className="mt-5 text-3xl font-serif">Varför mindwile finns.</h2>
+          <h2 className="mt-5 text-3xl font-serif">Varför Mindwile finns.</h2>
         </div>
         <div className="space-y-5 text-muted-foreground leading-relaxed">
           <p>
@@ -123,7 +123,7 @@ function HistorienPage() {
             transparent så att kunden äger systemet efteråt.
           </p>
           <p>
-            Namnet mindwile är en lek med ord och anspelar på att göra
+            Namnet Mindwile är en lek med ord och anspelar på att göra
             annorlunda. Logotypen illustrerar signaler — för vi tror på
             signalbaserad kommunikation istället för listbaserade aktiviteter.
           </p>
@@ -138,7 +138,7 @@ function HistorienPage() {
               to="/om-mindwile"
               className="inline-flex rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground"
             >
-              Tillbaka till Om mindwile
+              Tillbaka till Om Mindwile
             </Link>
           </div>
         </div>

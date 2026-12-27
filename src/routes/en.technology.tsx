@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow, InfinityMark } from "@/components/site
 export const Route = createFileRoute("/en/technology")({
   head: () => ({
     meta: [
-      { title: "Technology — The stack we build on | mindwile" },
+      { title: "Technology — The stack we build on | Mindwile" },
       { name: "description", content: "System-driven sales process doesn't need more tools, it needs the right tools that talk to each other. HubSpot/Salesforce, Clay and HeyReach." },
       { property: "og:title", content: "Technology — The stack we build on" },
       { property: "og:description", content: "CRM, GTM system and LinkedIn automation in one flow." },

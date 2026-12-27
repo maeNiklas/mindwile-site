@@ -4,9 +4,9 @@ import { SiteHeader, SiteFooter, Eyebrow, SignalWave } from "@/components/site";
 export const Route = createFileRoute("/en/about")({
   head: () => ({
     meta: [
-      { title: "About mindwile — Long partnerships, measured in outcomes" },
+      { title: "About Mindwile — Long partnerships, measured in outcomes" },
       { name: "description", content: "Mindwile builds system-driven sales processes and growth capacity: the ability to turn effort into predictable business opportunities." },
-      { property: "og:title", content: "About mindwile" },
+      { property: "og:title", content: "About Mindwile" },
       { property: "og:description", content: "We believe in long partnerships, measured in outcomes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -18,11 +18,11 @@ export const Route = createFileRoute("/en/about")({
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader active="About mindwile" lang="en" />
+      <SiteHeader active="About Mindwile" lang="en" />
 
       <section className="mx-auto max-w-6xl px-6 py-20 grid gap-12 md:grid-cols-[1.4fr_1fr] items-center">
         <div>
-          <Eyebrow>About mindwile</Eyebrow>
+          <Eyebrow>About Mindwile</Eyebrow>
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
             We believe in long partnerships, measured in{" "}
             <span className="italic-accent">outcomes</span>.
@@ -46,7 +46,7 @@ function AboutPage() {
           <p>We had seen the same pattern over and over. Teams running faster, piling on more activities, yet unable to say what actually drove revenue. When a key person left, the results left with them.</p>
           <p>We became convinced that selling should live in a system, not in individual heroics. A system built on the market, driven by data and signals, and getting better with every cycle. A good year isn't a sales process, the ability to repeat it is.</p>
           <p>So we developed a systematic way of creating new business and learned to build it in <span className="text-foreground font-medium">Clay</span>. Today we help B2B companies make the same journey: from activity-heavy selling to an operating system for sales.</p>
-          <p>The name mindwile is a play on words, a nod to doing things differently, because that's what we believe in: constantly striving to evolve and do something new. Our logo illustrates signals, because we believe in signal-based communication rather than list-based activity.</p>
+          <p>The name Mindwile is a play on words, a nod to doing things differently, because that's what we believe in: constantly striving to evolve and do something new. Our logo illustrates signals, because we believe in signal-based communication rather than list-based activity.</p>
         </div>
       </div></section>
 

@@ -65,7 +65,7 @@ const milestones: { year: string; title: string; body: string }[] = [
 function HistorienPage() {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader active="About mindwile" lang="en" />
+      <SiteHeader active="About Mindwile" lang="en" />
 
       <section className="mx-auto max-w-6xl px-6 py-20 grid gap-12 md:grid-cols-[1.4fr_1fr] items-center">
         <div>
@@ -123,7 +123,7 @@ function HistorienPage() {
             transparently so that the customer owns the system afterwards.
           </p>
           <p>
-            The name mindwile is a play on words that alludes to doing things
+            The name Mindwile is a play on words that alludes to doing things
             differently. The logo illustrates signals — because we believe in
             signal-based communication rather than list-based activities.
           </p>

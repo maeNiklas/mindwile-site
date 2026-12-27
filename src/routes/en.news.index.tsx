@@ -12,9 +12,9 @@ const publicPostsQO = queryOptions({
 export const Route = createFileRoute("/en/news/")({
   head: () => ({
     meta: [
-      { title: "News from mindwile" },
+      { title: "News from Mindwile" },
       { name: "description", content: "Updates on what we're building, learning, and seeing in the market." },
-      { property: "og:title", content: "News from mindwile" },
+      { property: "og:title", content: "News from Mindwile" },
       { property: "og:description", content: "Updates from the team." },
     ],
   }),
@@ -39,7 +39,7 @@ function NewsPage() {
       <section className="mx-auto max-w-6xl px-6 pt-16 pb-12">
         <Eyebrow>News</Eyebrow>
         <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
-          News from <span className="italic-accent">mindwile</span>.
+          News from <span className="italic-accent">Mindwile</span>.
         </h1>
         <p className="mt-5 max-w-2xl text-muted-foreground">
           Updates on what we're building, learning, and seeing in the market.

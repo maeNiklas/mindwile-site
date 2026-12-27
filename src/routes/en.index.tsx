@@ -60,7 +60,7 @@ function EnIndex() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/en/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
-              <span aria-hidden="true" className="relative inline-flex h-4 w-4 items-center justify-center"><span className="absolute inline-flex h-full w-full rounded-full bg-signal/60 animate-ping" /><span className="absolute inline-flex h-3 w-3 rounded-full border border-signal/50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> Get 10 samples
+              <span aria-hidden="true" className="relative inline-flex h-4 w-4 items-center justify-center"><span className="absolute inline-flex h-full w-full rounded-full bg-signal/60 animate-ping" /><span className="absolute inline-flex h-3 w-3 rounded-full border border-signal/50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> Get 10 companies with buying signals
             </Link>
             <Link to="/en/clay" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
               Sweden's first <ClayWordmark className="h-5 w-auto" /> Agency
@@ -240,8 +240,8 @@ function EnIndex() {
       <section className="mx-auto max-w-6xl px-6 pb-24 pt-16">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
-            <Eyebrow>Latest from mindwile</Eyebrow>
-            <h2 className="mt-4 text-3xl md:text-4xl">Latest from mindwile.</h2>
+            <Eyebrow>Latest from Mindwile</Eyebrow>
+            <h2 className="mt-4 text-3xl md:text-4xl">News and insights.</h2>
           </div>
           <Link to="/en/news" className="text-ember font-medium hover:underline">All news →</Link>
         </div>

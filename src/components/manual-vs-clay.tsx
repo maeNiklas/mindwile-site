@@ -48,7 +48,7 @@ export function ManualVsClay({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
       <div className="relative mx-auto max-w-5xl px-6 py-24">
         <div className="mono text-[11px] tracking-[0.2em] uppercase text-ink-foreground/70">{en ? 'Manual vs automated' : 'Manuellt vs automatiserat'}</div>
         <h2 className="mt-5 text-3xl md:text-5xl !font-normal leading-tight max-w-3xl">
-          {en ? 'More time for client conversations. Less groundwork with' : 'Mer tid för kunddialoger. Mindre förarbete med'}{" "}
+          {en ? 'Let the groundwork run automatically with' : 'Låt förarbetet skötas automatiskt med'}{" "}
           <img src={clayInverted.url} alt="Clay" className="inline-block h-[1.3em] w-auto align-middle" />
         </h2>
         <p className="mt-5 max-w-3xl leading-relaxed text-ink-foreground/70">

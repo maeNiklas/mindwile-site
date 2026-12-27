@@ -25,12 +25,12 @@ export const Route = createFileRoute("/en/news/$slug")({
   loader: ({ params, context }) => context.queryClient.ensureQueryData(postQO(params.slug)),
   head: ({ loaderData }) => {
     if (!loaderData?.post) {
-      return { meta: [{ title: "Article not found — mindwile" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Article not found — Mindwile" }, { name: "robots", content: "noindex" }] };
     }
     const p = enPost(loaderData.post);
     return {
       meta: [
-        { title: `${p.title} — mindwile` },
+        { title: `${p.title} — Mindwile` },
         { name: "description", content: p.excerpt },
         { property: "og:title", content: p.title },
         { property: "og:description", content: p.excerpt },

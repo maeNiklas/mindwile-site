@@ -4,13 +4,13 @@ import { SiteHeader, SiteFooter } from "@/components/site";
 export const Route = createFileRoute("/en/lunch-learn/")({
   head: () => ({
     meta: [
-      { title: "Lunch & Learn — mindwile" },
+      { title: "Lunch & Learn — Mindwile" },
       {
         name: "description",
         content:
           "Invite your leadership team to a Lunch & Learn with mindwile. 60 minutes on how AI is changing who gets to sell and which company gets to grow.",
       },
-      { property: "og:title", content: "Lunch & Learn — mindwile" },
+      { property: "og:title", content: "Lunch & Learn — Mindwile" },
       {
         property: "og:description",
         content:

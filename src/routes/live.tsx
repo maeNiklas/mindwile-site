@@ -290,7 +290,7 @@ function LivePage() {
                 <div>
                   <div className="text-xl leading-tight">Niklas<br />Gustavsson</div>
                   <div className="mono text-[10px] tracking-[0.2em] uppercase text-white/50 mt-1">
-                    Grundare, mindwile
+                    Grundare, Mindwile
                   </div>
                 </div>
               </div>
@@ -591,7 +591,7 @@ function LivePage() {
         <div className="h-40 w-40 overflow-hidden rounded-3xl bg-ink shadow-xl shadow-ink/20">
           <img
             src={niklasPhoto.url}
-            alt="Niklas Gustavsson, grundare av mindwile"
+            alt="Niklas Gustavsson, grundare av Mindwile"
             className="h-full w-full object-cover"
             loading="lazy"
           />
@@ -603,7 +603,7 @@ function LivePage() {
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/80 max-w-2xl">
             <p>
-              Niklas är grundare av mindwile, Sveriges första Clay-fokuserade
+              Niklas är grundare av Mindwile, Sveriges första Clay-fokuserade
               GTM- och RevOps-byrå. Han har byggt säljmotorer åt svenska
               B2B-bolag i över femton år, från manuell prospektering till
               signaldrivna system.
