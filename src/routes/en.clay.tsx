@@ -12,6 +12,7 @@ import functionsIcon from '@/assets/clay-functions.png.asset.json';
 import claygentIcon from '@/assets/claygent.png.asset.json';
 import workflowsLogo from '@/assets/clay-workflows.png.asset.json';
 import claudeIcon from '@/assets/claude-icon.webp.asset.json';
+import { ClaybackProof } from "@/components/clayback-proof";
 import openaiLogo from '@/assets/openai-logotype.png.asset.json';
 
 export const Route = createFileRoute('/en/clay')({
@@ -87,6 +88,7 @@ function ClayPage() {
 
         <ClayCustomerLogos lang="en" />
 
+        <ClaybackProof lang="en" />
         <section className="border-b border-border">
           <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 sm:grid-cols-3">
             <div><p className="font-serif text-4xl !font-normal tracking-normal">≈ {clayImplementation.experienceYearsApprox} years</p><p className="mt-3 text-sm text-muted-foreground">We have worked in Clay every day.</p></div>

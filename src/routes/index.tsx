@@ -9,6 +9,7 @@ import { clayImplementation } from "@/data/clay-implementation";
 import { HomePlaydesc } from "@/components/home-playdesc";
 import { ManualVsClay } from "@/components/manual-vs-clay";
 import { HomeGtmEngineers } from "@/components/home-gtm-engineers";
+import { ClaybackProof } from "@/components/clayback-proof";
 
 
 export const Route = createFileRoute("/")({
@@ -86,6 +87,8 @@ function Index() {
         </div>
       </section>
 
+
+      <ClaybackProof lang="sv" />
 
       <section aria-labelledby="gtm-options-heading" className="!mt-0 border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
