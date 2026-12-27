@@ -6,6 +6,7 @@ export const siteLanguagePairs = [
   ['/gtm-engineers', '/en/gtm-engineers'],
   ['/gtm-engineers/hyra', '/en/gtm-engineers/hire'],
   ['/gtm-engineers/konsult', '/en/gtm-engineers/consultant'],
+  ['/jobba-som-gtm-engineer', '/en/work-as-gtm-engineer'],
   ['/for-vem/vd-grundare', '/en/for/ceo-founder'],
   ['/for-vem/saljchef', '/en/for/sales-leader'],
   ['/for-vem/specialist', '/en/for/specialist'],

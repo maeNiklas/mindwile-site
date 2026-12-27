@@ -7,7 +7,7 @@ import { roles, roleOrder, type RoleKey, type RoleLang } from "@/data/roles";
 
 const ui = {
   sv: {
-    nav: "För vem",
+    nav: "Lösningar",
     recognise: "Känner du igen dig?",
     how: "Så hjälper vi dig",
     split: "Vem gör vad",
@@ -24,7 +24,7 @@ const ui = {
     others: "Andra roller vi hjälper",
   },
   en: {
-    nav: "Who we help",
+    nav: "Solutions",
     recognise: "Sound familiar?",
     how: "How we help you",
     split: "Who does what",

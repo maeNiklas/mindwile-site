@@ -11,7 +11,6 @@ const copy = {
     knowledge: 'Det blir också en boost för att sprida kunskapen i er organisation. Genom att bygga tillsammans med ert team och dela metoder och arbetssätt hjälper en GTM Engineer fler att förstå, använda och utveckla det som byggs — så att kompetensen stannar hos er.',
     scope: 'På deltid, heltid eller för ett avgränsat projekt. Mindwile stöttar under uppdraget och ni äger det som byggs.',
     cta: 'Anlita en GTM Engineer',
-    consultant: 'Vill du själv arbeta som GTM Engineer?',
     points: [
       { icon: Database, title: 'Teknologi och AI som gör nytta', text: 'Omsätt nya möjligheter i praktiska lösningar som minskar manuellt arbete och stärker försäljning och marknad.' },
       { icon: Radar, title: 'Signaler som ger skäl att ta kontakt', text: 'Fånga relevanta förändringar och prioritera företag med en tydlig ingång till dialog.' },
@@ -25,7 +24,6 @@ const copy = {
     knowledge: 'It also gives knowledge sharing across your organisation a boost. By building alongside your team and sharing methods and ways of working, a GTM Engineer helps more people understand, use and develop what gets built — so the expertise stays with you.',
     scope: 'Part-time, full-time or for a defined project. Mindwile supports the assignment and you own what gets built.',
     cta: 'Hire a GTM Engineer',
-    consultant: 'Want to work as a GTM Engineer yourself?',
     points: [
       { icon: Database, title: 'Technology and AI that make a difference', text: 'Turn new possibilities into practical solutions that reduce manual work and strengthen sales and marketing.' },
       { icon: Radar, title: 'Signals that give you a reason to reach out', text: 'Spot relevant changes and prioritise companies with a clear conversation starter.' },
@@ -48,11 +46,6 @@ export function HomeGtmEngineers({ lang = 'sv' }: { lang?: Lang }) {
           <Button asChild size="lg" className="mt-8 h-auto min-h-12 whitespace-normal rounded-sm py-3 text-left">
             <Link to={lang === 'en' ? '/en/gtm-engineers' : '/gtm-engineers'}>{t.cta}<ArrowRight aria-hidden /></Link>
           </Button>
-          <div className="mt-4">
-            <Button asChild variant="link" className="h-auto max-w-full whitespace-normal p-0 text-left">
-              <Link to={lang === 'en' ? '/en/gtm-engineers/consultant' : '/gtm-engineers/konsult'}>{t.consultant}<ArrowRight aria-hidden /></Link>
-            </Button>
-          </div>
         </div>
         <div className="min-w-0 divide-y divide-border border-y border-border md:border-l md:pl-10">
           {t.points.map(({ icon: Icon, title, text }) => (

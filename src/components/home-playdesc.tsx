@@ -4,16 +4,16 @@ import lightLogo from '@/assets/playdesc/playdesc-logo-light.png.asset.json';
 
 const copy = {
   sv: {
-    eyebrow: 'Cockpiten',
-    title: 'Vi levererar i',
-    body: 'Playdesc är cockpiten för hela setupen. Här samlas signaler, kundhistorik, prioriteringar och nästa steg, så att säljarbetet blir tydligt och går att styra. För våra kunder konfigurerar och kör vi Playdesc så länge ni vill — och för den som vill bygga själv är plattformen gratis.',
+    eyebrow: 'Ingår i leveransen',
+    title: 'Ni följer allt i',
+    body: 'Playdesc är översikten där ni ser resultatet av det vi bygger. Här samlas signaler, kundhistorik, prioriteringar och nästa steg, så att säljarbetet blir tydligt och går att styra. Vi sätter upp och sköter Playdesc åt er som en del av tjänsten.',
     link: 'Läs mer om Playdesc',
     to: '/playdesc',
   },
   en: {
-    eyebrow: 'The cockpit',
-    title: 'We deliver in',
-    body: 'Playdesc is the cockpit for the whole setup. Signals, customer history, priorities and next steps come together in one place, so sales work becomes clear and easy to steer. For our customers we configure and run Playdesc for as long as you want — and for anyone who wants to build it themselves, the platform is free.',
+    eyebrow: 'Included in the service',
+    title: 'You follow everything in',
+    body: 'Playdesc is the overview where you see the results of what we build. Signals, customer history, priorities and next steps come together in one place, so sales work becomes clear and easy to steer. We set up and run Playdesc for you as part of the service.',
     link: 'Read more about Playdesc',
     to: '/en/playdesc',
   },

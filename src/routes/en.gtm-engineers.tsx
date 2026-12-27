@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { GtmEngineersPage } from '@/components/gtm-engineers-page';
 
 const title = 'Hire a GTM Engineer – GTM consultants | Mindwile';
-const description = 'Need GTM expertise? Hire an experienced GTM Engineer in Clay, CRM, data and AI – or find assignments as a GTM Engineer consultant through Mindwile.';
+const description = 'Need GTM expertise? Hire an experienced GTM Engineer in Clay, CRM, data and AI. Part-time, full-time or project-based, with support from Mindwile.';
 
 export const Route = createFileRoute('/en/gtm-engineers')({
   head: () => ({
@@ -21,7 +21,7 @@ export const Route = createFileRoute('/en/gtm-engineers')({
       { rel: 'alternate', hrefLang: 'sv', href: 'https://mindwile.com/gtm-engineers' },
       { rel: 'alternate', hrefLang: 'x-default', href: 'https://mindwile.com/gtm-engineers' },
     ],
-    scripts: [{ type: 'application/ld+json', children: JSON.stringify({"@context": "https://schema.org", "@type": "Service", "name": "Hire a GTM Engineer – GTM consultants", "serviceType": "GTM Engineer consulting", "description": "Need GTM expertise? Hire an experienced GTM Engineer in Clay, CRM, data and AI – or find assignments as a GTM Engineer consultant through Mindwile.", "url": "https://mindwile.com/en/gtm-engineers", "areaServed": "SE", "inLanguage": "en", "provider": {"@type": "Organization", "name": "Mindwile AB", "url": "https://mindwile.com"}}) }],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify({"@context": "https://schema.org", "@type": "Service", "name": "Hire a GTM Engineer – GTM consultants", "serviceType": "GTM Engineer consulting", "description": "Need GTM expertise? Hire an experienced GTM Engineer in Clay, CRM, data and AI. Part-time, full-time or project-based, with support from Mindwile.", "url": "https://mindwile.com/en/gtm-engineers", "areaServed": "SE", "inLanguage": "en", "provider": {"@type": "Organization", "name": "Mindwile AB", "url": "https://mindwile.com"}}) }],
   }),
   component: () => <GtmEngineersPage lang="en" />,
 });

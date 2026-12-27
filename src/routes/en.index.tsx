@@ -54,11 +54,10 @@ function EnIndex() {
             Your <em className="font-serif italic">operating system</em> for creating new business
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
-            You need to create new business — while leading, delivering or
-            developing the business. We help you build a consistent approach
-            with the right companies, relevant conversation starters and clear
-            next steps. So you can lead client conversations without doing all
-            the groundwork yourself.
+            <strong className="font-semibold text-ink-foreground">We build and run your sales system in Clay.</strong>{" "}
+            It finds the right companies, monitors buying signals and prepares
+            every outreach — so you can lead client conversations without doing
+            the groundwork, while you lead, deliver or develop the business.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/en/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
@@ -83,15 +82,15 @@ function EnIndex() {
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
-              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Two ways to work with us.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Choose the approach that suits you: we build and run it, or we build it and hand it over. If you would rather have the expertise in your own team, you can <Link to="/en/gtm-engineers" className="underline underline-offset-4 hover:text-foreground">hire a GTM Engineer</Link>.</p>
+              <Eyebrow>Our service</Eyebrow>
+              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">We build and run your sales system.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">That is our core service, Managed Services. If you would rather run the system yourselves, we build it and hand it over. And if you want the expertise in your own team, you can <Link to="/en/gtm-engineers" className="underline underline-offset-4 hover:text-foreground">hire a GTM Engineer</Link>.</p>
             </div>
             <ClayWordmark className="!h-8 w-auto" />
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want support</span>
+            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border-2 border-primary bg-background p-6 md:p-8">
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">Core service · For teams that want support</span>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Managed Services</span>
               </div>
@@ -109,7 +108,7 @@ function EnIndex() {
               </div>
             </article>
             <article aria-labelledby="built-for-you-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want to take over</span>
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm border border-border bg-background px-4 py-2 text-sm font-medium text-foreground md:right-8">Alternative · For teams that want to take over</span>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Built 4 you</span>
               </div>

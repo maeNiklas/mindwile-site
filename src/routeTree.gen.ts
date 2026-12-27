@@ -24,6 +24,7 @@ import { Route as GtmEngineersRouteImport } from './routes/gtm-engineers'
 import { Route as GtmStudioRouteImport } from './routes/gtm-studio'
 import { Route as HistorienRouteImport } from './routes/historien'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as JobbaSomGtmEngineerRouteImport } from './routes/jobba-som-gtm-engineer'
 import { Route as KonsultbolagRouteImport } from './routes/konsultbolag'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as LunchLearnRouteImport } from './routes/lunch-learn'
@@ -65,6 +66,7 @@ import { Route as EnSalesBrainRouteImport } from './routes/en.sales-brain'
 import { Route as EnSampleRouteImport } from './routes/en.sample'
 import { Route as EnTechnologyRouteImport } from './routes/en.technology'
 import { Route as EnWebinarOutreachRouteImport } from './routes/en.webinar-outreach'
+import { Route as EnWorkAsGtmEngineerRouteImport } from './routes/en.work-as-gtm-engineer'
 import { Route as ErbjudandeMedtechRouteImport } from './routes/erbjudande.medtech'
 import { Route as ErbjudandeSaasRouteImport } from './routes/erbjudande.saas'
 import { Route as ErbjudandeTjansterRouteImport } from './routes/erbjudande.tjanster'
@@ -193,6 +195,11 @@ const HistorienRoute = HistorienRouteImport.update({
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobbaSomGtmEngineerRoute = JobbaSomGtmEngineerRouteImport.update({
+  id: '/jobba-som-gtm-engineer',
+  path: '/jobba-som-gtm-engineer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KonsultbolagRoute = KonsultbolagRouteImport.update({
@@ -399,6 +406,11 @@ const EnTechnologyRoute = EnTechnologyRouteImport.update({
 const EnWebinarOutreachRoute = EnWebinarOutreachRouteImport.update({
   id: '/en/webinar-outreach',
   path: '/en/webinar-outreach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnWorkAsGtmEngineerRoute = EnWorkAsGtmEngineerRouteImport.update({
+  id: '/en/work-as-gtm-engineer',
+  path: '/en/work-as-gtm-engineer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ErbjudandeMedtechRoute = ErbjudandeMedtechRouteImport.update({
@@ -691,6 +703,7 @@ export interface FileRoutesByFullPath {
   '/gtm-studio': typeof GtmStudioRoute
   '/historien': typeof HistorienRoute
   '/home': typeof HomeRoute
+  '/jobba-som-gtm-engineer': typeof JobbaSomGtmEngineerRoute
   '/konsultbolag': typeof KonsultbolagRoute
   '/live': typeof LiveRoute
   '/lunch-learn': typeof LunchLearnRouteWithChildren
@@ -731,6 +744,7 @@ export interface FileRoutesByFullPath {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/en/work-as-gtm-engineer': typeof EnWorkAsGtmEngineerRoute
   '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
@@ -801,6 +815,7 @@ export interface FileRoutesByTo {
   '/gtm-studio': typeof GtmStudioRoute
   '/historien': typeof HistorienRoute
   '/home': typeof HomeRoute
+  '/jobba-som-gtm-engineer': typeof JobbaSomGtmEngineerRoute
   '/konsultbolag': typeof KonsultbolagRoute
   '/live': typeof LiveRoute
   '/mandagsleads': typeof MandagsleadsRoute
@@ -840,6 +855,7 @@ export interface FileRoutesByTo {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/en/work-as-gtm-engineer': typeof EnWorkAsGtmEngineerRoute
   '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
@@ -912,6 +928,7 @@ export interface FileRoutesById {
   '/gtm-studio': typeof GtmStudioRoute
   '/historien': typeof HistorienRoute
   '/home': typeof HomeRoute
+  '/jobba-som-gtm-engineer': typeof JobbaSomGtmEngineerRoute
   '/konsultbolag': typeof KonsultbolagRoute
   '/live': typeof LiveRoute
   '/lunch-learn': typeof LunchLearnRouteWithChildren
@@ -952,6 +969,7 @@ export interface FileRoutesById {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/en/work-as-gtm-engineer': typeof EnWorkAsGtmEngineerRoute
   '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
@@ -1024,6 +1042,7 @@ export interface FileRouteTypes {
     | '/gtm-studio'
     | '/historien'
     | '/home'
+    | '/jobba-som-gtm-engineer'
     | '/konsultbolag'
     | '/live'
     | '/lunch-learn'
@@ -1064,6 +1083,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/en/work-as-gtm-engineer'
     | '/erbjudande/medtech'
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
@@ -1134,6 +1154,7 @@ export interface FileRouteTypes {
     | '/gtm-studio'
     | '/historien'
     | '/home'
+    | '/jobba-som-gtm-engineer'
     | '/konsultbolag'
     | '/live'
     | '/mandagsleads'
@@ -1173,6 +1194,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/en/work-as-gtm-engineer'
     | '/erbjudande/medtech'
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
@@ -1244,6 +1266,7 @@ export interface FileRouteTypes {
     | '/gtm-studio'
     | '/historien'
     | '/home'
+    | '/jobba-som-gtm-engineer'
     | '/konsultbolag'
     | '/live'
     | '/lunch-learn'
@@ -1284,6 +1307,7 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/en/work-as-gtm-engineer'
     | '/erbjudande/medtech'
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
@@ -1356,6 +1380,7 @@ export interface RootRouteChildren {
   GtmStudioRoute: typeof GtmStudioRoute
   HistorienRoute: typeof HistorienRoute
   HomeRoute: typeof HomeRoute
+  JobbaSomGtmEngineerRoute: typeof JobbaSomGtmEngineerRoute
   KonsultbolagRoute: typeof KonsultbolagRoute
   LiveRoute: typeof LiveRoute
   LunchLearnRoute: typeof LunchLearnRouteWithChildren
@@ -1396,6 +1421,7 @@ export interface RootRouteChildren {
   EnSampleRoute: typeof EnSampleRoute
   EnTechnologyRoute: typeof EnTechnologyRoute
   EnWebinarOutreachRoute: typeof EnWebinarOutreachRoute
+  EnWorkAsGtmEngineerRoute: typeof EnWorkAsGtmEngineerRoute
   ErbjudandeMedtechRoute: typeof ErbjudandeMedtechRoute
   ErbjudandeSaasRoute: typeof ErbjudandeSaasRoute
   ErbjudandeTjansterRoute: typeof ErbjudandeTjansterRoute
@@ -1544,6 +1570,13 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobba-som-gtm-engineer': {
+      id: '/jobba-som-gtm-engineer'
+      path: '/jobba-som-gtm-engineer'
+      fullPath: '/jobba-som-gtm-engineer'
+      preLoaderRoute: typeof JobbaSomGtmEngineerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/konsultbolag': {
@@ -1831,6 +1864,13 @@ declare module '@tanstack/react-router' {
       path: '/en/webinar-outreach'
       fullPath: '/en/webinar-outreach'
       preLoaderRoute: typeof EnWebinarOutreachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/work-as-gtm-engineer': {
+      id: '/en/work-as-gtm-engineer'
+      path: '/en/work-as-gtm-engineer'
+      fullPath: '/en/work-as-gtm-engineer'
+      preLoaderRoute: typeof EnWorkAsGtmEngineerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/erbjudande/medtech': {
@@ -2268,6 +2308,7 @@ const rootRouteChildren: RootRouteChildren = {
   GtmStudioRoute: GtmStudioRoute,
   HistorienRoute: HistorienRoute,
   HomeRoute: HomeRoute,
+  JobbaSomGtmEngineerRoute: JobbaSomGtmEngineerRoute,
   KonsultbolagRoute: KonsultbolagRoute,
   LiveRoute: LiveRoute,
   LunchLearnRoute: LunchLearnRouteWithChildren,
@@ -2309,6 +2350,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnSampleRoute: EnSampleRoute,
   EnTechnologyRoute: EnTechnologyRoute,
   EnWebinarOutreachRoute: EnWebinarOutreachRoute,
+  EnWorkAsGtmEngineerRoute: EnWorkAsGtmEngineerRoute,
   ErbjudandeMedtechRoute: ErbjudandeMedtechRoute,
   ErbjudandeSaasRoute: ErbjudandeSaasRoute,
   ErbjudandeTjansterRoute: ErbjudandeTjansterRoute,

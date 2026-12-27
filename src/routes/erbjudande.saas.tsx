@@ -64,7 +64,7 @@ const BLOCKS = [
 function OfferSaasPage() {
   return (
     <div className="min-h-screen bg-white text-ink">
-      <SiteHeader theme="dark" active="Erbjudande" />
+      <SiteHeader theme="dark" active="Lösningar" />
 
       <section className="mx-auto max-w-5xl px-6 pt-16 pb-10">
         <Eyebrow>Mindwile för SaaS</Eyebrow>

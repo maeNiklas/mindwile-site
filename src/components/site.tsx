@@ -13,27 +13,21 @@ type NavItem = {
   to: string;
   label: string;
   tm?: boolean;
-  children?: { to: string; label: string }[];
+  children?: { to: string; label: string; group?: string }[];
 };
 
 const navSv: NavItem[] = [
   {
-    to: "/erbjudande/saas",
-    label: "Erbjudande",
-    children: [
-      { to: "/erbjudande/saas", label: "SaaS-bolag" },
-      { to: "/erbjudande/tjanster", label: "Tjänste- & konsultbolag" },
-      { to: "/erbjudande/medtech", label: "MedTech" },
-    ],
-  },
-  {
     to: "/for-vem/vd-grundare",
-    label: "För vem",
+    label: "Lösningar",
     children: [
-      { to: "/for-vem/vd-grundare", label: "VD och grundare" },
-      { to: "/for-vem/saljchef", label: "Säljchef och CCO" },
-      { to: "/for-vem/specialist", label: "Specialister och konsulter" },
-      { to: "/for-vem/marknad-revops", label: "Marknad och RevOps" },
+      { to: "/for-vem/vd-grundare", label: "VD och grundare", group: "Per roll" },
+      { to: "/for-vem/saljchef", label: "Säljchef och CCO", group: "Per roll" },
+      { to: "/for-vem/specialist", label: "Specialister och konsulter", group: "Per roll" },
+      { to: "/for-vem/marknad-revops", label: "Marknad och RevOps", group: "Per roll" },
+      { to: "/erbjudande/saas", label: "SaaS-bolag", group: "Per bransch" },
+      { to: "/erbjudande/tjanster", label: "Tjänste- & konsultbolag", group: "Per bransch" },
+      { to: "/erbjudande/medtech", label: "MedTech", group: "Per bransch" },
     ],
   },
   { to: "/clay", label: "Clay" },
@@ -42,22 +36,16 @@ const navSv: NavItem[] = [
 
 const navEn: NavItem[] = [
   {
-    to: "/en/offering/saas",
-    label: "Offering",
-    children: [
-      { to: "/en/offering/saas", label: "SaaS companies" },
-      { to: "/en/offering/services", label: "Services & consulting" },
-      { to: "/en/offering/medtech", label: "MedTech" },
-    ],
-  },
-  {
     to: "/en/for/ceo-founder",
-    label: "Who we help",
+    label: "Solutions",
     children: [
-      { to: "/en/for/ceo-founder", label: "CEOs and founders" },
-      { to: "/en/for/sales-leader", label: "Sales leaders and CCOs" },
-      { to: "/en/for/specialist", label: "Specialists and consultants" },
-      { to: "/en/for/marketing-revops", label: "Marketing and RevOps" },
+      { to: "/en/for/ceo-founder", label: "CEOs and founders", group: "By role" },
+      { to: "/en/for/sales-leader", label: "Sales leaders and CCOs", group: "By role" },
+      { to: "/en/for/specialist", label: "Specialists and consultants", group: "By role" },
+      { to: "/en/for/marketing-revops", label: "Marketing and RevOps", group: "By role" },
+      { to: "/en/offering/saas", label: "SaaS companies", group: "By industry" },
+      { to: "/en/offering/services", label: "Services & consulting", group: "By industry" },
+      { to: "/en/offering/medtech", label: "MedTech", group: "By industry" },
     ],
   },
   { to: "/en/clay", label: "Clay" },
@@ -130,7 +118,7 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
   const nav = lang === "en" ? navEn : navSv;
   const t = copy[lang];
   const pathname = useRouterState({ select: state => state.location.pathname });
-  const isNavActive = (item: NavItem) => active === item.label || pathname === item.to || pathname.startsWith(item.to + '/');
+  const isNavActive = (item: NavItem) => active === item.label || pathname === item.to || pathname.startsWith(item.to + '/') || !!item.children?.some(c => pathname === c.to);
   const languageLinks = t.others.map(other => ({ ...other, to: siteLanguageDestination(pathname, lang === 'en' ? 'sv' : 'en') }));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -237,9 +225,12 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                           (dark ? "border-white/15 bg-ink opacity-100" : "border-border bg-white")
                         }
                       >
-                        {n.children.map((c) => (
+                        {n.children.map((c, ci) => (
+                          <div key={c.to + c.label}>
+                          {c.group && c.group !== n.children![ci - 1]?.group && (
+                            <div className={"px-3 pb-1 pt-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] " + (ci > 0 ? "mt-1 border-t " : "") + (dark ? "border-white/10 text-white/50" : "border-border text-muted-foreground")}>{c.group}</div>
+                          )}
                           <Link
-                            key={c.to + c.label}
                             to={c.to as any}
                             className={
                               "block rounded-lg px-3 py-2.5 text-[14px] font-medium transition " +
@@ -250,6 +241,7 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                           >
                             {c.label}
                           </Link>
+                          </div>
                         ))}
                       </div>
                     </div>
@@ -369,9 +361,12 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                 </Link>
                 {n.children && (
                   <div className="ml-3 flex flex-col gap-1 border-l border-current/10 pl-3">
-                    {n.children.map((c) => (
+                    {n.children.map((c, ci) => (
+                      <div key={c.to + c.label} className="flex flex-col">
+                      {c.group && c.group !== n.children![ci - 1]?.group && (
+                        <div className={"px-3 pb-1 pt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] " + (dark ? "text-white/50" : "text-muted-foreground")}>{c.group}</div>
+                      )}
                       <Link
-                        key={c.to + c.label}
                         to={c.to as any}
                         onClick={() => setOpen(false)}
                         className={
@@ -381,6 +376,7 @@ export function SiteHeader({ active, admin = false, theme = "dark", lang = "sv",
                       >
                         {c.label}
                       </Link>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -441,6 +437,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
         { to: "/en/lunch-learn", label: "Lunch & Learn" },
         { to: "/en/live", label: "Mindwile Live" },
         { to: "/en/gtm-engineers", label: "GTM Engineers" },
+        { to: "/en/work-as-gtm-engineer", label: "Work as a GTM Engineer" },
       ]
     : [
         { to: "/", label: "Start" },
@@ -451,6 +448,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
         { to: "/lunch-learn", label: "Lunch & Learn" },
         { to: "/live", label: "Mindwile Live" },
         { to: "/gtm-engineers", label: "GTM Engineers" },
+        { to: "/jobba-som-gtm-engineer", label: "Jobba som GTM Engineer" },
       ];
 
   const langLinks = en

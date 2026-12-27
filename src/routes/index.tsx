@@ -69,10 +69,10 @@ function Index() {
             Ditt <em className="font-serif italic">operativsystem</em> för att skapa nya affärer
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
-            Du ska skapa nya affärer — samtidigt som du leder, levererar eller
-            utvecklar verksamheten. Vi hjälper dig att få ett återkommande
-            nykundsarbete med rätt företag, relevanta ingångar och tydliga nästa
-            steg. Så att du kan ta kunddialogerna utan att göra allt förarbete själv.
+            <strong className="font-semibold text-ink-foreground">Vi bygger och driver ert säljsystem i Clay.</strong>{" "}
+            Det hittar rätt företag, bevakar köpsignaler och förbereder varje
+            kontakt — så att du kan ta kunddialogerna utan att göra förarbetet
+            själv, samtidigt som du leder, levererar eller utvecklar verksamheten.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
@@ -97,15 +97,15 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
-              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Två sätt att arbeta med oss.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Välj det arbetssätt som passar er: vi bygger och sköter, eller vi bygger och lämnar över. Vill ni hellre ha kompetensen i ert eget team kan ni <Link to="/gtm-engineers" className="underline underline-offset-4 hover:text-foreground">hyra en GTM Engineer</Link>.</p>
+              <Eyebrow>Vår tjänst</Eyebrow>
+              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Vi bygger och driver ert säljsystem.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Det är vår huvudtjänst, Managed Services. Vill ni hellre driva systemet själva bygger vi det och lämnar över. Och vill ni ha kompetensen i ert eget team kan ni <Link to="/gtm-engineers" className="underline underline-offset-4 hover:text-foreground">hyra en GTM Engineer</Link>.</p>
             </div>
             <ClayWordmark className="!h-8 w-auto" />
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">För er som vill bli avlastade</span>
+            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border-2 border-primary bg-background p-6 md:p-8">
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">Huvudtjänst · För er som vill bli avlastade</span>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Managed Services</span>
               </div>
@@ -123,7 +123,7 @@ function Index() {
               </div>
             </article>
             <article aria-labelledby="built-for-you-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">För er som vill ta över själva</span>
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm border border-border bg-background px-4 py-2 text-sm font-medium text-foreground md:right-8">Alternativ · För er som vill ta över själva</span>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Built 4 you</span>
               </div>

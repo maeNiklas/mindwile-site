@@ -62,7 +62,7 @@ const BLOCKS = [
 function OfferMedtechPageEn() {
   return (
     <div className="min-h-screen bg-background text-ink">
-      <SiteHeader theme="dark" active="Offering" lang="en" />
+      <SiteHeader theme="dark" active="Solutions" lang="en" />
 
       <section className="mx-auto max-w-5xl px-6 pt-16 pb-10">
         <Eyebrow>Mindwile for MedTech</Eyebrow>

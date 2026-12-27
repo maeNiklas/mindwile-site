@@ -6,7 +6,7 @@ import { SiteFooter, SiteHeader } from '@/components/site';
 
 const copy = {
   sv: {
-    eyebrow: 'GTM Engineers och GTM-kompetens som konsulter',
+    eyebrow: 'Separat tjänst · GTM Engineers',
     title: 'Anlita en GTM Engineer',
     lead: 'Hyr in en erfaren GTM Engineer som bygger era säljflöden i Clay, kopplar dem till ert CRM och ser till att säljarna vet vilka företag de ska kontakta och varför just nu. Ni kan ta in konsulten på deltid, heltid eller för ett avgränsat projekt. Mindwile stöttar under uppdraget och ni äger det som byggs.',
     ctaCompany: 'Jag vill hyra en GTM Engineer',
@@ -56,13 +56,13 @@ const copy = {
       ['Intro', 'Vi lär känna varandra och går igenom våra arbetssätt och verktyg.'],
       ['Uppdrag', 'Vi matchar dig med ett bolag som passar.'],
     ],
-    finalTitle: 'Vilken sida står du på?',
-    finalLead: 'Hör av dig så tar vi ett första samtal — oavsett om ni söker en GTM Engineer eller vill bli en.',
+    finalTitle: 'Redo att ta in en GTM Engineer?',
+    finalLead: 'Hör av dig så tar vi ett första samtal om vad ni behöver och hur en GTM Engineer kan hjälpa er.',
     subjectCompany: 'Hyra GTM Engineer',
     subjectConsultant: 'Bli GTM Engineer-konsult',
   },
   en: {
-    eyebrow: 'GTM Engineers and GTM expertise as consultants',
+    eyebrow: 'Separate service · GTM Engineers',
     title: 'The right GTM Engineer. In place when you need one.',
     lead: 'We match companies that need to build or run their sales workflows with experienced GTM Engineers — consultants who know Clay, CRM, data and AI, trained in how we work at Mindwile.',
     ctaCompany: 'I want to hire a GTM Engineer',
@@ -112,8 +112,8 @@ const copy = {
       ['Intro', 'We get to know each other and walk through our methods and tools.'],
       ['Assignment', 'We match you with a company that fits.'],
     ],
-    finalTitle: 'Which side are you on?',
-    finalLead: 'Get in touch for a first conversation — whether you are looking for a GTM Engineer or want to become one.',
+    finalTitle: 'Ready to bring in a GTM Engineer?',
+    finalLead: 'Get in touch for a first conversation about what you need and how a GTM Engineer can help.',
     subjectCompany: 'Hire a GTM Engineer',
     subjectConsultant: 'Become a GTM Engineer consultant',
   },
@@ -162,7 +162,6 @@ export function GtmEngineersPage({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
             <p className="mt-6 max-w-2xl text-lg opacity-80 md:text-xl">{t.lead}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to={gtmEngineerPaths.company[lang]} className={`${btn} bg-ink-foreground text-ink`}>{t.ctaCompany}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-              <Link to={gtmEngineerPaths.consultant[lang]} className={`${btn} border border-ink-foreground/40 text-ink-foreground`}>{t.ctaConsultant}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>
@@ -180,7 +179,7 @@ export function GtmEngineersPage({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
         </section>
 
         <section className="border-t border-border">
-          <div className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-2 md:py-24">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:py-24">
             <article id="for-bolag" className="scroll-mt-24 flex flex-col rounded-xl bg-ink p-8 text-ink-foreground md:p-10">
               <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-70">{t.companyEyebrow}</p>
               <h2 className="mt-4 text-2xl md:text-3xl">{t.companyTitle}</h2>
@@ -188,22 +187,9 @@ export function GtmEngineersPage({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
               <Points items={t.companyPoints} iconClass="text-ink-foreground" />
               <Link to={gtmEngineerPaths.company[lang]} className={`${btn} mt-10 self-start bg-ink-foreground text-ink`}>{t.companyCta}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             </article>
-            <article id="for-konsulter" className="scroll-mt-24 flex flex-col rounded-xl border border-border p-8 md:p-10">
-              <p className="eyebrow">{t.consultantEyebrow}</p>
-              <h2 className="mt-4 text-2xl md:text-3xl">{t.consultantTitle}</h2>
-              <p className="mt-4 text-muted-foreground">{t.consultantLead}</p>
-              <Points items={t.consultantPoints} />
-              <Link to={gtmEngineerPaths.consultant[lang]} className={`${btn} mt-10 self-start bg-primary text-primary-foreground`}>{t.consultantCta}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            </article>
-          </div>
-        </section>
-
-        <section className="border-t border-border">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-            <h2 className="text-3xl md:text-4xl">{t.howTitle}</h2>
-            <div className="mt-12 grid gap-12 md:grid-cols-2">
-              <Steps label={t.howCompany} steps={t.stepsCompany} />
-              <Steps label={t.howConsultant} steps={t.stepsConsultant} />
+            <div className="md:pt-4">
+              <h2 className="text-3xl md:text-4xl">{t.howTitle}</h2>
+              <div className="mt-8"><Steps label={t.howCompany} steps={t.stepsCompany} /></div>
             </div>
           </div>
         </section>
@@ -214,8 +200,43 @@ export function GtmEngineersPage({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
             <p className="mt-4 text-lg text-muted-foreground">{t.finalLead}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link to={gtmEngineerPaths.company[lang]} className={`${btn} bg-primary text-primary-foreground`}>{t.ctaCompany}</Link>
-              <Link to={gtmEngineerPaths.consultant[lang]} className={`${btn} border border-border`}>{t.ctaConsultant}</Link>
             </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter lang={lang} />
+    </div>
+  );
+}
+
+export function GtmConsultantPage({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
+  const t = copy[lang];
+  const btn = 'inline-flex items-center gap-2 rounded-md px-6 py-3 font-medium transition-opacity hover:opacity-90';
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SiteHeader lang={lang} overlay />
+      <main lang={lang} className="!mt-0 flex-1">
+        <section className="!mt-0 relative flex min-h-[50svh] items-center overflow-hidden bg-ink text-ink-foreground" aria-labelledby="gtm-consultant-title">
+          <div aria-hidden="true" className="hero-sway sample-hero-streak absolute -inset-[10%] blur-2xl" />
+          <div aria-hidden="true" className="sample-hero-lines absolute inset-0 opacity-40" />
+          <div className="relative mx-auto w-full max-w-6xl px-6 pt-32 pb-14 md:pt-44 md:pb-16">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-70">{t.consultantEyebrow}</p>
+            <h1 id="gtm-consultant-title" className="mt-4 max-w-4xl text-3xl !font-normal leading-[1.05] sm:text-4xl md:text-6xl">{t.consultantTitle}</h1>
+            <p className="mt-6 max-w-2xl text-lg opacity-80 md:text-xl">{t.consultantLead}</p>
+            <div className="mt-10">
+              <Link to={gtmEngineerPaths.consultant[lang]} className={`${btn} bg-ink-foreground text-ink`}>{t.consultantCta}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            </div>
+          </div>
+        </section>
+        <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
+          <div>
+            <h2 className="text-3xl md:text-4xl">{lang === 'en' ? 'What you get' : 'Det här får du'}</h2>
+            <Points items={t.consultantPoints} />
+          </div>
+          <div>
+            <h2 className="text-3xl md:text-4xl">{t.howTitle}</h2>
+            <div className="mt-8"><Steps label={t.howConsultant} steps={t.stepsConsultant} /></div>
+            <Link to={gtmEngineerPaths.consultant[lang]} className={`${btn} mt-10 bg-primary text-primary-foreground`}>{t.consultantCta}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>
