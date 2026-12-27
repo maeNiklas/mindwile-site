@@ -42,7 +42,14 @@ function Block({ index, className, chrome, darkGround = false, children }: { ind
   return (
     <section className={`relative flex min-h-dvh snap-start flex-col overflow-hidden font-sans ${className}`}>
       <div className={`grid grid-cols-3 items-center px-5 pt-5 text-sm font-black md:px-10 md:pt-7 md:text-base ${chrome}`}>
-        <span>Clayback</span>
+        <span>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-current px-3 py-1 text-xs font-black transition hover:scale-[1.03] md:px-4 md:py-1.5 md:text-sm"
+          >
+            <span aria-hidden>←</span> mindwile.com
+          </Link>
+        </span>
         <span className="flex justify-center gap-1.5" aria-label={`Part ${index} of ${TOTAL}`} role="img">
           {Array.from({ length: TOTAL }, (_, i) => (
             <span key={i} className={`h-1.5 rounded-full bg-current ${i + 1 === index ? 'w-6' : 'w-1.5 opacity-40'}`} />
