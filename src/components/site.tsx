@@ -26,6 +26,16 @@ const navSv: NavItem[] = [
       { to: "/erbjudande/medtech", label: "MedTech" },
     ],
   },
+  {
+    to: "/for-vem/vd-grundare",
+    label: "För vem",
+    children: [
+      { to: "/for-vem/vd-grundare", label: "VD och grundare" },
+      { to: "/for-vem/saljchef", label: "Säljchef och CCO" },
+      { to: "/for-vem/specialist", label: "Specialister och konsulter" },
+      { to: "/for-vem/marknad-revops", label: "Marknad och RevOps" },
+    ],
+  },
   { to: "/clay", label: "Clay" },
   { to: "/gtm-engineers", label: "GTM Engineers" },
 ];
@@ -38,6 +48,16 @@ const navEn: NavItem[] = [
       { to: "/en/offering/saas", label: "SaaS companies" },
       { to: "/en/offering/services", label: "Services & consulting" },
       { to: "/en/offering/medtech", label: "MedTech" },
+    ],
+  },
+  {
+    to: "/en/for/ceo-founder",
+    label: "Who we help",
+    children: [
+      { to: "/en/for/ceo-founder", label: "CEOs and founders" },
+      { to: "/en/for/sales-leader", label: "Sales leaders and CCOs" },
+      { to: "/en/for/specialist", label: "Specialists and consultants" },
+      { to: "/en/for/marketing-revops", label: "Marketing and RevOps" },
     ],
   },
   { to: "/en/clay", label: "Clay" },

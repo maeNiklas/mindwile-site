@@ -69,6 +69,10 @@ import { Route as ErbjudandeMedtechRouteImport } from './routes/erbjudande.medte
 import { Route as ErbjudandeSaasRouteImport } from './routes/erbjudande.saas'
 import { Route as ErbjudandeTjansterRouteImport } from './routes/erbjudande.tjanster'
 import { Route as FTokenRouteImport } from './routes/f.$token'
+import { Route as ForVemMarknadRevopsRouteImport } from './routes/for-vem.marknad-revops'
+import { Route as ForVemSaljchefRouteImport } from './routes/for-vem.saljchef'
+import { Route as ForVemSpecialistRouteImport } from './routes/for-vem.specialist'
+import { Route as ForVemVdGrundareRouteImport } from './routes/for-vem.vd-grundare'
 import { Route as GtmEngineersHyraRouteImport } from './routes/gtm-engineers_.hyra'
 import { Route as GtmEngineersKonsultRouteImport } from './routes/gtm-engineers_.konsult'
 import { Route as LTokenRouteImport } from './routes/l.$token'
@@ -95,6 +99,10 @@ import { Route as AuthenticatedAdminLankarRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAdminNyRouteImport } from './routes/_authenticated/admin.ny'
 import { Route as AuthenticatedAdminReplaysRouteImport } from './routes/_authenticated/admin.replays'
 import { Route as AuthenticatedAdminSidorRouteImport } from './routes/_authenticated/admin.sidor'
+import { Route as EnForCeoFounderRouteImport } from './routes/en.for.ceo-founder'
+import { Route as EnForMarketingRevopsRouteImport } from './routes/en.for.marketing-revops'
+import { Route as EnForSalesLeaderRouteImport } from './routes/en.for.sales-leader'
+import { Route as EnForSpecialistRouteImport } from './routes/en.for.specialist'
 import { Route as EnGtmEngineersConsultantRouteImport } from './routes/en.gtm-engineers_.consultant'
 import { Route as EnGtmEngineersHireRouteImport } from './routes/en.gtm-engineers_.hire'
 import { Route as EnLunchLearnIndexRouteImport } from './routes/en.lunch-learn.index'
@@ -413,6 +421,26 @@ const FTokenRoute = FTokenRouteImport.update({
   path: '/f/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForVemMarknadRevopsRoute = ForVemMarknadRevopsRouteImport.update({
+  id: '/for-vem/marknad-revops',
+  path: '/for-vem/marknad-revops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForVemSaljchefRoute = ForVemSaljchefRouteImport.update({
+  id: '/for-vem/saljchef',
+  path: '/for-vem/saljchef',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForVemSpecialistRoute = ForVemSpecialistRouteImport.update({
+  id: '/for-vem/specialist',
+  path: '/for-vem/specialist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForVemVdGrundareRoute = ForVemVdGrundareRouteImport.update({
+  id: '/for-vem/vd-grundare',
+  path: '/for-vem/vd-grundare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GtmEngineersHyraRoute = GtmEngineersHyraRouteImport.update({
   id: '/gtm-engineers_/hyra',
   path: '/gtm-engineers/hyra',
@@ -548,6 +576,26 @@ const AuthenticatedAdminSidorRoute = AuthenticatedAdminSidorRouteImport.update({
   id: '/admin/sidor',
   path: '/admin/sidor',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const EnForCeoFounderRoute = EnForCeoFounderRouteImport.update({
+  id: '/en/for/ceo-founder',
+  path: '/en/for/ceo-founder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnForMarketingRevopsRoute = EnForMarketingRevopsRouteImport.update({
+  id: '/en/for/marketing-revops',
+  path: '/en/for/marketing-revops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnForSalesLeaderRoute = EnForSalesLeaderRouteImport.update({
+  id: '/en/for/sales-leader',
+  path: '/en/for/sales-leader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnForSpecialistRoute = EnForSpecialistRouteImport.update({
+  id: '/en/for/specialist',
+  path: '/en/for/specialist',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EnGtmEngineersConsultantRoute =
   EnGtmEngineersConsultantRouteImport.update({
@@ -687,6 +735,10 @@ export interface FileRoutesByFullPath {
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
+  '/for-vem/marknad-revops': typeof ForVemMarknadRevopsRoute
+  '/for-vem/saljchef': typeof ForVemSaljchefRoute
+  '/for-vem/specialist': typeof ForVemSpecialistRoute
+  '/for-vem/vd-grundare': typeof ForVemVdGrundareRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -713,6 +765,10 @@ export interface FileRoutesByFullPath {
   '/admin/ny': typeof AuthenticatedAdminNyRoute
   '/admin/replays': typeof AuthenticatedAdminReplaysRoute
   '/admin/sidor': typeof AuthenticatedAdminSidorRoute
+  '/en/for/ceo-founder': typeof EnForCeoFounderRoute
+  '/en/for/marketing-revops': typeof EnForMarketingRevopsRoute
+  '/en/for/sales-leader': typeof EnForSalesLeaderRoute
+  '/en/for/specialist': typeof EnForSpecialistRoute
   '/en/gtm-engineers/consultant': typeof EnGtmEngineersConsultantRoute
   '/en/gtm-engineers/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
@@ -788,6 +844,10 @@ export interface FileRoutesByTo {
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
+  '/for-vem/marknad-revops': typeof ForVemMarknadRevopsRoute
+  '/for-vem/saljchef': typeof ForVemSaljchefRoute
+  '/for-vem/specialist': typeof ForVemSpecialistRoute
+  '/for-vem/vd-grundare': typeof ForVemVdGrundareRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -814,6 +874,10 @@ export interface FileRoutesByTo {
   '/admin/ny': typeof AuthenticatedAdminNyRoute
   '/admin/replays': typeof AuthenticatedAdminReplaysRoute
   '/admin/sidor': typeof AuthenticatedAdminSidorRoute
+  '/en/for/ceo-founder': typeof EnForCeoFounderRoute
+  '/en/for/marketing-revops': typeof EnForMarketingRevopsRoute
+  '/en/for/sales-leader': typeof EnForSalesLeaderRoute
+  '/en/for/specialist': typeof EnForSpecialistRoute
   '/en/gtm-engineers/consultant': typeof EnGtmEngineersConsultantRoute
   '/en/gtm-engineers/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
@@ -892,6 +956,10 @@ export interface FileRoutesById {
   '/erbjudande/saas': typeof ErbjudandeSaasRoute
   '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
+  '/for-vem/marknad-revops': typeof ForVemMarknadRevopsRoute
+  '/for-vem/saljchef': typeof ForVemSaljchefRoute
+  '/for-vem/specialist': typeof ForVemSpecialistRoute
+  '/for-vem/vd-grundare': typeof ForVemVdGrundareRoute
   '/gtm-engineers_/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers_/konsult': typeof GtmEngineersKonsultRoute
   '/l/$token': typeof LTokenRoute
@@ -918,6 +986,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/ny': typeof AuthenticatedAdminNyRoute
   '/_authenticated/admin/replays': typeof AuthenticatedAdminReplaysRoute
   '/_authenticated/admin/sidor': typeof AuthenticatedAdminSidorRoute
+  '/en/for/ceo-founder': typeof EnForCeoFounderRoute
+  '/en/for/marketing-revops': typeof EnForMarketingRevopsRoute
+  '/en/for/sales-leader': typeof EnForSalesLeaderRoute
+  '/en/for/specialist': typeof EnForSpecialistRoute
   '/en/gtm-engineers_/consultant': typeof EnGtmEngineersConsultantRoute
   '/en/gtm-engineers_/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
@@ -996,6 +1068,10 @@ export interface FileRouteTypes {
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
     | '/f/$token'
+    | '/for-vem/marknad-revops'
+    | '/for-vem/saljchef'
+    | '/for-vem/specialist'
+    | '/for-vem/vd-grundare'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
     | '/l/$token'
@@ -1022,6 +1098,10 @@ export interface FileRouteTypes {
     | '/admin/ny'
     | '/admin/replays'
     | '/admin/sidor'
+    | '/en/for/ceo-founder'
+    | '/en/for/marketing-revops'
+    | '/en/for/sales-leader'
+    | '/en/for/specialist'
     | '/en/gtm-engineers/consultant'
     | '/en/gtm-engineers/hire'
     | '/en/lunch-learn/apply'
@@ -1097,6 +1177,10 @@ export interface FileRouteTypes {
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
     | '/f/$token'
+    | '/for-vem/marknad-revops'
+    | '/for-vem/saljchef'
+    | '/for-vem/specialist'
+    | '/for-vem/vd-grundare'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
     | '/l/$token'
@@ -1123,6 +1207,10 @@ export interface FileRouteTypes {
     | '/admin/ny'
     | '/admin/replays'
     | '/admin/sidor'
+    | '/en/for/ceo-founder'
+    | '/en/for/marketing-revops'
+    | '/en/for/sales-leader'
+    | '/en/for/specialist'
     | '/en/gtm-engineers/consultant'
     | '/en/gtm-engineers/hire'
     | '/en/lunch-learn/apply'
@@ -1200,6 +1288,10 @@ export interface FileRouteTypes {
     | '/erbjudande/saas'
     | '/erbjudande/tjanster'
     | '/f/$token'
+    | '/for-vem/marknad-revops'
+    | '/for-vem/saljchef'
+    | '/for-vem/specialist'
+    | '/for-vem/vd-grundare'
     | '/gtm-engineers_/hyra'
     | '/gtm-engineers_/konsult'
     | '/l/$token'
@@ -1226,6 +1318,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/ny'
     | '/_authenticated/admin/replays'
     | '/_authenticated/admin/sidor'
+    | '/en/for/ceo-founder'
+    | '/en/for/marketing-revops'
+    | '/en/for/sales-leader'
+    | '/en/for/specialist'
     | '/en/gtm-engineers_/consultant'
     | '/en/gtm-engineers_/hire'
     | '/en/lunch-learn/apply'
@@ -1304,6 +1400,10 @@ export interface RootRouteChildren {
   ErbjudandeSaasRoute: typeof ErbjudandeSaasRoute
   ErbjudandeTjansterRoute: typeof ErbjudandeTjansterRoute
   FTokenRoute: typeof FTokenRoute
+  ForVemMarknadRevopsRoute: typeof ForVemMarknadRevopsRoute
+  ForVemSaljchefRoute: typeof ForVemSaljchefRoute
+  ForVemSpecialistRoute: typeof ForVemSpecialistRoute
+  ForVemVdGrundareRoute: typeof ForVemVdGrundareRoute
   GtmEngineersHyraRoute: typeof GtmEngineersHyraRoute
   GtmEngineersKonsultRoute: typeof GtmEngineersKonsultRoute
   LTokenRoute: typeof LTokenRoute
@@ -1318,6 +1418,10 @@ export interface RootRouteChildren {
   EnIndexRoute: typeof EnIndexRoute
   NyheterIndexRoute: typeof NyheterIndexRoute
   ShapeIndexRoute: typeof ShapeIndexRoute
+  EnForCeoFounderRoute: typeof EnForCeoFounderRoute
+  EnForMarketingRevopsRoute: typeof EnForMarketingRevopsRoute
+  EnForSalesLeaderRoute: typeof EnForSalesLeaderRoute
+  EnForSpecialistRoute: typeof EnForSpecialistRoute
   EnGtmEngineersConsultantRoute: typeof EnGtmEngineersConsultantRoute
   EnGtmEngineersHireRoute: typeof EnGtmEngineersHireRoute
   EnLunchLearnApplyRoute: typeof EnLunchLearnApplyRoute
@@ -1757,6 +1861,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/for-vem/marknad-revops': {
+      id: '/for-vem/marknad-revops'
+      path: '/for-vem/marknad-revops'
+      fullPath: '/for-vem/marknad-revops'
+      preLoaderRoute: typeof ForVemMarknadRevopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-vem/saljchef': {
+      id: '/for-vem/saljchef'
+      path: '/for-vem/saljchef'
+      fullPath: '/for-vem/saljchef'
+      preLoaderRoute: typeof ForVemSaljchefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-vem/specialist': {
+      id: '/for-vem/specialist'
+      path: '/for-vem/specialist'
+      fullPath: '/for-vem/specialist'
+      preLoaderRoute: typeof ForVemSpecialistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-vem/vd-grundare': {
+      id: '/for-vem/vd-grundare'
+      path: '/for-vem/vd-grundare'
+      fullPath: '/for-vem/vd-grundare'
+      preLoaderRoute: typeof ForVemVdGrundareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gtm-engineers_/hyra': {
       id: '/gtm-engineers_/hyra'
       path: '/gtm-engineers/hyra'
@@ -1938,6 +2070,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/sidor'
       preLoaderRoute: typeof AuthenticatedAdminSidorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/en/for/ceo-founder': {
+      id: '/en/for/ceo-founder'
+      path: '/en/for/ceo-founder'
+      fullPath: '/en/for/ceo-founder'
+      preLoaderRoute: typeof EnForCeoFounderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/for/marketing-revops': {
+      id: '/en/for/marketing-revops'
+      path: '/en/for/marketing-revops'
+      fullPath: '/en/for/marketing-revops'
+      preLoaderRoute: typeof EnForMarketingRevopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/for/sales-leader': {
+      id: '/en/for/sales-leader'
+      path: '/en/for/sales-leader'
+      fullPath: '/en/for/sales-leader'
+      preLoaderRoute: typeof EnForSalesLeaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/for/specialist': {
+      id: '/en/for/specialist'
+      path: '/en/for/specialist'
+      fullPath: '/en/for/specialist'
+      preLoaderRoute: typeof EnForSpecialistRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/en/gtm-engineers_/consultant': {
       id: '/en/gtm-engineers_/consultant'
@@ -2153,6 +2313,10 @@ const rootRouteChildren: RootRouteChildren = {
   ErbjudandeSaasRoute: ErbjudandeSaasRoute,
   ErbjudandeTjansterRoute: ErbjudandeTjansterRoute,
   FTokenRoute: FTokenRoute,
+  ForVemMarknadRevopsRoute: ForVemMarknadRevopsRoute,
+  ForVemSaljchefRoute: ForVemSaljchefRoute,
+  ForVemSpecialistRoute: ForVemSpecialistRoute,
+  ForVemVdGrundareRoute: ForVemVdGrundareRoute,
   GtmEngineersHyraRoute: GtmEngineersHyraRoute,
   GtmEngineersKonsultRoute: GtmEngineersKonsultRoute,
   LTokenRoute: LTokenRoute,
@@ -2167,6 +2331,10 @@ const rootRouteChildren: RootRouteChildren = {
   EnIndexRoute: EnIndexRoute,
   NyheterIndexRoute: NyheterIndexRoute,
   ShapeIndexRoute: ShapeIndexRoute,
+  EnForCeoFounderRoute: EnForCeoFounderRoute,
+  EnForMarketingRevopsRoute: EnForMarketingRevopsRoute,
+  EnForSalesLeaderRoute: EnForSalesLeaderRoute,
+  EnForSpecialistRoute: EnForSpecialistRoute,
   EnGtmEngineersConsultantRoute: EnGtmEngineersConsultantRoute,
   EnGtmEngineersHireRoute: EnGtmEngineersHireRoute,
   EnLunchLearnApplyRoute: EnLunchLearnApplyRoute,

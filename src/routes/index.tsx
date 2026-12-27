@@ -10,6 +10,7 @@ import { HomePlaydesc } from "@/components/home-playdesc";
 import { ManualVsClay } from "@/components/manual-vs-clay";
 import { HomeGtmEngineers } from "@/components/home-gtm-engineers";
 import { ClaybackProof } from "@/components/clayback-proof";
+import { HomeRoles } from "@/components/home-roles";
 
 
 export const Route = createFileRoute("/")({
@@ -90,52 +91,7 @@ function Index() {
 
       <ClaybackProof lang="sv" />
 
-      {/* Skiftet */}
-      <section className="!mt-0 bg-secondary text-foreground"><div className="mx-auto max-w-6xl px-6 py-12 md:py-14">
-
-        <Eyebrow>När sälj är en del av din roll</Eyebrow>
-        <h2 className="mt-5 max-w-4xl text-4xl font-normal leading-tight md:text-5xl">
-          Nya affärer behöver bli av — även när annat är din huvuduppgift.
-        </h2>
-        <p className="mt-5 max-w-3xl text-muted-foreground leading-relaxed">
-          Som VD, chef, specialist eller kundansvarig förväntas du också bidra
-          till nya affärer. Vi avlastar research, kontaktförberedelser och
-          uppföljningsstruktur — så att säljarbetet får kontinuitet vid sidan av
-          ditt övriga ansvar. Du använder din erfarenhet där den gör mest nytta:
-          i kunddialogen.
-        </p>
-
-        <div className="mt-9 grid gap-8 md:grid-cols-2 md:gap-0">
-          <div className="border-t border-border py-6 md:pr-10">
-            <div className="mono text-[11px] text-muted-foreground">NÄR ALLT HÄNGER PÅ ER</div>
-            <h3 className="mt-3 text-2xl font-normal">Försäljningen får vänta tills det finns tid.</h3>
-            <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-              {[
-                "Ledning, kunder och leveranser tränger undan nykundsarbetet",
-                "Ni letar företag och förbereder varje kontakt själva",
-                "Kontakter och uppföljningar finns utspridda",
-                "Det är oklart var nästa affär kan komma ifrån",
-              ].map((t) => (
-                <li key={t} className="flex gap-2"><span className="text-muted-foreground">—</span>{t}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-xl bg-background p-6 text-foreground md:p-8">
-            <div className="mono text-[11px] tracking-[0.18em] text-ember">MED ETT ÅTERKOMMANDE ARBETSSÄTT</div>
-            <h3 className="mt-3 text-2xl font-normal">Mer tid för kunddialoger. Bättre framförhållning.</h3>
-            <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
-              {[
-                "Relevanta företag, kontaktpersoner och ingångar förbereds",
-                "Tydliga prioriteringar för vem ni ska kontakta och varför",
-                "Uppföljningar och nästa steg hålls ihop",
-                "Samlad överblick över bearbetning och kommande dialoger",
-              ].map((t) => (
-                <li key={t} className="flex gap-2"><span className="text-ember">→</span>{t}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div></section>
+      <HomeRoles lang="sv" />
 
       <section aria-labelledby="gtm-options-heading" className="!mt-0 border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">

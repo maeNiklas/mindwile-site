@@ -10,6 +10,7 @@ import { HomePlaydesc } from "@/components/home-playdesc";
 import { ManualVsClay } from "@/components/manual-vs-clay";
 import { HomeGtmEngineers } from "@/components/home-gtm-engineers";
 import { ClaybackProof } from "@/components/clayback-proof";
+import { HomeRoles } from "@/components/home-roles";
 
 
 export const Route = createFileRoute("/en/")({
@@ -76,51 +77,7 @@ function EnIndex() {
 
       <ClaybackProof lang="en" />
 
-      {/* The shift */}
-      <section className="!mt-0 bg-secondary text-foreground"><div className="mx-auto max-w-6xl px-6 py-12 md:py-14">
-        <Eyebrow>When sales is part of your role</Eyebrow>
-        <h2 className="mt-5 max-w-4xl text-4xl font-normal leading-tight md:text-5xl">
-          New business needs to happen — even when your main job is something else.
-        </h2>
-        <p className="mt-5 max-w-3xl text-muted-foreground leading-relaxed">
-          As a CEO, manager, specialist or account lead, you are also expected
-          to contribute to new business. We take work off your plate with
-          research, outreach preparation and a follow-up structure — keeping
-          sales consistent alongside your other responsibilities. You use your
-          expertise where it matters most: in client conversations.
-        </p>
-
-        <div className="mt-9 grid gap-8 md:grid-cols-2 md:gap-0">
-          <div className="border-t border-border py-6 md:pr-10">
-            <div className="mono text-[11px] text-muted-foreground">WHEN IT ALL DEPENDS ON YOU</div>
-            <h3 className="mt-3 text-2xl font-normal">Sales has to wait until there's time.</h3>
-            <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-              {[
-                "Leadership, clients and delivery push new business aside",
-                "You find companies and prepare every contact yourselves",
-                "Contacts and follow-ups are scattered",
-                "It is unclear where the next opportunity will come from",
-              ].map((t) => (
-                <li key={t} className="flex gap-2"><span className="text-muted-foreground">—</span>{t}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-xl bg-background p-6 text-foreground md:p-8">
-            <div className="mono text-[11px] tracking-[0.18em] text-ember">WITH A CONSISTENT WAY OF WORKING</div>
-            <h3 className="mt-3 text-2xl font-normal">More time for client conversations. Better forward planning.</h3>
-            <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
-              {[
-                "Relevant companies, contacts and conversation starters are prepared",
-                "Clear priorities for who to contact and why",
-                "Follow-ups and next steps stay on track",
-                "A shared overview of outreach and upcoming conversations",
-              ].map((t) => (
-                <li key={t} className="flex gap-2"><span className="text-ember">→</span>{t}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div></section>
+      <HomeRoles lang="en" />
 
       <section aria-labelledby="gtm-options-heading" className="!mt-0 border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
