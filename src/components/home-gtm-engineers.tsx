@@ -5,9 +5,9 @@ import { Eyebrow, type Lang } from '@/components/site';
 
 const copy = {
   sv: {
-    eyebrow: 'GTM Engineers · Kompetens i ert team',
-    title: 'Anlita en GTM Engineer som får säljflödena att fungera.',
-    lead: 'Ni har målen. Ta in personen som bygger vägen dit. En GTM Engineer omsätter teknologi, AI och data till smartare arbetssätt för försäljning och marknad — från att identifiera affärsmöjligheter till att automatisera förarbete och få nya initiativ att fungera i praktiken.',
+    eyebrow: 'Separat tjänst · GTM Engineers',
+    title: 'Vill ni hellre ha kompetensen i ert eget team?',
+    lead: 'Då kan ni hyra en GTM Engineer genom oss i stället för att vi bygger åt er. En GTM Engineer omsätter teknologi, AI och data till smartare arbetssätt för försäljning och marknad — från att identifiera affärsmöjligheter till att automatisera förarbete och få nya initiativ att fungera i praktiken.',
     knowledge: 'Det blir också en boost för att sprida kunskapen i er organisation. Genom att bygga tillsammans med ert team och dela metoder och arbetssätt hjälper en GTM Engineer fler att förstå, använda och utveckla det som byggs — så att kompetensen stannar hos er.',
     scope: 'På deltid, heltid eller för ett avgränsat projekt. Mindwile stöttar under uppdraget och ni äger det som byggs.',
     cta: 'Anlita en GTM Engineer',
@@ -19,9 +19,9 @@ const copy = {
     ],
   },
   en: {
-    eyebrow: 'GTM Engineers · Expertise in your team',
-    title: 'Hire a GTM Engineer who makes your sales workflows work.',
-    lead: 'You have the goals. Bring in the person who builds the way there. A GTM Engineer turns technology, AI and data into smarter ways of working across sales and marketing — from identifying business opportunities to automating groundwork and making new initiatives work in practice.',
+    eyebrow: 'Separate service · GTM Engineers',
+    title: 'Would you rather have the expertise in your own team?',
+    lead: 'Then you can hire a GTM Engineer through us instead of having us build for you. A GTM Engineer turns technology, AI and data into smarter ways of working across sales and marketing — from identifying business opportunities to automating groundwork and making new initiatives work in practice.',
     knowledge: 'It also gives knowledge sharing across your organisation a boost. By building alongside your team and sharing methods and ways of working, a GTM Engineer helps more people understand, use and develop what gets built — so the expertise stays with you.',
     scope: 'Part-time, full-time or for a defined project. Mindwile supports the assignment and you own what gets built.',
     cta: 'Hire a GTM Engineer',

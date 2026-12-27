@@ -63,9 +63,9 @@ function EnIndex() {
             <Link to="/en/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
               <span aria-hidden="true" className="relative inline-flex h-4 w-4 items-center justify-center"><span className="absolute inline-flex h-full w-full rounded-full bg-signal/60 animate-ping" /><span className="absolute inline-flex h-3 w-3 rounded-full border border-signal/50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> Get 10 companies with buying signals
             </Link>
-            <Link to="/en/clay" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
-              Sweden's first <ClayWordmark className="h-5 w-auto" /> Agency
-            </Link>
+            <span className="inline-flex items-center gap-2 self-center rounded-full border border-white/25 px-4 py-2 text-xs font-medium text-ink-foreground/85">
+              Sweden's first <span className="inline-flex rounded-md bg-white px-1.5 py-0.5"><ClayWordmark className="h-4 w-auto" /></span> Agency
+            </span>
           </div>
           <div className="hidden md:block absolute right-6 bottom-8 text-xs text-ink-foreground/80">
             Built in your environment. Owned by you.
@@ -75,58 +75,6 @@ function EnIndex() {
 
 
       <ClaybackProof lang="en" />
-
-      <section aria-labelledby="gtm-options-heading" className="!mt-0 border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
-              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Two ways to work with us.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Choose the approach that suits you: we build and run it, or we build it and hand it over.</p>
-            </div>
-            <ClayWordmark className="!h-8 w-auto" />
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want support</span>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Managed Services</span>
-              </div>
-              <h3 id="clay-puff-heading" className="mt-6 font-serif text-3xl !font-normal">We build and run your machine.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We build your GTM machine and run it for as long as you want. You own it and receive the results — without taking on the day-to-day work.</p>
-              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Our role</dt><dd>We build, run and develop workflows for CRM data, signals, Claygents and outreach.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Your role</dt><dd>You set goals and priorities with us and take care of the business opportunities the machine delivers.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">The result</dt><dd>Your own GTM machine working for you. We run it for as long as you want. First live workflows in under {clayImplementation.firstLiveFlowsWeeksLessThan} weeks.</dd></div>
-              </dl>
-              <div className="mt-auto">
-                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left md:min-h-16 lg:min-h-12">
-                  <Link to="/en/clay">Read more about Managed Services<ArrowRight aria-hidden /></Link>
-                </Button>
-              </div>
-            </article>
-            <article aria-labelledby="built-for-you-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want to take over</span>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Built 4 you</span>
-              </div>
-              <h3 id="built-for-you-heading" className="mt-6 font-serif text-3xl !font-normal">We build it. You take over.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We configure and build everything for you, then hand it over. You can choose to have the entire solution installed in your own environment — and continue developing it yourselves.</p>
-              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Our role</dt><dd>We build the solution and connect Clay, your CRM, Claude, OpenAI and other tools.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Your role</dt><dd>You choose the environment and priorities. After handover, you run and develop the solution yourselves.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">The result</dt><dd>A configured GTM solution with integrations in place, ready for you to take over and build on in your own environment.</dd></div>
-              </dl>
-              <div className="mt-auto">
-                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left md:min-h-16 lg:min-h-12">
-                  <Link to="/en/contact">Discuss Built 4 you<ArrowRight aria-hidden /></Link>
-                </Button>
-              </div>
-            </article>
-          </div>
-          <p className="mt-6 text-xs text-muted-foreground">More than {clayImplementation.implementationsMoreThan} implementations.</p>
-        </div>
-      </section>
 
       {/* The shift */}
       <section className="!mt-0 bg-secondary text-foreground"><div className="mx-auto max-w-6xl px-6 py-12 md:py-14">
@@ -174,26 +122,63 @@ function EnIndex() {
         </div>
       </div></section>
 
-      {/* Three things */}
-      <section className="!mt-10 md:!mt-14 mx-auto max-w-6xl px-6 pb-4">
-        <Eyebrow>What we do</Eyebrow>
-        <h2 className="mt-5 text-4xl md:text-5xl">Three things, in the right order.</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            { n: "01", t: "Identify your TAM", d: "Total addressable market, ideal customer profiles and segments. We start with who you should actually win, not with more activity." },
-            { n: "02", t: "We build systems in Clay", d: "Data, signals and qualification come together in one flow. Right accounts, right message, right time, automatically." },
-            { n: "03", t: "We run and improve it", d: "We operate the workflows continuously, track what leads to deals and improve what works. Your sales process becomes measurable, predictable and yours to own." },
-          ].map((c) => (
-            <div key={c.n} className="rounded-2xl border border-border bg-card p-8">
-              <div className="font-serif italic text-3xl text-ember">{c.n}</div>
-              <h3 className="mt-4 text-xl">{c.t}</h3>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.d}</p>
+      <section aria-labelledby="gtm-options-heading" className="!mt-0 border-b border-border bg-background">
+        <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
+              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Two ways to work with us.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Choose the approach that suits you: we build and run it, or we build it and hand it over. If you would rather have the expertise in your own team, you can <Link to="/en/gtm-engineers" className="underline underline-offset-4 hover:text-foreground">hire a GTM Engineer</Link>.</p>
             </div>
-          ))}
+            <ClayWordmark className="!h-8 w-auto" />
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <article aria-labelledby="clay-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want support</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Managed Services</span>
+              </div>
+              <h3 id="clay-puff-heading" className="mt-6 font-serif text-3xl !font-normal">We build and run your machine.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We build your sales system and run it for as long as you want. You own it and get the results — without taking on the day-to-day work.</p>
+              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Our role</dt><dd>We find the right companies, monitor buying signals, prepare the outreach and keep your CRM up to date.</dd></div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Your role</dt><dd>You set goals and priorities with us and take care of the business opportunities the machine delivers.</dd></div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">The result</dt><dd>Your own sales system working for you. We run it for as long as you want. First live workflows in under {clayImplementation.firstLiveFlowsWeeksLessThan} weeks.</dd></div>
+              </dl>
+              <div className="mt-auto">
+                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left md:min-h-16 lg:min-h-12">
+                  <Link to="/en/clay">Read more about Managed Services<ArrowRight aria-hidden /></Link>
+                </Button>
+              </div>
+            </article>
+            <article aria-labelledby="built-for-you-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:p-8">
+              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For teams that want to take over</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Built 4 you</span>
+              </div>
+              <h3 id="built-for-you-heading" className="mt-6 font-serif text-3xl !font-normal">We build it. You take over.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We configure and build everything for you, then hand it over. You can choose to have the entire solution installed in your own environment — and continue developing it yourselves.</p>
+              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Our role</dt><dd>We build the solution and connect Clay, your CRM, Claude, OpenAI and other tools.</dd></div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Your role</dt><dd>You choose the environment and priorities. After handover, you run and develop the solution yourselves.</dd></div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">The result</dt><dd>A ready-made sales system with integrations in place, ready for you to take over and build on in your own environment.</dd></div>
+              </dl>
+              <div className="mt-auto">
+                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left md:min-h-16 lg:min-h-12">
+                  <Link to="/en/contact">Discuss Built 4 you<ArrowRight aria-hidden /></Link>
+                </Button>
+              </div>
+            </article>
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">More than {clayImplementation.implementationsMoreThan} implementations.</p>
         </div>
       </section>
 
 
+
+
+
+      <ManualVsClay lang="en" />
 
       {/* Clay tool */}
       <section className="bg-white"><div className="mx-auto max-w-6xl px-6 py-24 grid gap-12 md:grid-cols-2 items-start">
@@ -203,10 +188,10 @@ function EnIndex() {
             We build in <ClayWordmark className="ml-1 text-[0.95em]" />.
           </h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
-            Clay is the GTM platform behind the system, infrastructure for pulling
-            and enriching data, running agent-driven workflows and launching
-            GTM playbooks. As Sweden's first Clay Agency, we build flows that qualify
-            accounts, personalize at scale and feed your pipeline with the right intent.
+            Clay is the platform behind the system. It is where we pull in and complete data
+            on companies and people, let AI do the research and monitor what happens in your
+            market. As Sweden's first Clay Agency, we build workflows that find the right
+            companies, write relevant messages and fill your pipeline with buyers who are ready.
           </p>
           <Link to="/en/clay" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
             How we work in Clay <span aria-hidden>→</span>
@@ -214,11 +199,11 @@ function EnIndex() {
         </div>
         <div className="rounded-2xl border border-border bg-card p-6 space-y-2">
           {[
-            { c: "bg-emerald-500", t: "Build the account list from your TAM" },
+            { c: "bg-emerald-500", t: "List every company in your market" },
             { c: "bg-sky-500",     t: "Monitor signals" },
-            { c: "bg-emerald-500", t: "CRM enrichment" },
+            { c: "bg-emerald-500", t: "Keep your CRM up to date" },
             { c: "bg-amber-500",   t: "Score and prioritize automatically" },
-            { c: "bg-ember",       t: "Activate in outbound and CRM", active: true },
+            { c: "bg-ember",       t: "Hand over to sales and CRM", active: true },
           ].map((r) => (
             <div key={r.t} className={
               "flex items-center gap-3 rounded-xl px-4 py-3 text-sm " +
@@ -235,7 +220,6 @@ function EnIndex() {
       <HomePlaydesc lang="en" />
 
 
-      <ManualVsClay lang="en" />
 
       <HomeGtmEngineers lang="en" />
 
