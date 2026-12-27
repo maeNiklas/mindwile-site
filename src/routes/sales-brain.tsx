@@ -232,7 +232,7 @@ function SalesBrainPage() {
 
       {/* 1. Hero */}
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16">
-        <Eyebrow>Sales Brain · SHAPE™</Eyebrow>
+        <Eyebrow>Sales Brain</Eyebrow>
         <h1 className="mt-6 max-w-4xl text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
           Du behöver inte ett CRM. Du behöver en Sales Brain.
         </h1>
@@ -434,7 +434,7 @@ function SalesBrainPage() {
         <h2 className="text-2xl md:text-3xl leading-tight">Vi bygger den åt er, med er.</h2>
         <div className="space-y-5 text-muted-foreground leading-relaxed">
           <p>
-            Sales Brain är kärnan i vårt SHAPE™-erbjudande. Vi bygger er kompletta
+            Sales Brain är kärnan i vårt erbjudande. Vi bygger er kompletta
             intäktsmotor — Brain, <ClayWordmark className="text-[0.95em]" />, CRM-integration,
             outreach och löpande drift — och ni äger allt från dag ett.
           </p>

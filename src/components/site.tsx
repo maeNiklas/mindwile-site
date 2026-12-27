@@ -18,34 +18,30 @@ type NavItem = {
 
 const navSv: NavItem[] = [
   {
-    to: "/shape",
+    to: "/erbjudande/saas",
     label: "Erbjudande",
     children: [
-      { to: "/shape", label: "Metoden" },
-      { to: "/shape/saas", label: "SaaS-bolag" },
-      { to: "/shape/tjanster", label: "Tjänste- & konsultbolag" },
-      { to: "/shape/medtech", label: "MedTech" },
+      { to: "/erbjudande/saas", label: "SaaS-bolag" },
+      { to: "/erbjudande/tjanster", label: "Tjänste- & konsultbolag" },
+      { to: "/erbjudande/medtech", label: "MedTech" },
     ],
   },
   { to: "/clay", label: "Clay" },
-  { to: "/gtm-studio", label: "GTM Studio" },
   { to: "/gtm-engineers", label: "GTM Engineers" },
   { to: "/clayback-2026", label: "Clayback 2026" },
 ];
 
 const navEn: NavItem[] = [
   {
-    to: "/en/shape",
+    to: "/en/offering/saas",
     label: "Offering",
     children: [
-      { to: "/en/shape", label: "The method" },
-      { to: "/en/shape/saas", label: "SaaS companies" },
-      { to: "/en/shape/services", label: "Services & consulting" },
-      { to: "/en/shape/medtech", label: "MedTech" },
+      { to: "/en/offering/saas", label: "SaaS companies" },
+      { to: "/en/offering/services", label: "Services & consulting" },
+      { to: "/en/offering/medtech", label: "MedTech" },
     ],
   },
   { to: "/en/clay", label: "Clay" },
-  { to: "/en/gtm-studio", label: "GTM Studio" },
   { to: "/en/gtm-engineers", label: "GTM Engineers" },
 ];
 
@@ -399,8 +395,6 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
   const links = en
     ? [
         { to: "/en", label: "Home" },
-        { to: "/en/shape", label: "SHAPE™" },
-
         { to: "/en/about", label: "About mindwile" },
         { to: "/en/contact", label: copy.en.cta },
         { to: "/en/news", label: "News" },
@@ -410,7 +404,6 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
       ]
     : [
         { to: "/", label: "Start" },
-        { to: "/shape", label: "SHAPE™" },
         { to: "/om-mindwile", label: "Om mindwile" },
         { to: "/boka", label: copy.sv.cta },
         { to: "/nyheter", label: "Nyheter" },
@@ -430,10 +423,10 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
           <Logo variant="cream" size="lg" lang={lang} />
           <p className="mt-5 text-sm text-ink-foreground/70 max-w-xs leading-relaxed">
             {fi
-              ? "Rakennamme järjestelmävetoista kasvua B2B-yrityksille: kartoitettu markkina, rakennettu Clayssa, käytössä SHAPE™."
+              ? "Rakennamme järjestelmävetoista kasvua B2B-yrityksille: kartoitettu markkina, rakennettu Clayssa."
               : en
-              ? "We build operating systems for sales for B2B companies. Market mapped, built in Clay, powered by SHAPE™."
-              : "Vi bygger operativsystem för försäljning för B2B-bolag, kartlagd marknad, byggd i Clay, driven av SHAPE™."}
+              ? "We build operating systems for sales for B2B companies. Market mapped and built in Clay."
+              : "Vi bygger operativsystem för försäljning för B2B-bolag, med kartlagd marknad, byggt i Clay."}
           </p>
         </div>
         <div>

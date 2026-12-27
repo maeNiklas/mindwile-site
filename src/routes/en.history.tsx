@@ -28,7 +28,7 @@ const milestones: { year: string; title: string; body: string }[] = [
     year: "Today",
     title: "Sweden’s first Clay Agency",
     body:
-      "Mindwile builds growth capacity for B2B companies: a mapped market, signal-driven engagement built in Clay and powered by SHAPE™. The system is the product; the outcome is the proof.",
+      "Mindwile builds growth capacity for B2B companies: a mapped market, signal-driven engagement built in Clay. The system is the product; the outcome is the proof.",
   },
   {
     year: "2022",

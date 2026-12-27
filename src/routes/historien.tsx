@@ -28,7 +28,7 @@ const milestones: { year: string; title: string; body: string }[] = [
     year: "Idag",
     title: "Sveriges första Clay Agency",
     body:
-      "Mindwile bygger tillväxtkapacitet för B2B-bolag: kartlagd marknad, signaldriven bearbetning byggd i Clay och drivet av metoden SHAPE™. Systemet är produkten, utfallet är beviset.",
+      "Mindwile bygger tillväxtkapacitet för B2B-bolag: kartlagd marknad, signaldriven bearbetning byggd i Clay. Systemet är produkten, utfallet är beviset.",
   },
   {
     year: "2022",

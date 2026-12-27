@@ -45,7 +45,7 @@ function OmPage() {
         <div className="space-y-5 text-muted-foreground leading-relaxed">
           <p>Vi hade sett samma mönster om och om igen. Team som sprang fortare, la på fler aktiviteter, och ändå inte kunde säga vad som faktiskt drev intäkt. När en nyckelperson slutade försvann resultatet med hen.</p>
           <p>Vi blev övertygade om att försäljningen ska sitta i ett system, inte i enskilda personers hjältemod. Ett system som utgår från marknaden, drivs av data och signaler, och blir bättre för varje varv. Ett bra år är ingen säljprocess, förmågan att upprepa det är.</p>
-          <p>Så vi byggde <span className="text-foreground font-medium">SHAPE™</span>, vår metod i fem steg, och lärde oss att bygga den i <span className="text-foreground font-medium">Clay</span>. Idag hjälper vi B2B-bolag att göra samma resa: från aktivitetskrävande till ett operativsystem för försäljning.</p>
+          <p>Så vi tog fram ett systematiskt arbetssätt för nya affärer och lärde oss att bygga det i <span className="text-foreground font-medium">Clay</span>. Idag hjälper vi B2B-bolag att göra samma resa: från aktivitetskrävande till ett operativsystem för försäljning.</p>
           <p>Namnet mindwile är en lek med ord och anspelar på att göra annorlunda, för det är vad vi tror på: att hela tiden sträva efter att utvecklas och göra nytt. Vår logotyp illustrerar signaler, för vi tror på signalbaserad kommunikation istället för listbaserade aktiviteter.</p>
         </div>
       </div></section>

@@ -65,6 +65,9 @@ import { Route as EnSalesBrainRouteImport } from './routes/en.sales-brain'
 import { Route as EnSampleRouteImport } from './routes/en.sample'
 import { Route as EnTechnologyRouteImport } from './routes/en.technology'
 import { Route as EnWebinarOutreachRouteImport } from './routes/en.webinar-outreach'
+import { Route as ErbjudandeMedtechRouteImport } from './routes/erbjudande.medtech'
+import { Route as ErbjudandeSaasRouteImport } from './routes/erbjudande.saas'
+import { Route as ErbjudandeTjansterRouteImport } from './routes/erbjudande.tjanster'
 import { Route as FTokenRouteImport } from './routes/f.$token'
 import { Route as GtmEngineersHyraRouteImport } from './routes/gtm-engineers_.hyra'
 import { Route as GtmEngineersKonsultRouteImport } from './routes/gtm-engineers_.konsult'
@@ -98,6 +101,9 @@ import { Route as EnLunchLearnIndexRouteImport } from './routes/en.lunch-learn.i
 import { Route as EnLunchLearnApplyRouteImport } from './routes/en.lunch-learn.apply'
 import { Route as EnNewsIndexRouteImport } from './routes/en.news.index'
 import { Route as EnNewsSlugRouteImport } from './routes/en.news.$slug'
+import { Route as EnOfferingMedtechRouteImport } from './routes/en.offering.medtech'
+import { Route as EnOfferingSaasRouteImport } from './routes/en.offering.saas'
+import { Route as EnOfferingServicesRouteImport } from './routes/en.offering.services'
 import { Route as EnShapeIndexRouteImport } from './routes/en.shape.index'
 import { Route as EnShapeMedtechRouteImport } from './routes/en.shape.medtech'
 import { Route as EnShapeSaasRouteImport } from './routes/en.shape.saas'
@@ -387,6 +393,21 @@ const EnWebinarOutreachRoute = EnWebinarOutreachRouteImport.update({
   path: '/en/webinar-outreach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ErbjudandeMedtechRoute = ErbjudandeMedtechRouteImport.update({
+  id: '/erbjudande/medtech',
+  path: '/erbjudande/medtech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErbjudandeSaasRoute = ErbjudandeSaasRouteImport.update({
+  id: '/erbjudande/saas',
+  path: '/erbjudande/saas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErbjudandeTjansterRoute = ErbjudandeTjansterRouteImport.update({
+  id: '/erbjudande/tjanster',
+  path: '/erbjudande/tjanster',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FTokenRoute = FTokenRouteImport.update({
   id: '/f/$token',
   path: '/f/$token',
@@ -559,6 +580,21 @@ const EnNewsSlugRoute = EnNewsSlugRouteImport.update({
   path: '/en/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnOfferingMedtechRoute = EnOfferingMedtechRouteImport.update({
+  id: '/en/offering/medtech',
+  path: '/en/offering/medtech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnOfferingSaasRoute = EnOfferingSaasRouteImport.update({
+  id: '/en/offering/saas',
+  path: '/en/offering/saas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnOfferingServicesRoute = EnOfferingServicesRouteImport.update({
+  id: '/en/offering/services',
+  path: '/en/offering/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnShapeIndexRoute = EnShapeIndexRouteImport.update({
   id: '/en/shape/',
   path: '/en/shape/',
@@ -647,6 +683,9 @@ export interface FileRoutesByFullPath {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
+  '/erbjudande/saas': typeof ErbjudandeSaasRoute
+  '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
@@ -678,6 +717,9 @@ export interface FileRoutesByFullPath {
   '/en/gtm-engineers/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
   '/en/news/$slug': typeof EnNewsSlugRoute
+  '/en/offering/medtech': typeof EnOfferingMedtechRoute
+  '/en/offering/saas': typeof EnOfferingSaasRoute
+  '/en/offering/services': typeof EnOfferingServicesRoute
   '/en/shape/medtech': typeof EnShapeMedtechRoute
   '/en/shape/saas': typeof EnShapeSaasRoute
   '/en/shape/services': typeof EnShapeServicesRoute
@@ -742,6 +784,9 @@ export interface FileRoutesByTo {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
+  '/erbjudande/saas': typeof ErbjudandeSaasRoute
+  '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
   '/gtm-engineers/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers/konsult': typeof GtmEngineersKonsultRoute
@@ -773,6 +818,9 @@ export interface FileRoutesByTo {
   '/en/gtm-engineers/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
   '/en/news/$slug': typeof EnNewsSlugRoute
+  '/en/offering/medtech': typeof EnOfferingMedtechRoute
+  '/en/offering/saas': typeof EnOfferingSaasRoute
+  '/en/offering/services': typeof EnOfferingServicesRoute
   '/en/shape/medtech': typeof EnShapeMedtechRoute
   '/en/shape/saas': typeof EnShapeSaasRoute
   '/en/shape/services': typeof EnShapeServicesRoute
@@ -840,6 +888,9 @@ export interface FileRoutesById {
   '/en/sample': typeof EnSampleRoute
   '/en/technology': typeof EnTechnologyRoute
   '/en/webinar-outreach': typeof EnWebinarOutreachRoute
+  '/erbjudande/medtech': typeof ErbjudandeMedtechRoute
+  '/erbjudande/saas': typeof ErbjudandeSaasRoute
+  '/erbjudande/tjanster': typeof ErbjudandeTjansterRoute
   '/f/$token': typeof FTokenRoute
   '/gtm-engineers_/hyra': typeof GtmEngineersHyraRoute
   '/gtm-engineers_/konsult': typeof GtmEngineersKonsultRoute
@@ -871,6 +922,9 @@ export interface FileRoutesById {
   '/en/gtm-engineers_/hire': typeof EnGtmEngineersHireRoute
   '/en/lunch-learn/apply': typeof EnLunchLearnApplyRoute
   '/en/news/$slug': typeof EnNewsSlugRoute
+  '/en/offering/medtech': typeof EnOfferingMedtechRoute
+  '/en/offering/saas': typeof EnOfferingSaasRoute
+  '/en/offering/services': typeof EnOfferingServicesRoute
   '/en/shape/medtech': typeof EnShapeMedtechRoute
   '/en/shape/saas': typeof EnShapeSaasRoute
   '/en/shape/services': typeof EnShapeServicesRoute
@@ -938,6 +992,9 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/erbjudande/medtech'
+    | '/erbjudande/saas'
+    | '/erbjudande/tjanster'
     | '/f/$token'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
@@ -969,6 +1026,9 @@ export interface FileRouteTypes {
     | '/en/gtm-engineers/hire'
     | '/en/lunch-learn/apply'
     | '/en/news/$slug'
+    | '/en/offering/medtech'
+    | '/en/offering/saas'
+    | '/en/offering/services'
     | '/en/shape/medtech'
     | '/en/shape/saas'
     | '/en/shape/services'
@@ -1033,6 +1093,9 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/erbjudande/medtech'
+    | '/erbjudande/saas'
+    | '/erbjudande/tjanster'
     | '/f/$token'
     | '/gtm-engineers/hyra'
     | '/gtm-engineers/konsult'
@@ -1064,6 +1127,9 @@ export interface FileRouteTypes {
     | '/en/gtm-engineers/hire'
     | '/en/lunch-learn/apply'
     | '/en/news/$slug'
+    | '/en/offering/medtech'
+    | '/en/offering/saas'
+    | '/en/offering/services'
     | '/en/shape/medtech'
     | '/en/shape/saas'
     | '/en/shape/services'
@@ -1130,6 +1196,9 @@ export interface FileRouteTypes {
     | '/en/sample'
     | '/en/technology'
     | '/en/webinar-outreach'
+    | '/erbjudande/medtech'
+    | '/erbjudande/saas'
+    | '/erbjudande/tjanster'
     | '/f/$token'
     | '/gtm-engineers_/hyra'
     | '/gtm-engineers_/konsult'
@@ -1161,6 +1230,9 @@ export interface FileRouteTypes {
     | '/en/gtm-engineers_/hire'
     | '/en/lunch-learn/apply'
     | '/en/news/$slug'
+    | '/en/offering/medtech'
+    | '/en/offering/saas'
+    | '/en/offering/services'
     | '/en/shape/medtech'
     | '/en/shape/saas'
     | '/en/shape/services'
@@ -1228,6 +1300,9 @@ export interface RootRouteChildren {
   EnSampleRoute: typeof EnSampleRoute
   EnTechnologyRoute: typeof EnTechnologyRoute
   EnWebinarOutreachRoute: typeof EnWebinarOutreachRoute
+  ErbjudandeMedtechRoute: typeof ErbjudandeMedtechRoute
+  ErbjudandeSaasRoute: typeof ErbjudandeSaasRoute
+  ErbjudandeTjansterRoute: typeof ErbjudandeTjansterRoute
   FTokenRoute: typeof FTokenRoute
   GtmEngineersHyraRoute: typeof GtmEngineersHyraRoute
   GtmEngineersKonsultRoute: typeof GtmEngineersKonsultRoute
@@ -1247,6 +1322,9 @@ export interface RootRouteChildren {
   EnGtmEngineersHireRoute: typeof EnGtmEngineersHireRoute
   EnLunchLearnApplyRoute: typeof EnLunchLearnApplyRoute
   EnNewsSlugRoute: typeof EnNewsSlugRoute
+  EnOfferingMedtechRoute: typeof EnOfferingMedtechRoute
+  EnOfferingSaasRoute: typeof EnOfferingSaasRoute
+  EnOfferingServicesRoute: typeof EnOfferingServicesRoute
   EnShapeMedtechRoute: typeof EnShapeMedtechRoute
   EnShapeSaasRoute: typeof EnShapeSaasRoute
   EnShapeServicesRoute: typeof EnShapeServicesRoute
@@ -1651,6 +1729,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnWebinarOutreachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/erbjudande/medtech': {
+      id: '/erbjudande/medtech'
+      path: '/erbjudande/medtech'
+      fullPath: '/erbjudande/medtech'
+      preLoaderRoute: typeof ErbjudandeMedtechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/erbjudande/saas': {
+      id: '/erbjudande/saas'
+      path: '/erbjudande/saas'
+      fullPath: '/erbjudande/saas'
+      preLoaderRoute: typeof ErbjudandeSaasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/erbjudande/tjanster': {
+      id: '/erbjudande/tjanster'
+      path: '/erbjudande/tjanster'
+      fullPath: '/erbjudande/tjanster'
+      preLoaderRoute: typeof ErbjudandeTjansterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/f/$token': {
       id: '/f/$token'
       path: '/f/$token'
@@ -1882,6 +1981,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnNewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/offering/medtech': {
+      id: '/en/offering/medtech'
+      path: '/en/offering/medtech'
+      fullPath: '/en/offering/medtech'
+      preLoaderRoute: typeof EnOfferingMedtechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/offering/saas': {
+      id: '/en/offering/saas'
+      path: '/en/offering/saas'
+      fullPath: '/en/offering/saas'
+      preLoaderRoute: typeof EnOfferingSaasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/offering/services': {
+      id: '/en/offering/services'
+      path: '/en/offering/services'
+      fullPath: '/en/offering/services'
+      preLoaderRoute: typeof EnOfferingServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/shape/': {
       id: '/en/shape/'
       path: '/en/shape'
@@ -2029,6 +2149,9 @@ const rootRouteChildren: RootRouteChildren = {
   EnSampleRoute: EnSampleRoute,
   EnTechnologyRoute: EnTechnologyRoute,
   EnWebinarOutreachRoute: EnWebinarOutreachRoute,
+  ErbjudandeMedtechRoute: ErbjudandeMedtechRoute,
+  ErbjudandeSaasRoute: ErbjudandeSaasRoute,
+  ErbjudandeTjansterRoute: ErbjudandeTjansterRoute,
   FTokenRoute: FTokenRoute,
   GtmEngineersHyraRoute: GtmEngineersHyraRoute,
   GtmEngineersKonsultRoute: GtmEngineersKonsultRoute,
@@ -2048,6 +2171,9 @@ const rootRouteChildren: RootRouteChildren = {
   EnGtmEngineersHireRoute: EnGtmEngineersHireRoute,
   EnLunchLearnApplyRoute: EnLunchLearnApplyRoute,
   EnNewsSlugRoute: EnNewsSlugRoute,
+  EnOfferingMedtechRoute: EnOfferingMedtechRoute,
+  EnOfferingSaasRoute: EnOfferingSaasRoute,
+  EnOfferingServicesRoute: EnOfferingServicesRoute,
   EnShapeMedtechRoute: EnShapeMedtechRoute,
   EnShapeSaasRoute: EnShapeSaasRoute,
   EnShapeServicesRoute: EnShapeServicesRoute,

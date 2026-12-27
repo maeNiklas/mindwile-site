@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow } from "@/components/site";
 
 const TITLE = "Sales Operating System för säljchefer på SaaS-bolag | Mindwile";
 const DESC =
-  "För säljchefer på SaaS-bolag: ge hela teamet rätt bolag i rätt läge och visa att det är systemet — inte turen — som driver resultatet. Byggt med SHAPE™ i ert eget CRM. Boka 30 minuter.";
+  "För säljchefer på SaaS-bolag: ge hela teamet rätt bolag i rätt läge och visa att det är systemet — inte turen — som driver resultatet. Byggt i ert eget CRM. Boka 30 minuter.";
 
 export const Route = createFileRoute("/saas-saljchef")({
   head: () => ({
@@ -32,11 +32,11 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { l: "S", t: "Source", d: "Vi räknar ut er faktiska marknad: vilka bolag som kan köpa det ni säljer." },
-  { l: "H", t: "Harvest", d: "Vi samlar kontexten kring varje bolag — vilka de är och vad som händer hos dem." },
-  { l: "A", t: "Alert", d: "Vi bevakar köpsignaler: ny säljchef, kapitalrunda, teknikbyte, tillväxt i teamet." },
-  { l: "P", t: "Prioritize", d: "Varje vecka lyfts de bolag fram som är mest redo — topp-N, inte en lång lista." },
-  { l: "E", t: "Enable", d: "Rätt säljare får rätt konto med underlag att agera — i CRM:et de redan jobbar i." },
+  { l: "01", t: "Kartlägg marknaden", d: "Vi räknar ut er faktiska marknad: vilka bolag som kan köpa det ni säljer." },
+  { l: "02", t: "Samla kontext", d: "Vi samlar kontexten kring varje bolag — vilka de är och vad som händer hos dem." },
+  { l: "03", t: "Bevaka signaler", d: "Vi bevakar köpsignaler: ny säljchef, kapitalrunda, teknikbyte, tillväxt i teamet." },
+  { l: "04", t: "Prioritera", d: "Varje vecka lyfts de bolag fram som är mest redo — topp-N, inte en lång lista." },
+  { l: "05", t: "Agera", d: "Rätt säljare får rätt konto med underlag att agera — i CRM:et de redan jobbar i." },
 ];
 
 const GAINS = [
@@ -51,7 +51,7 @@ const FAQ = [
   ["Fungerar det med vårt CRM?", "Ja. Maskinen byggs i er befintliga miljö, till exempel HubSpot eller Salesforce — inget nytt verktyg för teamet."],
   ["Hur visar jag effekten för ledningen?", "Varje möjlighet har en spårbar signal och prioritering bakom sig, så resultatet går att följa och räkna hem."],
   ["Vad händer på mötet?", "30 minuter. Vi tittar på era senaste vunna affärer och vilka signaler som gick före dem. Ingen förberedelse krävs."],
-  ["Vad lovar ni inte?", "Vi stänger inga affärer åt er. SHAPE™ slutar vid en kvalitetssäkrad möjlighet framför rätt person — förtroendet bygger ni."],
+  ["Vad lovar ni inte?", "Vi stänger inga affärer åt er. Arbetet slutar vid en kvalitetssäkrad möjlighet framför rätt person — förtroendet bygger ni."],
 ];
 
 function scrollToBook() {
@@ -85,7 +85,7 @@ function SaasSaljchefPage() {
           <span className="italic-accent">i rätt läge</span>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Vi bygger ert eget Sales Operating System med SHAPE™. Det hittar rätt
+          Vi bygger ert eget Sales Operating System. Det hittar rätt
           konton, fångar köpsignalerna och lägger en prioriterad topp-N framför
           varje säljare — i ert CRM, med er data, ägt av er.
         </p>
@@ -125,7 +125,7 @@ function SaasSaljchefPage() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow>Så fungerar maskinen</Eyebrow>
         <h2 className="mt-5 text-3xl md:text-5xl max-w-3xl">
-          Fem steg med <span className="italic-accent">SHAPE™</span>.
+          Fem steg från marknad till <span className="italic-accent">möjlighet</span>.
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-5">
           {STEPS.map((s) => (

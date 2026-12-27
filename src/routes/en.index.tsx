@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader, SiteFooter, Eyebrow, SignalWave, InfinityMark, ClayWordmark } from "@/components/site";
+import { SiteHeader, SiteFooter, Eyebrow, SignalWave, ClayWordmark } from "@/components/site";
 import { useQuery } from "@tanstack/react-query";
 import { listPublishedPosts } from "@/lib/posts.functions";
 import { resolvePostImage, enPost } from "@/data/posts";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock3, Layers3, MessageSquare } from "lucide-react";
-import { clayCourse } from "@/data/clay-course";
+import { ArrowRight } from "lucide-react";
 import { clayImplementation } from "@/data/clay-implementation";
 import { HomePlaydesc } from "@/components/home-playdesc";
 import { ManualVsClay } from "@/components/manual-vs-clay";
@@ -19,10 +18,10 @@ export const Route = createFileRoute("/en/")({
       {
         name: "description",
         content:
-          "Mindwile helps people responsible for new business when sales is not their main job. Build a consistent approach to new business with Clay and SHAPE™.",
+          "Mindwile helps people responsible for new business when sales is not their main job. Build a consistent approach to new business with Clay.",
       },
       { property: "og:title", content: "Mindwile — Your operating system for creating new business" },
-      { property: "og:description", content: "An operating system for new business when sales is part of your role — not your entire role. Research, signals and clear next steps with Clay and SHAPE™." },
+      { property: "og:description", content: "An operating system for new business when sales is part of your role — not your entire role. Research, signals and clear next steps with Clay." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -63,7 +62,7 @@ function EnIndex() {
             <Link to="/en/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
               <span aria-hidden="true" className="relative inline-flex h-4 w-4 items-center justify-center"><span className="absolute inline-flex h-full w-full rounded-full bg-signal/60 animate-ping" /><span className="absolute inline-flex h-3 w-3 rounded-full border border-signal/50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> Get 10 samples
             </Link>
-            <Link to="/en/gtm-studio" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
+            <Link to="/en/clay" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
               Sweden's first <ClayWordmark className="h-5 w-auto" /> Agency
             </Link>
           </div>
@@ -78,9 +77,9 @@ function EnIndex() {
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Managed Services · Built 4 you · Bootcamp</Eyebrow>
-              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Three different ways to work with us.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Choose the approach that suits you: we build and run it, we build and hand it over, or you build it yourselves with our personal guidance.</p>
+              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
+              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Two ways to work with us.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Choose the approach that suits you: we build and run it, or we build it and hand it over.</p>
             </div>
             <ClayWordmark className="!h-8 w-auto" />
           </div>
@@ -121,26 +120,8 @@ function EnIndex() {
                 </Button>
               </div>
             </article>
-            <article aria-labelledby="gtm-studio-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:col-span-2 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">For SaaS companies</span>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Bootcamp</span>
-              </div>
-              <h3 id="gtm-studio-puff-heading" className="mt-6 font-serif text-3xl !font-normal">You build it yourselves. We guide you.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Get started in under three weeks instead of nine months. You build with our guidance — from your first Clay workflow to a GTM engine beyond lists and outreach.</p>
-              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Our role</dt><dd>We guide you 1:1 with a method, templates and {clayCourse.sessionsPerMonth} × {clayCourse.sessionMinutes}-minute sessions per month.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Your role</dt><dd>You build in your own Clay environment, with us by your side and Slack support between sessions.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">The result</dt><dd>Your own GTM machine and the skills to develop it further. Onboarding or Upgrading based on where you are today.</dd></div>
-              </dl>
-              <div className="mt-auto">
-                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left">
-                  <Link to="/en/gtm-studio">Read more about GTM Studio<ArrowRight aria-hidden /></Link>
-                </Button>
-                <p className="mt-3 text-xs text-muted-foreground">More than {clayImplementation.implementationsMoreThan} implementations.</p>
-              </div>
-            </article>
           </div>
+          <p className="mt-6 text-xs text-muted-foreground">More than {clayImplementation.implementationsMoreThan} implementations.</p>
         </div>
       </section>
 
@@ -191,14 +172,14 @@ function EnIndex() {
       </div></section>
 
       {/* Three things */}
-      <section className="!mt-10 md:!mt-14 mx-auto max-w-6xl px-6 pb-24">
+      <section className="!mt-10 md:!mt-14 mx-auto max-w-6xl px-6 pb-4">
         <Eyebrow>What we do</Eyebrow>
         <h2 className="mt-5 text-4xl md:text-5xl">Three things, in the right order.</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             { n: "01", t: "Identify your TAM", d: "Total addressable market, ideal customer profiles and segments. We start with who you should actually win, not with more activity." },
             { n: "02", t: "We build systems in Clay", d: "Data, signals and qualification come together in one flow. Right accounts, right message, right time, automatically." },
-            { n: "03", t: "We drive it with SHAPE™", d: "Five steps from market to activated opportunity. A repeatable method that makes the sales process measurable, predictable and yours to own." },
+            { n: "03", t: "We run and improve it", d: "We operate the workflows continuously, track what leads to deals and improve what works. Your sales process becomes measurable, predictable and yours to own." },
           ].map((c) => (
             <div key={c.n} className="rounded-2xl border border-border bg-card p-8">
               <div className="font-serif italic text-3xl text-ember">{c.n}</div>
@@ -209,27 +190,6 @@ function EnIndex() {
         </div>
       </section>
 
-      {/* SHAPE card */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="rounded-3xl bg-ink text-ink-foreground p-10 md:p-14 relative overflow-hidden">
-          <div className="mono text-[11px] tracking-[0.18em] text-ember">THE METHOD · SHAPE™</div>
-          <h2 className="mt-4 text-3xl md:text-4xl max-w-2xl">Five steps from market to new customer.</h2>
-          <p className="mt-4 max-w-2xl text-ink-foreground/80 leading-relaxed">
-            SHAPE™ takes you from activity-heavy selling to an operating system for sales.
-            It starts by counting your real market, and ends with a machine you
-            own, running in your own environment.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {["S · Source","H · Harvest","A · Alert","P · Prioritize","E · Enable"].map((s)=>(
-              <span key={s} className="mono text-xs px-3 py-1.5 rounded-full border border-white/25 text-ink-foreground/90">{s}</span>
-            ))}
-          </div>
-          <Link to="/en/shape" className="mt-8 inline-flex rounded-full bg-white text-ink px-5 py-2.5 text-sm font-medium hover:bg-white/90 transition">
-            Read about SHAPE™
-          </Link>
-          <InfinityMark className="absolute right-8 top-8 w-56 text-ink-foreground" />
-        </div>
-      </section>
 
 
       {/* Clay tool */}
@@ -245,7 +205,7 @@ function EnIndex() {
             GTM playbooks. As Sweden's first Clay Agency, we build flows that qualify
             accounts, personalize at scale and feed your pipeline with the right intent.
           </p>
-          <Link to="/en/gtm-studio" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
+          <Link to="/en/clay" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
             How we work in Clay <span aria-hidden>→</span>
           </Link>
         </div>
@@ -271,40 +231,6 @@ function EnIndex() {
 
       <HomePlaydesc lang="en" />
 
-      {/* GTM Studio */}
-      <section aria-labelledby="gtm-studio-heading" className="border-y border-border bg-secondary">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:items-center md:py-20">
-          <div>
-            <Eyebrow>Bootcamp · A kickstart in Clay</Eyebrow>
-            <h2 id="gtm-studio-heading" className="mt-5 text-4xl !font-normal tracking-normal md:text-5xl">GTM Studio.</h2>
-            <p className="mt-4 max-w-xl font-serif text-2xl leading-snug">You build it yourselves. We guide you all the way.</p>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              GTM Studio is our Bootcamp model for teams that want to build their own GTM machine. You build in your own Clay environment with personal 1:1 guidance, templates and hands-on work together. We help with onboarding or upgrading based on where you are today — and support you via Slack as you continue working between sessions.
-            </p>
-            <Button asChild size="lg" className="mt-8 h-auto min-h-12 whitespace-normal rounded-sm py-3 text-left">
-              <Link to="/en/gtm-studio">Read more about GTM Studio <ArrowRight aria-hidden className="shrink-0" /></Link>
-            </Button>
-          </div>
-          <div className="md:border-l md:border-border md:pl-10">
-            <ClayWordmark className="!h-12" />
-            <div className="mt-8 divide-y divide-border border-y border-border">
-              {[
-                { icon: Clock3, title: `${clayCourse.sessionsPerMonth} × ${clayCourse.sessionMinutes} minutes each month`, text: "Personal sessions where we build together around your setup and goals." },
-                ...(clayCourse.slackAccess ? [{ icon: MessageSquare, title: "Slack support between sessions", text: "You continue building yourselves and get help when you get stuck." }] : []),
-                ...(clayCourse.templatesIncluded ? [{ icon: Layers3, title: "Templates to build on", text: "Adapt our templates to your business with our guidance." }] : []),
-              ].map(({ icon: Icon, title, text }) => (
-                <div key={title} className="flex gap-4 py-5">
-                  <Icon aria-hidden className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                  <div>
-                    <h3 className="font-sans text-base !font-medium tracking-normal">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <ManualVsClay lang="en" />
 

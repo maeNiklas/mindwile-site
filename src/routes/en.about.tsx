@@ -45,7 +45,7 @@ function AboutPage() {
         <div className="space-y-5 text-muted-foreground leading-relaxed">
           <p>We had seen the same pattern over and over. Teams running faster, piling on more activities, yet unable to say what actually drove revenue. When a key person left, the results left with them.</p>
           <p>We became convinced that selling should live in a system, not in individual heroics. A system built on the market, driven by data and signals, and getting better with every cycle. A good year isn't a sales process, the ability to repeat it is.</p>
-          <p>So we built <span className="text-foreground font-medium">SHAPE™</span>, our five-step method, and learned to build it in <span className="text-foreground font-medium">Clay</span>. Today we help B2B companies make the same journey: from activity-heavy selling to an operating system for sales.</p>
+          <p>So we developed a systematic way of creating new business and learned to build it in <span className="text-foreground font-medium">Clay</span>. Today we help B2B companies make the same journey: from activity-heavy selling to an operating system for sales.</p>
           <p>The name mindwile is a play on words, a nod to doing things differently, because that's what we believe in: constantly striving to evolve and do something new. Our logo illustrates signals, because we believe in signal-based communication rather than list-based activity.</p>
         </div>
       </div></section>

@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { personalDestination, personalRedirectLocation, personalLinkSchema, personalTokenSchema, allowsPersonalAttribution } from './personal-link-schema';
 
 test('personal links redirect to the chosen Mindwile page', () => {
-  expect(personalDestination('https://mindwile.com/gtm-studio?utm_source=email')).toBe('/gtm-studio?utm_source=email');
+  expect(personalDestination('https://mindwile.com/clay?utm_source=email')).toBe('/clay?utm_source=email');
 });
 test('person name is required', () => {
   expect(personalLinkSchema.safeParse({ person_name: '', destination: '/clay' }).success).toBe(false);

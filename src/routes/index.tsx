@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader, SiteFooter, Eyebrow, SignalWave, InfinityMark, ClayWordmark } from "@/components/site";
+import { SiteHeader, SiteFooter, Eyebrow, SignalWave, ClayWordmark } from "@/components/site";
 import { useQuery } from "@tanstack/react-query";
 import { listPublishedPosts } from "@/lib/posts.functions";
 import { resolvePostImage } from "@/data/posts";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock3, Layers3, MessageSquare } from "lucide-react";
-import { clayCourse } from "@/data/clay-course";
+import { ArrowRight } from "lucide-react";
 import { clayImplementation } from "@/data/clay-implementation";
 import { HomePlaydesc } from "@/components/home-playdesc";
 import { ManualVsClay } from "@/components/manual-vs-clay";
@@ -16,9 +15,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Mindwile — Ditt operativsystem för att skapa nya affärer" },
-      { name: "description", content: "Mindwile hjälper dig som ansvarar för nya affärer utan att ha försäljning som huvuduppgift. Skapa ett återkommande nykundsarbete med Clay och SHAPE™." },
+      { name: "description", content: "Mindwile hjälper dig som ansvarar för nya affärer utan att ha försäljning som huvuduppgift. Skapa ett återkommande nykundsarbete med Clay." },
       { property: "og:title", content: "Mindwile — Ditt operativsystem för att skapa nya affärer" },
-      { property: "og:description", content: "Ett operativsystem för nya affärer när försäljning är en del av din roll — inte hela din roll. Research, signaler och tydliga nästa steg med Clay och SHAPE™." },
+      { property: "og:description", content: "Ett operativsystem för nya affärer när försäljning är en del av din roll — inte hela din roll. Research, signaler och tydliga nästa steg med Clay." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://mindwile.com/" },
@@ -77,7 +76,7 @@ function Index() {
             <Link to="/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
               <span aria-hidden="true" className="relative inline-flex h-4 w-4 items-center justify-center"><span className="absolute inline-flex h-full w-full rounded-full bg-signal/60 animate-ping" /><span className="absolute inline-flex h-3 w-3 rounded-full border border-signal/50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> Få 10 exempel
             </Link>
-            <Link to="/gtm-studio" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
+            <Link to="/clay" className="rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 shadow-sm transition inline-flex items-center gap-2">
               Sveriges första <ClayWordmark className="h-5 w-auto" /> Agency
             </Link>
           </div>
@@ -92,9 +91,9 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Managed Services · Built 4 you · Bootcamp</Eyebrow>
-              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Tre olika sätt att arbeta med oss.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Välj det arbetssätt som passar er: vi bygger och sköter, vi bygger och lämnar över, eller ni bygger själva med vår personliga vägledning.</p>
+              <Eyebrow>Managed Services · Built 4 you</Eyebrow>
+              <h2 id="gtm-options-heading" className="mt-3 font-serif text-3xl !font-normal md:text-4xl">Två sätt att arbeta med oss.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Välj det arbetssätt som passar er: vi bygger och sköter eller vi bygger och lämnar över.</p>
             </div>
             <ClayWordmark className="!h-8 w-auto" />
           </div>
@@ -135,26 +134,8 @@ function Index() {
                 </Button>
               </div>
             </article>
-            <article aria-labelledby="gtm-studio-puff-heading" className="relative flex min-w-0 flex-col rounded-sm border border-border bg-background p-6 md:col-span-2 md:p-8">
-              <span className="absolute right-6 top-0 -translate-y-1/2 rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:right-8">Passar SaaS bolag</span>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-sm border border-primary px-3 py-1.5 font-mono text-xs text-primary">Bootcamp</span>
-              </div>
-              <h3 id="gtm-studio-puff-heading" className="mt-6 font-serif text-3xl !font-normal">Ni bygger själva. Vi guidar er.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Kom igång på under tre veckor i stället för nio månader. Ni bygger själva med vår vägledning — från första Clay-flödet till en GTM-motor bortom listor och outreach.</p>
-              <dl className="my-6 divide-y divide-border border-y border-border text-sm">
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Vår roll</dt><dd>Vi guidar er 1:1 med metod, templates och {clayCourse.sessionsPerMonth} × {clayCourse.sessionMinutes} minuters sessioner per månad.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Er roll</dt><dd>Ni bygger i er egen Clay-miljö, med oss vid er sida och hjälp via Slack mellan passen.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Resultatet</dt><dd>En egen GTM-maskin och kunskapen att utveckla den vidare. Onboarding eller Upgrading utifrån ert nuläge.</dd></div>
-              </dl>
-              <div className="mt-auto">
-                <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left">
-                  <Link to="/gtm-studio">Läs mer om GTM Studio<ArrowRight aria-hidden /></Link>
-                </Button>
-                <p className="mt-3 text-xs text-muted-foreground">Över {clayImplementation.implementationsMoreThan} implementationer.</p>
-              </div>
-            </article>
           </div>
+          <p className="mt-6 text-xs text-muted-foreground">Över {clayImplementation.implementationsMoreThan} implementationer.</p>
         </div>
       </section>
 
@@ -207,14 +188,14 @@ function Index() {
 
 
       {/* Tre saker */}
-      <section className="!mt-10 md:!mt-14 mx-auto max-w-6xl px-6 pb-24">
+      <section className="!mt-10 md:!mt-14 mx-auto max-w-6xl px-6 pb-4">
         <Eyebrow>Vad vi gör</Eyebrow>
         <h2 className="mt-5 text-4xl md:text-5xl">Tre saker, i rätt ordning.</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             { n: "01", t: "Identifiering av TAM", d: "Total adresserbar marknad, ideala kundprofiler och segment. Vi börjar med vem ni faktiskt ska vinna, inte med fler aktiviteter." },
             { n: "02", t: "Vi bygger system i Clay", d: "Data, signaler och kvalificering samlas i ett flöde. Rätt konton, med rätt budskap, vid rätt tillfälle, automatiskt." },
-            { n: "03", t: "Vi driver det med SHAPE™", d: "Fem steg från marknad till aktiverad möjlighet. En repeterbar metod som gör säljprocessen mätbar, förutsägbar och er egen." },
+            { n: "03", t: "Vi driver och utvecklar det", d: "Vi sköter flödena löpande, följer upp vad som leder till affärer och förbättrar det som fungerar. Säljprocessen blir mätbar, förutsägbar och er egen." },
           ].map((c) => (
             <div key={c.n} className="rounded-2xl border border-border bg-card p-8">
               <div className="font-serif italic text-3xl text-ember">{c.n}</div>
@@ -225,27 +206,6 @@ function Index() {
         </div>
       </section>
 
-      {/* SHAPE card */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="rounded-3xl bg-ink text-ink-foreground p-10 md:p-14 relative overflow-hidden">
-          <div className="mono text-[11px] tracking-[0.18em] text-ember">METODEN · SHAPE™</div>
-          <h2 className="mt-4 text-3xl md:text-4xl max-w-2xl">Fem steg från marknad till ny kund.</h2>
-          <p className="mt-4 max-w-2xl text-ink-foreground/80 leading-relaxed">
-            SHAPE™ tar er från aktivitetskrävande till ett operativsystem för försäljning.
-            Det börjar med att räkna er faktiska marknad, och slutar med en
-            maskin ni äger, byggd i er egen miljö.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {["S · Source","H · Harvest","A · Alert","P · Prioritize","E · Enable"].map((s)=>(
-              <span key={s} className="mono text-xs px-3 py-1.5 rounded-full border border-white/25 text-ink-foreground/90">{s}</span>
-            ))}
-          </div>
-          <Link to="/shape" className="mt-8 inline-flex rounded-full bg-white text-ink px-5 py-2.5 text-sm font-medium hover:bg-white/90 transition">
-            Läs om SHAPE™
-          </Link>
-          <InfinityMark className="absolute right-8 top-8 w-56 text-ink-foreground" />
-        </div>
-      </section>
 
 
       {/* Clay verktyget */}
@@ -261,7 +221,7 @@ function Index() {
             GTM-playbooks. Som Sveriges första Clay Agency bygger vi flöden som kvalificerar
             konton, personaliserar i skala och matar er pipeline med rätt intent.
           </p>
-          <Link to="/gtm-studio" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
+          <Link to="/clay" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
             Så jobbar vi i Clay <span aria-hidden>→</span>
           </Link>
         </div>
@@ -286,40 +246,6 @@ function Index() {
 
       <HomePlaydesc lang="sv" />
 
-      {/* GTM Studio */}
-      <section aria-labelledby="gtm-studio-heading" className="border-y border-border bg-secondary">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:items-center md:py-20">
-          <div>
-            <Eyebrow>Bootcamp · En kickstart i Clay</Eyebrow>
-            <h2 id="gtm-studio-heading" className="mt-5 text-4xl !font-normal tracking-normal md:text-5xl">GTM Studio.</h2>
-            <p className="mt-4 max-w-xl font-serif text-2xl leading-snug">Ni bygger själva. Vi guidar er hela vägen.</p>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              GTM Studio är vår Bootcamp-modell för er som vill bygga sin egen GTM-maskin. Ni bygger i er egen Clay-miljö med personlig 1:1-vägledning, templates och gemensamt arbete. Vi hjälper er med onboarding eller uppgradering utifrån ert nuläge — och finns till hands via Slack när ni arbetar vidare mellan passen.
-            </p>
-            <Button asChild size="lg" className="mt-8 h-auto min-h-12 whitespace-normal rounded-sm py-3 text-left">
-              <Link to="/gtm-studio">Läs mer om GTM Studio <ArrowRight aria-hidden className="shrink-0" /></Link>
-            </Button>
-          </div>
-          <div className="md:border-l md:border-border md:pl-10">
-            <ClayWordmark className="!h-12" />
-            <div className="mt-8 divide-y divide-border border-y border-border">
-              {[
-                { icon: Clock3, title: `${clayCourse.sessionsPerMonth} × ${clayCourse.sessionMinutes} minuter varje månad`, text: "Personliga sessioner där vi bygger tillsammans utifrån er setup och era mål." },
-                ...(clayCourse.slackAccess ? [{ icon: MessageSquare, title: "Hjälp via Slack mellan passen", text: "Ni arbetar vidare själva och får hjälp när ni fastnar." }] : []),
-                ...(clayCourse.templatesIncluded ? [{ icon: Layers3, title: "Templates att bygga vidare på", text: "Ni anpassar våra underlag till er verksamhet med vår vägledning." }] : []),
-              ].map(({ icon: Icon, title, text }) => (
-                <div key={title} className="flex gap-4 py-5">
-                  <Icon aria-hidden className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                  <div>
-                    <h3 className="font-sans text-base !font-medium tracking-normal">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <ManualVsClay />
 

@@ -205,18 +205,6 @@ function ClayPage() {
         <section className="bg-ink text-ink-foreground">
           <div id="prata" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-6 py-16 md:py-20 lg:grid-cols-2"><div><p className="font-mono text-xs uppercase text-ink-foreground/70">Clay with Mindwile</p><h2 className="mt-4 max-w-3xl font-serif text-3xl !font-normal tracking-normal md:text-4xl">From curious about Clay<br /><em>to creating new business.</em></h2><p className="mt-5 max-w-2xl leading-relaxed text-ink-foreground/80">Tell us about your sales process and what you want to achieve. We'll discuss which workflows are most relevant and what it takes to get started.</p></div><ClayTalkForm lang="en" /></div>
         </section>
-        <section className="relative overflow-hidden border-t border-primary-foreground/10 bg-primary text-primary-foreground">
-          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:40px_40px]" />
-          <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-primary-foreground/10 blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-6 py-14 md:grid-cols-[1fr_auto] md:py-16">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wide text-primary-foreground/60">GTM Studio · One2One</p>
-              <h2 className="mt-3 font-serif text-3xl !font-normal tracking-normal md:text-4xl">Want to build it <em>yourselves?</em></h2>
-              <p className="mt-4 max-w-xl text-lg font-medium text-primary-foreground md:text-xl">Get a kickstart with our guidance – join our GTM Studio.</p>
-            </div>
-            <Link to="/en/gtm-studio" className="group inline-flex items-center gap-4 rounded-sm bg-primary-foreground py-2 pl-6 pr-2 text-sm font-medium text-primary shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl">Read more about GTM Studio<span className="flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-primary-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4" /></span></Link>
-          </div>
-        </section>
       </main>
       <SiteFooter lang="en" />
     </div>

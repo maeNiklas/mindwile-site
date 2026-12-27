@@ -31,10 +31,10 @@ export function allowsPersonalAttribution(raw: string | null): boolean {
   try { return raw === 'all' || JSON.parse(raw || '{}').pers !== false; } catch { return true; }
 }
 export const personalLinkPages: { value: string; label: string }[] = [
-  ['/', 'Startsida'], ['/shape', 'SHAPE™ – Metoden'], ['/shape/saas', 'SHAPE™ – SaaS-bolag'], ['/shape/tjanster', 'SHAPE™ – Tjänste- & konsultbolag'],
-  ['/gtm-studio', 'GTM Studio'], ['/clay', 'Clay'], ['/clay-cources', 'Clay-kurser'], ['/konsultbolag', 'Konsultbolag (kampanj)'], ['/saas-saljchef', 'SaaS-säljchef (kampanj)'],
+  ['/', 'Startsida'], ['/erbjudande/saas', 'Erbjudande – SaaS-bolag'], ['/erbjudande/tjanster', 'Erbjudande – Tjänste- & konsultbolag'], ['/erbjudande/medtech', 'Erbjudande – MedTech'],
+  ['/clay', 'Clay'], ['/clay-cources', 'Clay-kurser'], ['/konsultbolag', 'Konsultbolag (kampanj)'], ['/saas-saljchef', 'SaaS-säljchef (kampanj)'],
   ['/mandagsleads', 'Måndagsleads'], ['/sales-brain', 'Sales Brain'], ['/revgen7', 'Revgen7'], ['/teknologi', 'Teknologi'], ['/om-mindwile', 'Om Mindwile'], ['/historien', 'Historien'],
   ['/nyheter', 'Nyheter'], ['/live', 'Mindwile Live'], ['/webinar-outreach', 'Webinar outreach'], ['/lunch-learn', 'Lunch & Learn'], ['/boka', 'Boka'], ['/boka-mote', 'Boka möte'],
-  ['/en', 'English – Home'], ['/en/shape', 'English – SHAPE™'], ['/en/gtm-studio', 'English – GTM Studio'], ['/en/clay', 'English – Clay'], ['/en/about', 'English – About'], ['/en/contact', 'English – Contact'],
+  ['/en', 'English – Home'], ['/en/clay', 'English – Clay'], ['/en/about', 'English – About'], ['/en/contact', 'English – Contact'],
   ['https://presentation.mindwile.app', 'Presentation (presentation.mindwile.app)'],
 ].map(([value, label]) => ({ value, label }));

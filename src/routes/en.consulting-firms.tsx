@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow } from "@/components/site";
 
 const TITLE = "Your own sales machine for consulting firms | Mindwile";
 const DESC =
-  "For consulting firm CEOs: stop being the bottleneck in sales. We build your own signal-driven sales machine with SHAPE™ — in your environment, with your data, owned by you. Book 30 minutes.";
+  "For consulting firm CEOs: stop being the bottleneck in sales. We build your own signal-driven sales machine — in your environment, with your data, owned by you. Book 30 minutes.";
 
 export const Route = createFileRoute("/en/consulting-firms")({
   head: () => ({
@@ -32,11 +32,11 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { l: "S", t: "Source", d: "We identify your actual market: the companies that can buy what you sell." },
-  { l: "H", t: "Harvest", d: "We gather context around each company — who they are and what is happening there." },
-  { l: "A", t: "Alert", d: "We monitor buying signals: new projects, leadership changes and unfilled roles." },
-  { l: "P", t: "Prioritize", d: "Each week, the most ready companies are highlighted — a top-N, not a long list." },
-  { l: "E", t: "Enable", d: "The right person gets the right opportunity with the context to act, regardless of channel." },
+  { l: "01", t: "Map the market", d: "We identify your actual market: the companies that can buy what you sell." },
+  { l: "02", t: "Gather context", d: "We gather context around each company — who they are and what is happening there." },
+  { l: "03", t: "Monitor signals", d: "We monitor buying signals: new projects, leadership changes and unfilled roles." },
+  { l: "04", t: "Prioritise", d: "Each week, the most ready companies are highlighted — a top-N, not a long list." },
+  { l: "05", t: "Act", d: "The right person gets the right opportunity with the context to act, regardless of channel." },
 ];
 
 const GAINS = [
@@ -47,10 +47,10 @@ const GAINS = [
 ];
 
 const FAQ = [
-  ["Do we need a sales department?", "No. SHAPE™ is built for companies where the CEO handles sales. The machine lightens your workload immediately."],
+  ["Do we need a sales department?", "No. The setup is built for companies where the CEO handles sales. The machine lightens your workload immediately."],
   ["Why not just hire a salesperson?", "Another salesperson without supporting infrastructure brings the same problem with a new person. The machine is the infrastructure."],
   ["What happens in the meeting?", "30 minutes. We look at your best deals so far and the signals that preceded them. No preparation required."],
-  ["What do we not promise?", "We do not close deals for you. SHAPE™ ends with a quality-assured opportunity in front of the right person — you build the trust."],
+  ["What do we not promise?", "We do not close deals for you. Our work ends with a quality-assured opportunity in front of the right person — you build the trust."],
 ];
 
 function scrollToBook() {
@@ -124,7 +124,7 @@ function KonsultbolagPage() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow>How the machine works</Eyebrow>
         <h2 className="mt-5 text-3xl md:text-5xl max-w-3xl">
-          Five steps with <span className="italic-accent">SHAPE™</span>.
+          Five steps from market to <span className="italic-accent">opportunity</span>.
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-5">
           {STEPS.map((s) => (

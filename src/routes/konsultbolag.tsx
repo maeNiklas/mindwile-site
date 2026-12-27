@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow } from "@/components/site";
 
 const TITLE = "Egen säljmaskin för konsultbolag | Mindwile";
 const DESC =
-  "För VD på konsultbolag: sluta vara flaskhalsen i försäljningen. Vi bygger er egen signaldrivna säljmaskin med SHAPE™ — i er miljö, med er data, ägd av er. Boka 30 minuter.";
+  "För VD på konsultbolag: sluta vara flaskhalsen i försäljningen. Vi bygger er egen signaldrivna säljmaskin — i er miljö, med er data, ägd av er. Boka 30 minuter.";
 
 export const Route = createFileRoute("/konsultbolag")({
   head: () => ({
@@ -32,11 +32,11 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { l: "S", t: "Source", d: "Vi räknar ut er faktiska marknad: vilka bolag som kan köpa det ni säljer." },
-  { l: "H", t: "Harvest", d: "Vi samlar kontexten kring varje bolag — vilka de är och vad som händer hos dem." },
-  { l: "A", t: "Alert", d: "Vi bevakar köpsignaler: nya projekt, ledningsbyten, rekryteringar som inte går i mål." },
-  { l: "P", t: "Prioritize", d: "Varje vecka lyfts de bolag fram som är mest redo — topp-N, inte en lång lista." },
-  { l: "E", t: "Enable", d: "Rätt person får rätt möjlighet med underlag att agera, oavsett kanal." },
+  { l: "01", t: "Kartlägg marknaden", d: "Vi räknar ut er faktiska marknad: vilka bolag som kan köpa det ni säljer." },
+  { l: "02", t: "Samla kontext", d: "Vi samlar kontexten kring varje bolag — vilka de är och vad som händer hos dem." },
+  { l: "03", t: "Bevaka signaler", d: "Vi bevakar köpsignaler: nya projekt, ledningsbyten, rekryteringar som inte går i mål." },
+  { l: "04", t: "Prioritera", d: "Varje vecka lyfts de bolag fram som är mest redo — topp-N, inte en lång lista." },
+  { l: "05", t: "Agera", d: "Rätt person får rätt möjlighet med underlag att agera, oavsett kanal." },
 ];
 
 const GAINS = [
@@ -47,10 +47,10 @@ const GAINS = [
 ];
 
 const FAQ = [
-  ["Behöver vi en säljavdelning?", "Nej. SHAPE™ är byggt för bolag där VD:n säljer själv. Maskinen avlastar dig direkt."],
+  ["Behöver vi en säljavdelning?", "Nej. Upplägget är byggt för bolag där VD:n säljer själv. Maskinen avlastar dig direkt."],
   ["Är det inte bara att anställa en säljare?", "En till säljare utan infrastruktur runt sig ger samma problem med en ny person. Maskinen är infrastrukturen."],
   ["Vad händer på mötet?", "30 minuter. Vi tittar på era bästa affärer hittills och vilka signaler som gick före dem. Ingen förberedelse krävs."],
-  ["Vad lovar ni inte?", "Vi stänger inga affärer åt er. SHAPE™ slutar vid en kvalitetssäkrad möjlighet framför rätt person — förtroendet bygger ni."],
+  ["Vad lovar ni inte?", "Vi stänger inga affärer åt er. Arbetet slutar vid en kvalitetssäkrad möjlighet framför rätt person — förtroendet bygger ni."],
 ];
 
 function scrollToBook() {
@@ -124,7 +124,7 @@ function KonsultbolagPage() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow>Så fungerar maskinen</Eyebrow>
         <h2 className="mt-5 text-3xl md:text-5xl max-w-3xl">
-          Fem steg med <span className="italic-accent">SHAPE™</span>.
+          Fem steg från marknad till <span className="italic-accent">möjlighet</span>.
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-5">
           {STEPS.map((s) => (

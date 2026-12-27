@@ -33,7 +33,7 @@ export const translatePost = createServerFn({ method: "POST" })
         system:
           "Du är en professionell översättare för B2B-marknadsföringstext. Översätt från svenska till naturlig, idiomatisk brittisk engelska. " +
           "Behåll exakt samma markdown-formatering, radbrytningar, tomma rader mellan stycken, rubriker (##, ###), fet/kursiv och listor. " +
-          "Behåll produktnamn och varumärken (mindwile, Clay, SHAPE™, CRM) oöversatta. " +
+          "Behåll produktnamn och varumärken (mindwile, Clay, CRM) oöversatta. " +
           "Datumfältet ska översättas till engelskt format, t.ex. '1 juli 2026' -> '1 July 2026'. " +
           "Om ett fält är tomt, returnera tom sträng. Lägg inte till egen text.",
         prompt: JSON.stringify(data),

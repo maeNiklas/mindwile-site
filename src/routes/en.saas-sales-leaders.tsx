@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, Eyebrow } from "@/components/site";
 
 const TITLE = "Sales Operating System for SaaS sales leaders | Mindwile";
 const DESC =
-  "For SaaS sales leaders: give your entire team the right companies at the right time and show that the system — not luck — drives results. Built with SHAPE™ in your own CRM. Book 30 minutes.";
+  "For SaaS sales leaders: give your entire team the right companies at the right time and show that the system — not luck — drives results. Built in your own CRM. Book 30 minutes.";
 
 export const Route = createFileRoute("/en/saas-sales-leaders")({
   head: () => ({
@@ -32,11 +32,11 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { l: "S", t: "Source", d: "We identify your actual market: the companies that can buy what you sell." },
-  { l: "H", t: "Harvest", d: "We gather context around each company — who they are and what is happening there." },
-  { l: "A", t: "Alert", d: "We monitor buying signals: a new sales leader, a funding round, a technology change or team growth." },
-  { l: "P", t: "Prioritize", d: "Each week, the most ready companies are highlighted — a top-N, not a long list." },
-  { l: "E", t: "Enable", d: "The right salesperson gets the right account with the context to act — in the CRM they already use." },
+  { l: "01", t: "Map the market", d: "We identify your actual market: the companies that can buy what you sell." },
+  { l: "02", t: "Gather context", d: "We gather context around each company — who they are and what is happening there." },
+  { l: "03", t: "Monitor signals", d: "We monitor buying signals: a new sales leader, a funding round, a technology change or team growth." },
+  { l: "04", t: "Prioritise", d: "Each week, the most ready companies are highlighted — a top-N, not a long list." },
+  { l: "05", t: "Act", d: "The right salesperson gets the right account with the context to act — in the CRM they already use." },
 ];
 
 const GAINS = [
@@ -51,7 +51,7 @@ const FAQ = [
   ["Does it work with our CRM?", "Yes. The machine is built in your existing environment, such as HubSpot or Salesforce — no new tool for the team."],
   ["How do I show the impact to management?", "Every opportunity has a traceable signal and prioritisation behind it, so results can be tracked and the value demonstrated."],
   ["What happens in the meeting?", "30 minutes. We look at your recently won deals and the signals that preceded them. No preparation required."],
-  ["What do we not promise?", "We do not close deals for you. SHAPE™ ends with a quality-assured opportunity in front of the right person — you build the trust."],
+  ["What do we not promise?", "We do not close deals for you. Our work ends with a quality-assured opportunity in front of the right person — you build the trust."],
 ];
 
 function scrollToBook() {
@@ -85,7 +85,7 @@ function SaasSaljchefPage() {
           <span className="italic-accent">at the right time</span>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          We build your own Sales Operating System with SHAPE™. It finds the right
+          We build your own Sales Operating System. It finds the right
           accounts, captures buying signals and puts a prioritised top-N in front of
           every salesperson — in your CRM, with your data, owned by you.
         </p>
@@ -125,7 +125,7 @@ function SaasSaljchefPage() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow>How the machine works</Eyebrow>
         <h2 className="mt-5 text-3xl md:text-5xl max-w-3xl">
-          Five steps with <span className="italic-accent">SHAPE™</span>.
+          Five steps from market to <span className="italic-accent">opportunity</span>.
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-5">
           {STEPS.map((s) => (
