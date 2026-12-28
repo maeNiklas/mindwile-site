@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from '@/components/ui/button';
+import { Link } from "@tanstack/react-router";
 import clayInverted from "@/assets/clay-logo-inverted.png.asset.json";
 
 const rows = [
@@ -46,7 +47,7 @@ export function ManualVsClay({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
     <section className="bg-ink text-ink-foreground relative overflow-hidden">
       <div aria-hidden className="absolute -inset-[10%] blur-3xl opacity-40" style={{ background: "var(--hero-streak)" }} />
       <div className="relative mx-auto max-w-5xl px-6 py-24">
-        <div className="mono text-[11px] tracking-[0.2em] uppercase text-ink-foreground/70">{en ? 'Manual vs automated' : 'Manuellt vs automatiserat'}</div>
+        <div className="mono text-[11px] tracking-[0.2em] uppercase text-ink-foreground/70">{en ? 'How it works' : 'Så fungerar det'}</div>
         <h2 className="mt-5 text-3xl md:text-5xl !font-normal leading-tight max-w-3xl">
           {en ? 'Let the groundwork run automatically with' : 'Låt förarbetet skötas automatiskt med'}{" "}
           <img src={clayInverted.url} alt="Clay" className="inline-block h-[1.3em] w-auto align-middle" />
@@ -102,11 +103,15 @@ export function ManualVsClay({ lang = 'sv' }: { lang?: 'sv' | 'en' }) {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-baseline gap-4">
-          <span className="mono text-[11px] tracking-[0.2em] uppercase text-ink-foreground/70">{en ? 'Your focus' : 'Ert fokus'}</span>
-          <span key={auto ? "a" : "h"} className="font-serif text-3xl md:text-4xl italic animate-in fade-in duration-500">
-            {en ? (auto ? 'Client conversations and relationships' : 'Research and keeping track') : (auto ? "Kunddialoger och relationer" : "Research och att hålla koll")}
-          </span>
+        <div className="mt-12 grid gap-6 rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+          <p className="max-w-2xl leading-relaxed text-ink-foreground/80">
+            {en
+              ? 'Clay is the platform under the system. There we gather and complete data on companies and people, let AI do the research and monitor what happens in your market. As Sweden’s first Clay Agency we build the workflows — you take the conversations.'
+              : 'Clay är plattformen under systemet. Där hämtar och kompletterar vi data om bolag och personer, låter AI göra researchen och bevakar vad som händer i er marknad. Som Sveriges första Clay Agency bygger vi flödena — ni tar dialogerna.'}
+          </p>
+          <Link to={en ? '/en/clay' : '/clay'} className="inline-flex items-center gap-2 self-start rounded-full bg-card px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-card/90 md:self-center">
+            {en ? 'How we work in Clay' : 'Så jobbar vi i Clay'} <span aria-hidden>→</span>
+          </Link>
         </div>
       </div>
     </section>

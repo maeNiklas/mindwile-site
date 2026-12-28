@@ -6,15 +6,15 @@ import { roles, roleOrder, type RoleLang } from "@/data/roles";
 const copy = {
   sv: {
     eyebrow: "För vem",
-    title: "Nya affärer behöver bli av — även när annat är din huvuduppgift.",
-    lead: "Vi hjälper dig som ska skapa nya affärer vid sidan av allt annat. Vi tar hand om research, kontaktförberedelser och uppföljning, och du använder din erfarenhet där den gör mest nytta: i kunddialogen. Välj den roll som passar dig bäst.",
+    title: "Nya affärer behöver bli av — även när annat är huvuduppgiften.",
+    lead: "Vi hjälper er som ska skapa nya affärer vid sidan av allt annat. Vi tar hand om research, kontaktförberedelser och uppföljning, och ni använder er erfarenhet där den gör mest nytta: i kunddialogen. Välj den roll som passar bäst.",
     situation: "Läget",
     help: "Så hjälper vi",
     more: "Så hjälper vi dig",
   },
   en: {
     eyebrow: "Who we help",
-    title: "New business has to happen — even when something else is your main job.",
+    title: "New business has to happen — even when something else is the main job.",
     lead: "We help people who need to create new business alongside everything else. We take care of research, outreach preparation and follow-up, and you use your experience where it matters most: in the conversation with the customer. Pick the role that fits you best.",
     situation: "The situation",
     help: "How we help",

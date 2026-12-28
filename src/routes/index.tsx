@@ -16,10 +16,10 @@ import { HomeRoles } from "@/components/home-roles";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mindwile — Ditt operativsystem för att skapa nya affärer" },
+      { title: "Mindwile — Ert säljsystem för nya affärer, byggt i Clay" },
       { name: "description", content: "Mindwile hjälper dig som ansvarar för nya affärer utan att ha försäljning som huvuduppgift. Skapa ett återkommande nykundsarbete med Clay." },
-      { property: "og:title", content: "Mindwile — Ditt operativsystem för att skapa nya affärer" },
-      { property: "og:description", content: "Ett operativsystem för nya affärer när försäljning är en del av din roll — inte hela din roll. Research, signaler och tydliga nästa steg med Clay." },
+      { property: "og:title", content: "Mindwile — Ert säljsystem för nya affärer, byggt i Clay" },
+      { property: "og:description", content: "Vi bygger och driver ert säljsystem i Clay: rätt företag, köpsignaler och förberedda kontakter — så att ni kan ta kunddialogerna." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://mindwile.com/" },
@@ -63,16 +63,16 @@ function Index() {
         <div aria-hidden className="absolute inset-0 opacity-40" style={{ background: "linear-gradient(125deg, transparent 58%, oklch(1 0 0 / 0.5) 58.1%, transparent 58.3%, transparent 63%, oklch(1 0 0 / 0.35) 63.1%, transparent 63.3%)" }} />
         <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-14 md:pt-44 md:pb-16 w-full">
           <div className="mono text-[11px] tracking-[0.2em] uppercase text-ink-foreground/80">
-            För dig som säljer — men inte har sälj som huvuduppgift
+            För er som säljer — men inte har sälj som huvuduppgift
           </div>
           <h1 className="mt-8 text-3xl sm:text-4xl md:text-6xl leading-[1.02] max-w-5xl !font-normal tracking-tight">
-            Ditt <em className="font-serif italic">operativsystem</em> för att skapa nya affärer
+            Ert <em className="font-serif italic">säljsystem</em> för att skapa nya affärer
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
             <strong className="font-semibold text-ink-foreground">Vi bygger och driver ert säljsystem i Clay.</strong>{" "}
             Det hittar rätt företag, bevakar köpsignaler och förbereder varje
-            kontakt — så att du kan ta kunddialogerna utan att göra förarbetet
-            själv, samtidigt som du leder, levererar eller utvecklar verksamheten.
+            kontakt — så att ni kan ta kunddialogerna utan att göra förarbetet
+            själva, samtidigt som ni leder, levererar och utvecklar verksamheten.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/sample" className="inline-flex items-center gap-2 rounded-full bg-card text-foreground px-6 py-3 text-sm font-medium hover:bg-card/90 transition">
@@ -114,7 +114,7 @@ function Index() {
               <dl className="my-6 divide-y divide-border border-y border-border text-sm">
                 <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Vår roll</dt><dd>Vi hittar rätt bolag, bevakar köpsignaler, förbereder kontakterna och håller ert CRM uppdaterat.</dd></div>
                 <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Er roll</dt><dd>Ni sätter mål och prioriteringar med oss och tar kunddialogerna som systemet förbereder.</dd></div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Resultatet</dt><dd>Ett eget säljsystem som arbetar åt er. Vi sköter den så länge ni vill. Första skarpa flödena på under {clayImplementation.firstLiveFlowsWeeksLessThan} veckor.</dd></div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-4 py-4"><dt className="text-muted-foreground">Resultatet</dt><dd>Ett eget säljsystem som arbetar åt er. Vi sköter det så länge ni vill. Första skarpa flödena på under {clayImplementation.firstLiveFlowsWeeksLessThan} veckor.</dd></div>
               </dl>
               <div className="mt-auto">
                 <Button asChild size="lg" className="h-auto min-h-12 w-full justify-between whitespace-normal rounded-sm px-5 py-3 text-left md:min-h-16 lg:min-h-12">
@@ -151,42 +151,6 @@ function Index() {
 
 
       <ManualVsClay />
-
-      {/* Clay verktyget */}
-      <section className="bg-white"><div className="mx-auto max-w-6xl px-6 py-24 grid gap-12 md:grid-cols-2 items-start">
-        <div>
-          <Eyebrow>Verktyget</Eyebrow>
-          <h2 className="mt-5 text-4xl">
-            Vi bygger i <ClayWordmark className="ml-1 text-[0.95em]" />.
-          </h2>
-          <p className="mt-5 text-muted-foreground leading-relaxed">
-            Clay är plattformen under systemet. Där hämtar och kompletterar vi data om bolag
-            och personer, låter AI göra researchen och bevakar vad som händer i er marknad.
-            Som Sveriges första Clay Agency bygger vi flöden som hittar rätt bolag, skriver
-            relevanta budskap och fyller på er försäljning med kunder som är redo.
-          </p>
-          <Link to="/clay" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
-            Så jobbar vi i Clay <span aria-hidden>→</span>
-          </Link>
-        </div>
-        <div className="rounded-2xl border border-border bg-card p-6 space-y-2">
-          {[
-            { c: "bg-emerald-500", t: "Lista alla bolag i er marknad" },
-            { c: "bg-sky-500",     t: "Bevaka signaler" },
-            { c: "bg-emerald-500", t: "Håll CRM uppdaterat" },
-            { c: "bg-amber-500",   t: "Poängsätt och prioritera automatiskt" },
-            { c: "bg-ember",       t: "Skicka vidare till säljare och CRM", active: true },
-          ].map((r) => (
-            <div key={r.t} className={
-              "flex items-center gap-3 rounded-xl px-4 py-3 text-sm " +
-              (r.active ? "bg-ember/10 text-foreground" : "bg-muted/60 text-muted-foreground")
-            }>
-              <span className={"w-2 h-2 rounded-full " + r.c} />
-              {r.t}
-            </div>
-          ))}
-        </div>
-      </div></section>
 
       <HomePlaydesc lang="sv" />
 

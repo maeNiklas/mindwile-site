@@ -16,14 +16,14 @@ import { HomeRoles } from "@/components/home-roles";
 export const Route = createFileRoute("/en/")({
   head: () => ({
     meta: [
-      { title: "Mindwile — Your operating system for creating new business" },
+      { title: "Mindwile — Your sales system for new business, built in Clay" },
       {
         name: "description",
         content:
           "Mindwile helps people responsible for new business when sales is not their main job. Build a consistent approach to new business with Clay.",
       },
-      { property: "og:title", content: "Mindwile — Your operating system for creating new business" },
-      { property: "og:description", content: "An operating system for new business when sales is part of your role — not your entire role. Research, signals and clear next steps with Clay." },
+      { property: "og:title", content: "Mindwile — Your sales system for new business, built in Clay" },
+      { property: "og:description", content: "We build and run your sales system in Clay: the right companies, buying signals and prepared outreach — so you can lead the client conversations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -51,7 +51,7 @@ function EnIndex() {
             For those who sell — but not as their main job
           </div>
           <h1 className="mt-8 text-3xl sm:text-4xl md:text-6xl leading-[1.02] max-w-5xl !font-normal tracking-tight">
-            Your <em className="font-serif italic">operating system</em> for creating new business
+            Your <em className="font-serif italic">sales system</em> for creating new business
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
             <strong className="font-semibold text-ink-foreground">We build and run your sales system in Clay.</strong>{" "}
@@ -135,43 +135,6 @@ function EnIndex() {
 
 
       <ManualVsClay lang="en" />
-
-      {/* Clay tool */}
-      <section className="bg-white"><div className="mx-auto max-w-6xl px-6 py-24 grid gap-12 md:grid-cols-2 items-start">
-        <div>
-          <Eyebrow>The tool</Eyebrow>
-          <h2 className="mt-5 text-4xl">
-            We build in <ClayWordmark className="ml-1 text-[0.95em]" />.
-          </h2>
-          <p className="mt-5 text-muted-foreground leading-relaxed">
-            Clay is the platform behind the system. It is where we pull in and complete data
-            on companies and people, let AI do the research and monitor what happens in your
-            market. As Sweden's first Clay Agency, we build workflows that find the right
-            companies, write relevant messages and fill your pipeline with buyers who are ready.
-          </p>
-          <Link to="/en/clay" className="mt-6 inline-flex items-center gap-2 text-ember font-medium hover:gap-3 transition-all">
-            How we work in Clay <span aria-hidden>→</span>
-          </Link>
-        </div>
-        <div className="rounded-2xl border border-border bg-card p-6 space-y-2">
-          {[
-            { c: "bg-emerald-500", t: "List every company in your market" },
-            { c: "bg-sky-500",     t: "Monitor signals" },
-            { c: "bg-emerald-500", t: "Keep your CRM up to date" },
-            { c: "bg-amber-500",   t: "Score and prioritize automatically" },
-            { c: "bg-ember",       t: "Hand over to sales and CRM", active: true },
-          ].map((r) => (
-            <div key={r.t} className={
-              "flex items-center gap-3 rounded-xl px-4 py-3 text-sm " +
-              (r.active ? "bg-ember/10 text-foreground" : "bg-muted/60 text-muted-foreground")
-            }>
-              <span className={"w-2 h-2 rounded-full " + r.c} />
-              {r.t}
-            </div>
-          ))}
-        </div>
-      </div></section>
-
 
       <HomePlaydesc lang="en" />
 

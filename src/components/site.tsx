@@ -464,8 +464,8 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
             {fi
               ? "Rakennamme järjestelmävetoista kasvua B2B-yrityksille: kartoitettu markkina, rakennettu Clayssa."
               : en
-              ? "We build operating systems for sales for B2B companies. Market mapped and built in Clay."
-              : "Vi bygger operativsystem för försäljning för B2B-bolag, med kartlagd marknad, byggt i Clay."}
+              ? "We build and run sales systems in Clay for B2B companies."
+              : "Vi bygger och driver säljsystem i Clay för B2B-bolag."}
           </p>
         </div>
         <div>
@@ -498,7 +498,7 @@ export function SiteFooter({ lang = "sv" }: { lang?: Lang }) {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-5 flex justify-between text-xs text-ink-foreground/60">
           <span>© 2026 Mindwile · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="hover:text-ember transition">{en ? "Hosted on Vercel" : "Hostad på Vercel"}</a></span>
-          <span>{fi ? "Järjestelmävetoista kasvua" : en ? "Operating system for sales" : "Operativsystem för försäljning"}</span>
+          <span>{fi ? "Järjestelmävetoista kasvua" : en ? "Sales systems built in Clay" : "Säljsystem byggda i Clay"}</span>
         </div>
       </div>
     </footer>
