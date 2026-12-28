@@ -7,8 +7,10 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { SITE_URL, isPrivatePath, languageAlternates, normalizePath, pageLanguage } from "@/lib/seo";
 
 import { CookieConsent } from "@/components/cookie-consent";
 import appCss from "../styles.css?url";
@@ -81,21 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "business-profile-verification", content: "JJWx_MV4L2v9KJ3NnqCpnzA1D3PUbcEsX-q4t9yaZg0" },
-      { title: "Mindwile - Från aktivitetskrävande försäljning till operativsystem för försäljning" },
+      { title: "Mindwile — Säljsystem för nya affärer, byggt i Clay" },
       {
         name: "description",
         content:
-          "Vi bygger systemdrivna säljprocesser för B2B med Clay som plattform: TAM, signaler, data enrichment och outreach activation.",
+          "Vi bygger och driver säljsystem i Clay för B2B-bolag: rätt företag, köpsignaler och förberedda kontakter. Sveriges första Clay Agency.",
       },
-      { property: "og:title", content: "Mindwile - Från aktivitetskrävande försäljning till operativsystem för försäljning" },
+      { property: "og:title", content: "Mindwile — Säljsystem för nya affärer, byggt i Clay" },
       {
         property: "og:description",
-        content: "Vi bygger systemdrivna säljprocesser för B2B med Clay som plattform: TAM, signaler, data enrichment och outreach activation.",
+        content: "Vi bygger och driver säljsystem i Clay för B2B-bolag: rätt företag, köpsignaler och förberedda kontakter. Sveriges första Clay Agency.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Mindwile - Från aktivitetskrävande försäljning till operativsystem för försäljning" },
-      { name: "twitter:description", content: "Vi bygger systemdrivna säljprocesser för B2B med Clay som plattform: TAM, signaler, data enrichment och outreach activation." },
+      { name: "twitter:title", content: "Mindwile — Säljsystem för nya affärer, byggt i Clay" },
+      { name: "twitter:description", content: "Vi bygger och driver säljsystem i Clay för B2B-bolag: rätt företag, köpsignaler och förberedda kontakter. Sveriges första Clay Agency." },
       { property: "og:image", content: "https://mindwile.com/__l5e/assets-v1/4dfa533f-9cfe-4b2d-9ca8-09703111e786/og-mindwile-start2.png" },
       { name: "twitter:image", content: "https://mindwile.com/__l5e/assets-v1/4dfa533f-9cfe-4b2d-9ca8-09703111e786/og-mindwile-start2.png" },
     ],
@@ -119,11 +121,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 // Zensli visitor tracking. Not loaded on admin and login pages.
 const ZENSLI_TRACKING = `if(!/^\\/(admin|auth)(\\/|$)/.test(location.pathname)){!function(){var e="_zensliInjected",n="https://zensli.com/imq.js",t=document;if(!window[e]){for(var d=t.getElementsByTagName("script"),i=0;i<d.length;i++){var r=d[i].getAttribute("src")||"";if(r===n||0===r.indexOf(n+"?")||0===r.indexOf(n+"#"))return void(window[e]=!0)}window[e]=!0;var o=t.createElement("script");o.async=!0,o.src=n,o.setAttribute("z-id","fc14fae6-27c6-4d78-9e61-45455a85306c"),o.onerror=function(){window[e]=!1,o.parentNode&&o.parentNode.removeChild(o)};var c=t.head||t.body||t.documentElement;c?c.appendChild(o):window[e]=!1}}();}`;
 
-function RootShell({ children }: { children: ReactNode }) {
+type HeadLink = { rel?: string; hrefLang?: string } | undefined;
+
+/** Canonical and language links for every public page, unless the page sets its own. */
+function SeoLinks({ pathname }: { pathname: string }) {
+  const matches = useRouterState({ select: (s) => s.matches });
+  if (isPrivatePath(pathname)) return null;
+  const links = matches.flatMap((m) => ((m as { links?: HeadLink[] }).links ?? []) as HeadLink[]);
+  const hasCanonical = links.some((l) => l?.rel === "canonical");
+  const hasAlternates = links.some((l) => l?.rel === "alternate" && l.hrefLang);
+  const path = normalizePath(pathname);
+  const alt = languageAlternates(path);
+  const url = (p: string) => SITE_URL + (p === "/" ? "/" : p);
   return (
-    <html lang="en">
+    <>
+      {!hasCanonical && <link rel="canonical" href={url(path)} />}
+      {alt && !hasAlternates && (
+        <>
+          <link rel="alternate" hrefLang="sv" href={url(alt.sv)} />
+          <link rel="alternate" hrefLang="en" href={url(alt.en)} />
+          <link rel="alternate" hrefLang="x-default" href={url(alt.sv)} />
+        </>
+      )}
+    </>
+  );
+}
+
+function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <html lang={pageLanguage(pathname)}>
       <head>
         <HeadContent />
+        <SeoLinks pathname={pathname} />
         <script dangerouslySetInnerHTML={{ __html: ZENSLI_TRACKING }} />
       </head>
       <body>

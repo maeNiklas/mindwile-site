@@ -20,13 +20,15 @@ export const Route = createFileRoute("/en/")({
       {
         name: "description",
         content:
-          "Mindwile helps people responsible for new business when sales is not their main job. Build a consistent approach to new business with Clay.",
+          "We build and run your sales system in Clay: the right companies, buying signals and prepared outreach, so you can lead the client conversations. Sweden's first Clay Agency.",
       },
       { property: "og:title", content: "Mindwile — Your sales system for new business, built in Clay" },
       { property: "og:description", content: "We build and run your sales system in Clay: the right companies, buying signals and prepared outreach — so you can lead the client conversations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://mindwile.com/en" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mindwile.com/#website", "name": "Mindwile", "url": "https://mindwile.com/", "inLanguage": "en", "publisher": {"@id": "https://mindwile.com/#organization"}}, {"@type": "ProfessionalService", "@id": "https://mindwile.com/#organization", "name": "Mindwile", "url": "https://mindwile.com/", "logo": "https://mindwile.com/favicon.png", "description": "We build and run sales systems in Clay for B2B companies. Sweden's first Clay Agency.", "email": "info@mindwile.com", "areaServed": "SE", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "founder": {"@type": "Person", "name": "Niklas Gustavsson", "sameAs": ["https://www.linkedin.com/in/niklas-gustavsson/"]}}]}) }],
   }),
   component: EnIndex,
 });

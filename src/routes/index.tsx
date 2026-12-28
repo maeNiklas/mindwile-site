@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Mindwile — Ert säljsystem för nya affärer, byggt i Clay" },
-      { name: "description", content: "Mindwile hjälper dig som ansvarar för nya affärer utan att ha försäljning som huvuduppgift. Skapa ett återkommande nykundsarbete med Clay." },
+      { name: "description", content: "Vi bygger och driver ert säljsystem i Clay: rätt företag, köpsignaler och förberedda kontakter, så att ni kan ta kunddialogerna. Sveriges första Clay Agency." },
       { property: "og:title", content: "Mindwile — Ert säljsystem för nya affärer, byggt i Clay" },
       { property: "og:description", content: "Vi bygger och driver ert säljsystem i Clay: rätt företag, köpsignaler och förberedda kontakter — så att ni kan ta kunddialogerna." },
       { property: "og:type", content: "website" },
@@ -28,18 +28,7 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Mindwile",
-          url: "https://mindwile.com/",
-          publisher: {
-            "@type": "Organization",
-            name: "Mindwile",
-            url: "https://mindwile.com/",
-            logo: "https://mindwile.com/favicon.png",
-          },
-        }),
+        children: JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mindwile.com/#website", "name": "Mindwile", "url": "https://mindwile.com/", "inLanguage": "sv", "publisher": {"@id": "https://mindwile.com/#organization"}}, {"@type": "ProfessionalService", "@id": "https://mindwile.com/#organization", "name": "Mindwile", "url": "https://mindwile.com/", "logo": "https://mindwile.com/favicon.png", "image": "https://mindwile.com/__l5e/assets-v1/4dfa533f-9cfe-4b2d-9ca8-09703111e786/og-mindwile-start2.png", "description": "Vi bygger och driver säljsystem i Clay för B2B-bolag. Sveriges första Clay Agency.", "email": "info@mindwile.com", "areaServed": "SE", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}, "founder": {"@type": "Person", "name": "Niklas Gustavsson", "sameAs": ["https://www.linkedin.com/in/niklas-gustavsson/"]}, "knowsAbout": ["Clay", "GTM Engineering", "B2B-försäljning", "Köpsignaler", "Sales automation"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Tjänster", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Managed Services", "description": "Vi bygger och sköter ert säljsystem i Clay."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Built 4 you", "description": "Vi bygger säljsystemet i er miljö och lämnar över."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "GTM Engineers", "description": "Hyr en erfaren GTM Engineer på deltid, heltid eller i projekt."}}]}}]}),
       },
     ],
   }),

@@ -58,6 +58,21 @@ export function roleHead(lang: RoleLang, key: RoleKey) {
       { name: "twitter:description", content: r.metaDescription },
     ],
     links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: lang,
+          mainEntity: r.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   };
 }
 

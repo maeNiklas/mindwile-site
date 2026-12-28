@@ -40,6 +40,7 @@ import { Route as SaasSaljchefRouteImport } from './routes/saas-saljchef'
 import { Route as SalesBrainRouteImport } from './routes/sales-brain'
 import { Route as SampleRouteImport } from './routes/sample'
 import { Route as SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRouteImport } from './routes/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourceCompaniesRouteImport } from './routes/source-companies'
 import { Route as TeknologiRouteImport } from './routes/teknologi'
 import { Route as VarforClayRouteImport } from './routes/varfor-clay'
@@ -278,6 +279,11 @@ const SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute =
     path: '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SourceCompaniesRoute = SourceCompaniesRouteImport.update({
   id: '/source-companies',
   path: '/source-companies',
@@ -719,6 +725,7 @@ export interface FileRoutesByFullPath {
   '/sales-brain': typeof SalesBrainRoute
   '/sample': typeof SampleRoute
   '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut': typeof SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/source-companies': typeof SourceCompaniesRoute
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
@@ -830,6 +837,7 @@ export interface FileRoutesByTo {
   '/sales-brain': typeof SalesBrainRoute
   '/sample': typeof SampleRoute
   '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut': typeof SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/source-companies': typeof SourceCompaniesRoute
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
@@ -944,6 +952,7 @@ export interface FileRoutesById {
   '/sales-brain': typeof SalesBrainRoute
   '/sample': typeof SampleRoute
   '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut': typeof SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/source-companies': typeof SourceCompaniesRoute
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
@@ -1058,6 +1067,7 @@ export interface FileRouteTypes {
     | '/sales-brain'
     | '/sample'
     | '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
+    | '/sitemap.xml'
     | '/source-companies'
     | '/teknologi'
     | '/varfor-clay'
@@ -1169,6 +1179,7 @@ export interface FileRouteTypes {
     | '/sales-brain'
     | '/sample'
     | '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
+    | '/sitemap.xml'
     | '/source-companies'
     | '/teknologi'
     | '/varfor-clay'
@@ -1282,6 +1293,7 @@ export interface FileRouteTypes {
     | '/sales-brain'
     | '/sample'
     | '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
+    | '/sitemap.xml'
     | '/source-companies'
     | '/teknologi'
     | '/varfor-clay'
@@ -1396,6 +1408,7 @@ export interface RootRouteChildren {
   SalesBrainRoute: typeof SalesBrainRoute
   SampleRoute: typeof SampleRoute
   SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute: typeof SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourceCompaniesRoute: typeof SourceCompaniesRoute
   TeknologiRoute: typeof TeknologiRoute
   VarforClayRoute: typeof VarforClayRoute
@@ -1682,6 +1695,13 @@ declare module '@tanstack/react-router' {
       path: '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
       fullPath: '/samtal-om-dataanalys-och-att-anvanda-data-for-att-fatta-beslut'
       preLoaderRoute: typeof SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/source-companies': {
@@ -2325,6 +2345,7 @@ const rootRouteChildren: RootRouteChildren = {
   SampleRoute: SampleRoute,
   SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute:
     SamtalOmDataanalysOchAttAnvandaDataForAttFattaBeslutRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourceCompaniesRoute: SourceCompaniesRoute,
   TeknologiRoute: TeknologiRoute,
   VarforClayRoute: VarforClayRoute,
