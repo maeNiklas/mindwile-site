@@ -38,6 +38,7 @@ function personalToken(): string | undefined {
 function cleanTrackingPath(path: string): string {
   const url = new URL(path, window.location.origin);
   url.searchParams.delete('mw_link');
+  url.searchParams.delete('mw_vid');
   return url.pathname + url.search;
 }
 
@@ -49,7 +50,19 @@ function randomId() {
   }
 }
 
+// A visitor arriving from a partner site (gtmengineer.se) keeps the same id, if this browser has none yet.
+function carriedVisitorId(): string | null {
+  const url = new URL(window.location.href);
+  const id = url.searchParams.get('mw_vid');
+  if (!id) return null;
+  url.searchParams.delete('mw_vid');
+  window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  return /^[A-Za-z0-9]{8,64}$/.test(id) ? id : null;
+}
+
 export function getVisitorId(): string {
+  const carried = carriedVisitorId();
+  if (carried && !localStorage.getItem(VISITOR_KEY)) localStorage.setItem(VISITOR_KEY, carried);
   let id = localStorage.getItem(VISITOR_KEY);
   if (!id) {
     id = randomId();

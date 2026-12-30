@@ -45,6 +45,7 @@ import { Route as SourceCompaniesRouteImport } from './routes/source-companies'
 import { Route as TeknologiRouteImport } from './routes/teknologi'
 import { Route as VarforClayRouteImport } from './routes/varfor-clay'
 import { Route as WebinarOutreachRouteImport } from './routes/webinar-outreach'
+import { Route as ApiERouteImport } from './routes/api.e'
 import { Route as ClayCourcesSlugRouteImport } from './routes/clay-cources_.$slug'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAboutRouteImport } from './routes/en.about'
@@ -302,6 +303,11 @@ const VarforClayRoute = VarforClayRouteImport.update({
 const WebinarOutreachRoute = WebinarOutreachRouteImport.update({
   id: '/webinar-outreach',
   path: '/webinar-outreach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiERoute = ApiERouteImport.update({
+  id: '/api/e',
+  path: '/api/e',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClayCourcesSlugRoute = ClayCourcesSlugRouteImport.update({
@@ -730,6 +736,7 @@ export interface FileRoutesByFullPath {
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
   '/webinar-outreach': typeof WebinarOutreachRoute
+  '/api/e': typeof ApiERoute
   '/clay-cources/$slug': typeof ClayCourcesSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/book-meeting': typeof EnBookMeetingRoute
@@ -842,6 +849,7 @@ export interface FileRoutesByTo {
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
   '/webinar-outreach': typeof WebinarOutreachRoute
+  '/api/e': typeof ApiERoute
   '/clay-cources/$slug': typeof ClayCourcesSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/book-meeting': typeof EnBookMeetingRoute
@@ -957,6 +965,7 @@ export interface FileRoutesById {
   '/teknologi': typeof TeknologiRoute
   '/varfor-clay': typeof VarforClayRoute
   '/webinar-outreach': typeof WebinarOutreachRoute
+  '/api/e': typeof ApiERoute
   '/clay-cources_/$slug': typeof ClayCourcesSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/book-meeting': typeof EnBookMeetingRoute
@@ -1072,6 +1081,7 @@ export interface FileRouteTypes {
     | '/teknologi'
     | '/varfor-clay'
     | '/webinar-outreach'
+    | '/api/e'
     | '/clay-cources/$slug'
     | '/en/about'
     | '/en/book-meeting'
@@ -1184,6 +1194,7 @@ export interface FileRouteTypes {
     | '/teknologi'
     | '/varfor-clay'
     | '/webinar-outreach'
+    | '/api/e'
     | '/clay-cources/$slug'
     | '/en/about'
     | '/en/book-meeting'
@@ -1298,6 +1309,7 @@ export interface FileRouteTypes {
     | '/teknologi'
     | '/varfor-clay'
     | '/webinar-outreach'
+    | '/api/e'
     | '/clay-cources_/$slug'
     | '/en/about'
     | '/en/book-meeting'
@@ -1413,6 +1425,7 @@ export interface RootRouteChildren {
   TeknologiRoute: typeof TeknologiRoute
   VarforClayRoute: typeof VarforClayRoute
   WebinarOutreachRoute: typeof WebinarOutreachRoute
+  ApiERoute: typeof ApiERoute
   ClayCourcesSlugRoute: typeof ClayCourcesSlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnBookMeetingRoute: typeof EnBookMeetingRoute
@@ -1730,6 +1743,13 @@ declare module '@tanstack/react-router' {
       path: '/webinar-outreach'
       fullPath: '/webinar-outreach'
       preLoaderRoute: typeof WebinarOutreachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/e': {
+      id: '/api/e'
+      path: '/api/e'
+      fullPath: '/api/e'
+      preLoaderRoute: typeof ApiERouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clay-cources_/$slug': {
@@ -2350,6 +2370,7 @@ const rootRouteChildren: RootRouteChildren = {
   TeknologiRoute: TeknologiRoute,
   VarforClayRoute: VarforClayRoute,
   WebinarOutreachRoute: WebinarOutreachRoute,
+  ApiERoute: ApiERoute,
   ClayCourcesSlugRoute: ClayCourcesSlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnBookMeetingRoute: EnBookMeetingRoute,
